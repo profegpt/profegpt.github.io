@@ -533,7 +533,7 @@ function merge(local, rae, PERSONS) {
 }
 
 function verbCard(result, glosses) {
-  const { moods, nonFinite, stemChangeLabels, authoritative } = engine();
+  const { moods, nonFinite, stemChangeLabels } = engine();
   const gloss = glosses.get(result.verb);
   const tags = [];
 
@@ -552,9 +552,6 @@ function verbCard(result, glosses) {
   // Which auxiliary a French or Italian verb takes is half of learning its compound
   // tenses, so it earns a chip of its own.
   if (result.auxiliary) tags.push(el('span', { class: 'chip chip--es' }, t('conjugator.auxiliary', { aux: result.auxiliary })));
-  if (authoritative || result.source === 'rae') {
-    tags.push(el('span', { class: 'chip' }, result.source === 'rae' ? t('conjugator.fromRae') : t('conjugator.generated')));
-  }
 
   const forms = result.table[moods.forms];
   return el('div', { class: 'verbcard' },

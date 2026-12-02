@@ -1302,3 +1302,11 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
   .msg__who { width: 32px; height: 32px; font-size: 11px; }
   .settings { width: min(300px, calc(100vw - 32px)); }
 }
+
+/* Credits page and its footer link */
+.credits__group { margin-top: 34px; }
+.credits__list { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.credits__item { color: var(--text-dim); }
+.credits__item a { color: var(--text); }
+.credits__language { color: var(--text-faint); }
+.footer__credits { color: var(--text-dim); }

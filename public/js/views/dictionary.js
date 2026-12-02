@@ -262,12 +262,6 @@ export function renderDictionary(main) {
       el('p', {}, t('dictionary.lead'))),
     form,
     el('div', { style: { marginTop: '34px' } }, results),
-    // The source, once, small, at the foot of the page: where the definitions
-    // come from and under what licence.
-    el('p', { class: 'page__footnote' },
-      t('meta.footer'), ' ',
-      el('a', { href: t('meta.footerHref'), target: '_blank', rel: 'noopener' }, t('meta.footerDict')),
-      t('meta.footerCredit')),
   ));
 
   async function search(rawWord) {
@@ -392,16 +386,9 @@ function speakButton(word) {
 function renderEntry(data, search) {
   const wrap = el('article', { class: 'entry' });
 
-  // The Spanish side falls back to a second dictionary only when the RAE is
-  // unreachable, and says so.
-  const expected = data.definitionSource !== 'wiktionary';
-
   wrap.appendChild(el('div', { class: 'entry__head' },
     el('h2', {}, data.word),
-    speakButton(data.word),
-    expected
-      ? el('a', { class: 'chip', href: data.source.url, target: '_blank', rel: 'noopener' }, t('dictionary.seeOnRae'))
-      : el('a', { class: 'chip', href: data.source.url, target: '_blank', rel: 'noopener' }, t('dictionary.seeEntry'))));
+    speakButton(data.word)));
 
   // Say when the word looked up was not quite the word typed. Only ever the
   // same word with its accents put back — see server/accents.js — but the
@@ -411,22 +398,6 @@ function renderEntry(data, search) {
       t('dictionary.corrected', { from: data.corrected.from, to: data.corrected.to })));
   }
 
-  /**
-   * The licence line, and only that.
-   *
-   * The text these definitions come from is CC BY-SA, which requires the source
-   * to be named — so it is, once, small, at the foot of the entry, rather than
-   * in a chip at the top and a banner underneath it.
-   */
-  if (data.credit) {
-    wrap.appendChild(el('p', { class: 'usage__credit' },
-      el('a', { href: data.credit.url, target: '_blank', rel: 'noopener' }, data.credit.name),
-      `, ${data.credit.licence}`));
-  }
-
-  // The Spanish side still says when it is not the RAE, because there the RAE
-  // is the authority the page promises.
-  if (!expected) wrap.appendChild(el('p', { class: 'notice' }, t('dictionary.notRae')));
 
   // A short English gloss, where the dictionary gives only its own language.
   if (data.gloss?.senses?.length) {
@@ -440,10 +411,7 @@ function renderEntry(data, search) {
       el('h3', { class: 'mood__title' }, t('dictionary.inUse')),
       ...data.usage.sentences.map((sentence) => el('div', { class: 'usage__item' },
         el('p', {}, sentence.text),
-        sentence.en ? el('p', {}, sentence.en) : null)),
-      el('p', { class: 'usage__credit' },
-        el('a', { href: data.usage.credit.url, target: '_blank', rel: 'noopener' }, data.usage.credit.name),
-        `, ${data.usage.credit.licence}`)));
+        sentence.en ? el('p', {}, sentence.en) : null))));
   }
 
   let senseIndex = 0;

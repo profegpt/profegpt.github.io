@@ -79,8 +79,7 @@ export function renderTilde(main) {
       el('p', { class: 'eyebrow' }, t('tilde.title')),
       el('h1', {}, t('tilde.title')),
       el('p', {}, t('tilde.lead'))),
-    root,
-    footnote()));
+    root));
 
   let game = null;
   let midnight = null;
@@ -303,8 +302,7 @@ function play(root, { answers, lex }) {
     hintBox.replaceChildren(
       el('p', { class: 'tilde__label' }, t('tilde.hintTitle')),
       el('p', { class: 'tilde__sentence', lang: 'es' }, ...blanked(entry.hint.text, size)),
-      el('p', { class: 'tilde__english', lang: 'en' }, maskEnglish(entry.hint.en, entry.word)),
-      credit(entry.hint));
+      el('p', { class: 'tilde__english', lang: 'en' }, maskEnglish(entry.hint.en, entry.word)));
   }
 
   // --- the end -------------------------------------------------------------
@@ -342,8 +340,7 @@ function play(root, { answers, lex }) {
       ...describe(entry),
       el('div', { class: 'tilde__example' },
         el('p', { class: 'tilde__sentence', lang: 'es' }, ...filled(entry.hint.text, answer)),
-        el('p', { class: 'tilde__english', lang: 'en' }, entry.hint.en),
-        credit(entry.hint)),
+        el('p', { class: 'tilde__english', lang: 'en' }, entry.hint.en)),
       el('div', { class: 'tilde__actions' }, share, look, conjugate),
       el('p', { class: 'tilde__next' }, t('tilde.tomorrow')));
   }
@@ -450,25 +447,6 @@ function filled(text, word) {
   const opens = /^[¿¡«"“—\s]*$/.test(before);
   const shown = opens ? word.charAt(0).toUpperCase() + word.slice(1) : word;
   return [before, el('strong', {}, shown), after];
-}
-
-/** Where the words and the sentences come from, as their licences ask. */
-function footnote() {
-  const link = (href, text) => el('a', { href, target: '_blank', rel: 'noopener' }, text);
-  const [before, middle, after] = t('tilde.credits').split(/\{words\}|\{sentences\}/);
-  return el('p', { class: 'page__footnote' },
-    before, link('https://github.com/hermitdave/FrequencyWords', 'FrequencyWords (OpenSubtitles)'),
-    middle, link('https://tatoeba.org', 'Tatoeba'), after);
-}
-
-function credit(hint) {
-  return el('a', {
-    class: 'tilde__credit',
-    // No // inside a template string: Apps Script strips it as a comment.
-    href: 'https://tatoeba.org/en/sentences/show/' + hint.id,
-    target: '_blank',
-    rel: 'noopener',
-  }, t('tilde.from'));
 }
 
 /**

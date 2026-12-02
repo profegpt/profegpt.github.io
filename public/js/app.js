@@ -4,6 +4,7 @@ import { renderConjugator } from './views/conjugator.js';
 import { renderDictionary } from './views/dictionary.js';
 import { renderChat } from './views/chat.js';
 import { renderTilde } from './views/tilde.js';
+import { renderCredits } from './views/credits.js';
 import { clear } from './lib/dom.js';
 import { mountSettings } from './lib/settings.js';
 import { t } from './lib/i18n.js';
@@ -30,6 +31,7 @@ const ROUTES = [
   { path: '/diccionario', nav: 'diccionario', render: renderDictionary },
   { path: '/chat', nav: 'chat', render: renderChat },
   { path: '/tilde', nav: 'tilde', render: renderTilde, only: 'es' },
+  { path: '/creditos', nav: 'creditos', render: renderCredits },
 ];
 
 const HOME = { path: '/', nav: null, render: renderHome, home: true };
@@ -52,6 +54,7 @@ const NAV_KEYS = {
   chat: 'chat',
   tilde: 'tilde',
   idiomas: 'languages',
+  creditos: 'credits',
 };
 
 const NAV_PATHS = {
@@ -92,10 +95,10 @@ function paintChrome() {
     className: 'footer__legal',
     textContent: t('meta.copyright'),
   }));
-  footer.appendChild(Object.assign(document.createElement('span'), {
-    className: 'footer__legal',
-    textContent: t('meta.noAi'),
+  footer.appendChild(Object.assign(document.createElement('a'), {
+    className: 'footer__credits', href: page('/creditos'), textContent: t('nav.credits'),
   }));
+  footer.lastChild.dataset.link = '';
 }
 
 let teardown = null;

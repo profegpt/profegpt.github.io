@@ -154,7 +154,7 @@ router.get('/conjugations', async (req, res) => {
   } catch (error) {
     const status = error.status === 429 ? 429 : 502;
     return res.status(status).json({
-      error: status === 429 ? error.message : `No se pudo consultar la RAE: ${error.message}`,
+      error: status === 429 ? error.message : `No se pudo consultar el diccionario: ${error.message}`,
     });
   }
 
@@ -164,7 +164,7 @@ router.get('/conjugations', async (req, res) => {
 
   const meaning = (lookup.data.meanings || []).find((entry) => entry.conjugations);
   if (!meaning) {
-    return res.status(404).json({ error: `La RAE no da tabla de conjugación para "${verb}".` });
+    return res.status(404).json({ error: `El diccionario no da tabla de conjugación para "${verb}".` });
   }
 
   const payload = {

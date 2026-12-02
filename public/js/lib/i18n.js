@@ -89,23 +89,19 @@ const SPANISH = {
     tilde: two('Tilde', 'Tilde'),
     languages: two('Idiomas', 'Languages'),
     langLabel: two('Idioma de la web', 'Site language'),
+    credits: two('Créditos', 'Credits'),
   },
 
   meta: {
     home: two('Profe', 'Profe'),
     skip: two('Saltar al contenido', 'Skip to content'),
-    footer: two('definiciones del', 'definitions from the'),
     copyright: two('Por YC', 'By YC'),
-    noAi: two('Este sitio no usa ningún chatbot ni modelo de lenguaje de IA. Traducciones de DeepL.', 'No AI chatbot or language model runs on this site. Translations by DeepL.'),
-    footerDict: two('Diccionario de la lengua española', 'Diccionario de la lengua española'),
-    footerHref: two('https://dle.rae.es', 'https://dle.rae.es'),
-    footerCredit: two(' (RAE)', ' (RAE)'),
   },
 
   hero: {
     sub: two(
-      'Traduce del español al inglés y del inglés al español. Conjuga cualquier verbo. Consulta la RAE y pregúntale al tutor.',
-      'Translate from Spanish to English and English to Spanish. Conjugate any verb. Look words up in the RAE and ask the tutor.',
+      'Traduce del español al inglés y del inglés al español. Conjuga cualquier verbo. Busca palabras en el diccionario y pregúntale al tutor.',
+      'Translate from Spanish to English and English to Spanish. Conjugate any verb. Look words up in the dictionary and ask the tutor.',
     ),
     ctaTranslate: two('Prueba el traductor', 'Try the translator'),
     ctaChat: two('Habla con Profe', 'Talk to Profe'),
@@ -147,8 +143,8 @@ const SPANISH = {
     eyebrow: two('Diccionario', 'Dictionary'),
     title: two('Busca una palabra', 'Look up a word'),
     lead: two(
-      'Definiciones de la RAE con sinónimos y ejemplos.',
-      'Definitions from the RAE, with synonyms and examples.',
+      'Definiciones con sinónimos y ejemplos.',
+      'Definitions with synonyms and examples.',
     ),
     button: two('Busca', 'Search'),
     tryWith: two('Prueba con', 'Try'),
@@ -164,8 +160,8 @@ const SPANISH = {
     ),
     dictionary: two('Diccionario', 'Dictionary'),
     dictionaryBody: two(
-      'El diccionario de la RAE, con sinónimos y ejemplos.',
-      'The RAE dictionary, with synonyms and examples.',
+      'Un diccionario con sinónimos y ejemplos.',
+      'A dictionary with synonyms and examples.',
     ),
     chat: two('Chat', 'Chat'),
     chatBody: two(
@@ -208,17 +204,15 @@ const SPANISH = {
     likeVerb: two('se conjuga como {verb}', 'conjugated like {verb}'),
     pronominal: two('pronominal · me / te / se', 'pronominal · me / te / se'),
     voseo: two('voseo {form}', 'voseo {form}'),
-    fromRae: two('formas de la RAE', 'forms from the RAE'),
-    generated: two('formas generadas', 'generated forms'),
     auxiliary: two('auxiliar {aux}', 'auxiliary {aux}'),
   },
 
   dictionary: {
     eyebrow: two('Diccionario', 'Dictionary'),
-    title: two('Qué dice la RAE', 'What the RAE says'),
+    title: two('Qué dice el diccionario', 'What the dictionary says'),
     lead: two(
-      'Cada acepción de la RAE, con sinónimos y un ejemplo.',
-      'Every sense from the RAE, with synonyms and an example.',
+      'Cada acepción, con sinónimos y un ejemplo.',
+      'Every sense, with synonyms and an example.',
     ),
     search: two('Busca una palabra', 'Search a word'),
     button: two('Busca', 'Search'),
@@ -231,16 +225,10 @@ const SPANISH = {
     noResults: two('Sin resultados', 'No results'),
     didYouMean: two('¿Quisiste decir?', 'Did you mean?'),
     corrected: two('Buscando «{to}». «{from}» no lleva tilde.', 'Showing “{to}”. “{from}” is missing its accent.'),
-    seeOnRae: two('ver en dle.rae.es', 'view on dle.rae.es'),
     synonyms: two('Sinónimos', 'Synonyms'),
     antonyms: two('Antónimos', 'Antonyms'),
     locutions: two('Locuciones y expresiones', 'Phrases and expressions'),
     inUse: two('En uso', 'In use'),
-    seeEntry: two('ver la entrada', 'view the entry'),
-    notRae: two(
-      'El diccionario de la RAE no está disponible ahora mismo, así que estas definiciones no vienen de la RAE.',
-      'The RAE dictionary is unavailable right now, so these definitions are not from the RAE.',
-    ),
     speak: two('Escucha la palabra', 'Hear the word'),
     speakFailed: two('No se pudo pronunciar.', 'Could not pronounce that.'),
     speakSpent: two('Se acabaron las pronunciaciones de este mes.', 'This month’s pronunciations are used up.'),
@@ -252,8 +240,8 @@ const SPANISH = {
   chat: {
     title: two('Pregúntale a Profe', 'Ask Profe'),
     lead: two(
-      'Conjugaciones, definiciones de la RAE, traducciones y explicaciones de gramática.',
-      'Conjugations, RAE definitions, translations and grammar explanations.',
+      'Conjugaciones, definiciones, traducciones y explicaciones de gramática.',
+      'Conjugations, definitions, translations and grammar explanations.',
     ),
     placeholder: two('Pregunta lo que quieras…', 'Ask whatever you like…'),
     messageLabel: two('Mensaje', 'Message'),
@@ -310,7 +298,6 @@ const SPANISH = {
     hint: two('Pista', 'Hint'),
     hintLabel: two('Muestra una frase con la palabra', 'Show a sentence with the word'),
     hintTitle: two('Una frase con la palabra', 'A sentence with the word'),
-    from: two('Frase de Tatoeba', 'Sentence from Tatoeba'),
     won: two('¡Increíble!|¡Magnífico!|¡Olé!|¡Muy bien!|¡Bien!|¡Por los pelos!', 'Incredible!|Magnificent!|Olé!|Very good!|Good!|Phew!'),
     lost: two('¡Mecachis en todo!', 'Oh, drat!'),
     was: two('La palabra era', 'The word was'),
@@ -350,7 +337,6 @@ const SPANISH = {
     howShare: two(
       'Al compartir, 🟩 es letra en su sitio, 🟪 letra con otra tilde, 🟨 letra en otro sitio y ⬜ letra que no está.',
       'In a shared result, 🟩 is a letter in place, 🟪 a letter with the wrong accent, 🟨 a letter elsewhere, and ⬜ a letter that is not there.'),
-    credits: two('Palabras: {words}, CC BY-SA 4.0. Frases: {sentences}, CC BY 2.0 FR.', 'Words: {words}, CC BY-SA 4.0. Sentences: {sentences}, CC BY 2.0 FR.'),
     state: {
       correct: two('en su sitio', 'in place'),
       accent: two('otra tilde', 'wrong accent'),
@@ -390,6 +376,17 @@ const SPANISH = {
     },
   },
 
+  credits: {
+    title: two('Créditos', 'Credits'),
+    lead: two('Profe se apoya en el trabajo de estos diccionarios, colecciones de frases y servicios. Gracias a todos ellos.', 'Profe is built on the work of these dictionaries, sentence collections and services. Thank you to all of them.'),
+    dictionaries: two('Diccionarios', 'Dictionaries'),
+    sentences: two('Frases de ejemplo', 'Example sentences'),
+    words: two('Lista de palabras de Tilde', 'Word list for Tilde'),
+    translations: two('Traducciones', 'Translations'),
+    pronunciation: two('Pronunciación', 'Pronunciation'),
+    noAi: two('Este sitio no usa ningún chatbot ni modelo de lenguaje de IA.', 'No AI chatbot or language model runs on this site.'),
+  },
+
   settings: {
     label: two('Ajustes', 'Settings'),
     appearance: two('Apariencia', 'Appearance'),
@@ -407,17 +404,13 @@ const FRENCH = {
     chat: deux('Chat', 'Chat'),
     languages: deux('Langues', 'Languages'),
     langLabel: deux('Langue du site', 'Site language'),
+    credits: deux('Crédits', 'Credits'),
   },
 
   meta: {
     home: deux('Profe', 'Profe'),
     skip: deux('Aller au contenu', 'Skip to content'),
-    footer: deux('définitions du', 'definitions from the'),
     copyright: deux('Par YC', 'By YC'),
-    noAi: deux('Ce site n’utilise aucun chatbot ni modèle de langage d’IA. Traductions par DeepL.', 'No AI chatbot or language model runs on this site. Translations by DeepL.'),
-    footerDict: deux('Wiktionnaire', 'Wiktionnaire'),
-    footerHref: deux('https://fr.wiktionary.org', 'https://fr.wiktionary.org'),
-    footerCredit: deux(' (CC BY-SA)', ' (CC BY-SA)'),
   },
 
   hero: {
@@ -465,8 +458,8 @@ const FRENCH = {
     eyebrow: deux('Dictionnaire', 'Dictionary'),
     title: deux('Cherchez un mot', 'Look up a word'),
     lead: deux(
-      'Définitions du Wiktionnaire, avec synonymes et exemples.',
-      'Definitions from the Wiktionnaire, with synonyms and examples.',
+      'Définitions avec synonymes et exemples.',
+      'Definitions with synonyms and examples.',
     ),
     button: deux('Cherchez', 'Search'),
     tryWith: deux('Essayez', 'Try'),
@@ -482,8 +475,8 @@ const FRENCH = {
     ),
     dictionary: deux('Dictionnaire', 'Dictionary'),
     dictionaryBody: deux(
-      'Le Wiktionnaire, avec synonymes et exemples.',
-      'The Wiktionnaire, with synonyms and examples.',
+      'Un dictionnaire avec synonymes et exemples.',
+      'A dictionary with synonyms and examples.',
     ),
     chat: deux('Chat', 'Chat'),
     chatBody: deux(
@@ -522,8 +515,6 @@ const FRENCH = {
     likeVerb: deux('se conjugue comme {verb}', 'conjugated like {verb}'),
     pronominal: deux('pronominal · me / te / se', 'pronominal · me / te / se'),
     voseo: deux('{form}', '{form}'),
-    fromRae: deux('formes du dictionnaire', 'forms from the dictionary'),
-    generated: deux('formes générées', 'generated forms'),
     auxiliary: deux('auxiliaire {aux}', 'auxiliary {aux}'),
   },
 
@@ -531,8 +522,8 @@ const FRENCH = {
     eyebrow: deux('Dictionnaire', 'Dictionary'),
     title: deux('Ce que dit le dictionnaire', 'What the dictionary says'),
     lead: deux(
-      'Chaque sens du Wiktionnaire, avec synonymes et exemple.',
-      'Every sense from the Wiktionnaire, with synonyms and an example.',
+      'Chaque sens, avec synonymes et exemple.',
+      'Every sense, with synonyms and an example.',
     ),
     search: deux('Cherchez un mot', 'Search a word'),
     button: deux('Cherchez', 'Search'),
@@ -545,16 +536,10 @@ const FRENCH = {
     noResults: deux('Aucun résultat', 'No results'),
     didYouMean: deux('Vouliez-vous dire ?', 'Did you mean?'),
     corrected: deux('Résultat pour « {to} ». Il manque l’accent à « {from} ».', 'Showing “{to}”. “{from}” is missing its accent.'),
-    seeOnRae: deux('voir sur fr.wiktionary.org', 'view on fr.wiktionary.org'),
     synonyms: deux('Synonymes', 'Synonyms'),
     antonyms: deux('Antonymes', 'Antonyms'),
     locutions: deux('Locutions et expressions', 'Phrases and expressions'),
     inUse: deux('En usage', 'In use'),
-    seeEntry: deux('voir l’entrée', 'view the entry'),
-    notRae: deux(
-      'Le dictionnaire n’est pas joignable pour le moment.',
-      'The dictionary is unavailable right now.',
-    ),
     // No French authority publishes an API, so this side says where its
     // definitions really come from rather than implying an authority it has not got.
     speak: deux('Écoutez le mot', 'Hear the word'),
@@ -604,6 +589,17 @@ const FRENCH = {
     hide: deux('Masquer l’histoire', 'Hide the story'),
   },
 
+  credits: {
+    title: deux('Crédits', 'Credits'),
+    lead: deux('Profe s’appuie sur le travail de ces dictionnaires, recueils de phrases et services. Merci à tous.', 'Profe is built on the work of these dictionaries, sentence collections and services. Thank you to all of them.'),
+    dictionaries: deux('Dictionnaires', 'Dictionaries'),
+    sentences: deux('Phrases d’exemple', 'Example sentences'),
+    words: deux('Liste de mots de Tilde', 'Word list for Tilde'),
+    translations: deux('Traductions', 'Translations'),
+    pronunciation: deux('Prononciation', 'Pronunciation'),
+    noAi: deux('Ce site n’utilise aucun chatbot ni modèle de langage d’IA.', 'No AI chatbot or language model runs on this site.'),
+  },
+
   settings: {
     label: deux('Réglages', 'Settings'),
     appearance: deux('Apparence', 'Appearance'),
@@ -621,17 +617,13 @@ const ITALIAN = {
     chat: due('Chat', 'Chat'),
     languages: due('Lingue', 'Languages'),
     langLabel: due('Lingua del sito', 'Site language'),
+    credits: due('Crediti', 'Credits'),
   },
 
   meta: {
     home: due('Profe', 'Profe'),
     skip: due('Vai al contenuto', 'Skip to content'),
-    footer: due('definizioni dal', 'definitions from the'),
     copyright: due('Di YC', 'By YC'),
-    noAi: due('Questo sito non usa chatbot né modelli linguistici di IA. Traduzioni di DeepL.', 'No AI chatbot or language model runs on this site. Translations by DeepL.'),
-    footerDict: due('Wikizionario', 'Wikizionario'),
-    footerHref: due('https://it.wiktionary.org', 'https://it.wiktionary.org'),
-    footerCredit: due(' (CC BY-SA)', ' (CC BY-SA)'),
   },
 
   hero: {
@@ -679,8 +671,8 @@ const ITALIAN = {
     eyebrow: due('Dizionario', 'Dictionary'),
     title: due('Cerca una parola', 'Look up a word'),
     lead: due(
-      'Definizioni dal Wikizionario, con sinonimi ed esempi.',
-      'Definitions from the Wikizionario, with synonyms and examples.',
+      'Definizioni con sinonimi ed esempi.',
+      'Definitions with synonyms and examples.',
     ),
     button: due('Cerca', 'Search'),
     tryWith: due('Prova con', 'Try'),
@@ -696,8 +688,8 @@ const ITALIAN = {
     ),
     dictionary: due('Dizionario', 'Dictionary'),
     dictionaryBody: due(
-      'Il Wikizionario, con sinonimi ed esempi.',
-      'The Wikizionario, with synonyms and examples.',
+      'Un dizionario con sinonimi ed esempi.',
+      'A dictionary with synonyms and examples.',
     ),
     chat: due('Chat', 'Chat'),
     chatBody: due(
@@ -736,8 +728,6 @@ const ITALIAN = {
     likeVerb: due('si coniuga come {verb}', 'conjugated like {verb}'),
     pronominal: due('pronominale · mi / ti / si', 'pronominal · mi / ti / si'),
     voseo: due('{form}', '{form}'),
-    fromRae: due('forme del dizionario', 'forms from the dictionary'),
-    generated: due('forme generate', 'generated forms'),
     auxiliary: due('ausiliare {aux}', 'auxiliary {aux}'),
   },
 
@@ -745,8 +735,8 @@ const ITALIAN = {
     eyebrow: due('Dizionario', 'Dictionary'),
     title: due('Che cosa dice il dizionario', 'What the dictionary says'),
     lead: due(
-      'Ogni significato del Wikizionario, con sinonimi ed esempio.',
-      'Every sense from the Wikizionario, with synonyms and an example.',
+      'Ogni significato, con sinonimi ed esempio.',
+      'Every sense, with synonyms and an example.',
     ),
     search: due('Cerca una parola', 'Search a word'),
     button: due('Cerca', 'Search'),
@@ -759,16 +749,10 @@ const ITALIAN = {
     noResults: due('Nessun risultato', 'No results'),
     didYouMean: due('Forse cercavi?', 'Did you mean?'),
     corrected: due('Risultati per «{to}». A «{from}» manca l’accento.', 'Showing “{to}”. “{from}” is missing its accent.'),
-    seeOnRae: due('vedi su it.wiktionary.org', 'view on it.wiktionary.org'),
     synonyms: due('Sinonimi', 'Synonyms'),
     antonyms: due('Contrari', 'Antonyms'),
     locutions: due('Locuzioni ed espressioni', 'Phrases and expressions'),
     inUse: due('Nell’uso', 'In use'),
-    seeEntry: due('vedi la voce', 'view the entry'),
-    notRae: due(
-      'Il dizionario non è raggiungibile in questo momento.',
-      'The dictionary is unavailable right now.',
-    ),
     // No Italian authority publishes an API, so this side says where its
     // definitions really come from rather than implying an authority it has not got.
     speak: due('Ascolta la parola', 'Hear the word'),
@@ -818,6 +802,17 @@ const ITALIAN = {
     hide: due('Nascondi la storia', 'Hide the story'),
   },
 
+  credits: {
+    title: due('Crediti', 'Credits'),
+    lead: due('Profe si basa sul lavoro di questi dizionari, raccolte di frasi e servizi. Grazie a tutti.', 'Profe is built on the work of these dictionaries, sentence collections and services. Thank you to all of them.'),
+    dictionaries: due('Dizionari', 'Dictionaries'),
+    sentences: due('Frasi di esempio', 'Example sentences'),
+    words: due('Elenco di parole di Tilde', 'Word list for Tilde'),
+    translations: due('Traduzioni', 'Translations'),
+    pronunciation: due('Pronuncia', 'Pronunciation'),
+    noAi: due('Questo sito non usa chatbot né modelli linguistici di IA.', 'No AI chatbot or language model runs on this site.'),
+  },
+
   settings: {
     label: due('Impostazioni', 'Settings'),
     appearance: due('Aspetto', 'Appearance'),
@@ -837,17 +832,13 @@ const PORTUGUESE = {
     chat: dois('Chat', 'Chat'),
     languages: dois('Línguas', 'Languages'),
     langLabel: dois('Língua do site', 'Site language'),
+    credits: dois('Créditos', 'Credits'),
   },
 
   meta: {
     home: dois('Profe', 'Profe'),
     skip: dois('Saltar para o conteúdo', 'Skip to content'),
-    footer: dois('definições do', 'definitions from the'),
     copyright: dois('Por YC', 'By YC'),
-    noAi: dois('Este site não usa chatbots nem modelos de linguagem de IA. Traduções do DeepL.', 'No AI chatbot or language model runs on this site. Translations by DeepL.'),
-    footerDict: dois('Wikcionário', 'Wikcionário'),
-    footerHref: dois('https://pt.wiktionary.org', 'https://pt.wiktionary.org'),
-    footerCredit: dois(' (CC BY-SA)', ' (CC BY-SA)'),
   },
 
   hero: {
@@ -895,8 +886,8 @@ const PORTUGUESE = {
     eyebrow: dois('Dicionário', 'Dictionary'),
     title: dois('Procura uma palavra', 'Look up a word'),
     lead: dois(
-      'Definições do Wikcionário, com sinónimos e exemplos.',
-      'Definitions from the Wikcionário, with synonyms and examples.',
+      'Definições com sinónimos e exemplos.',
+      'Definitions with synonyms and examples.',
     ),
     button: dois('Procurar', 'Search'),
     tryWith: dois('Experimenta', 'Try'),
@@ -912,8 +903,8 @@ const PORTUGUESE = {
     ),
     dictionary: dois('Dicionário', 'Dictionary'),
     dictionaryBody: dois(
-      'O Wikcionário, com sinónimos e exemplos.',
-      'The Wikcionário, with synonyms and examples.',
+      'Um dicionário com sinónimos e exemplos.',
+      'A dictionary with synonyms and examples.',
     ),
     chat: dois('Chat', 'Chat'),
     chatBody: dois(
@@ -953,8 +944,6 @@ const PORTUGUESE = {
     likeVerb: dois('conjuga-se como {verb}', 'conjugated like {verb}'),
     pronominal: dois('pronominal: me, te, se', 'pronominal: me, te, se'),
     voseo: dois('{form}', '{form}'),
-    fromRae: dois('formas do dicionário', 'forms from the dictionary'),
-    generated: dois('formas geradas', 'generated forms'),
     auxiliary: dois('auxiliar {aux}', 'auxiliary {aux}'),
   },
 
@@ -962,8 +951,8 @@ const PORTUGUESE = {
     eyebrow: dois('Dicionário', 'Dictionary'),
     title: dois('O que diz o dicionário', 'What the dictionary says'),
     lead: dois(
-      'Todos os sentidos do Wikcionário, com sinónimos e um exemplo.',
-      'Every sense from the Wikcionário, with synonyms and an example.',
+      'Todos os sentidos, com sinónimos e um exemplo.',
+      'Every sense, with synonyms and an example.',
     ),
     search: dois('Procurar uma palavra', 'Search a word'),
     button: dois('Procurar', 'Search'),
@@ -976,16 +965,10 @@ const PORTUGUESE = {
     noResults: dois('Sem resultados', 'No results'),
     didYouMean: dois('Querias dizer?', 'Did you mean?'),
     corrected: dois('Resultados para «{to}». A «{from}» falta o acento.', 'Showing “{to}”. “{from}” is missing its accent.'),
-    seeOnRae: dois('ver em pt.wiktionary.org', 'view on pt.wiktionary.org'),
     synonyms: dois('Sinónimos', 'Synonyms'),
     antonyms: dois('Antónimos', 'Antonyms'),
     locutions: dois('Locuções e expressões', 'Phrases and expressions'),
     inUse: dois('Em contexto', 'In use'),
-    seeEntry: dois('ver a entrada', 'view the entry'),
-    notRae: dois(
-      'O dicionário não está disponível neste momento.',
-      'The dictionary is unavailable right now.',
-    ),
     speak: dois('Ouvir a palavra', 'Hear the word'),
     speakFailed: dois('Não foi possível pronunciá-la.', 'Could not pronounce that.'),
     speakSpent: dois('As pronúncias deste mês esgotaram-se.', 'This month’s pronunciations are used up.'),
@@ -1033,6 +1016,17 @@ const PORTUGUESE = {
     hide: dois('Esconder a história', 'Hide the story'),
   },
 
+  credits: {
+    title: dois('Créditos', 'Credits'),
+    lead: dois('O Profe assenta no trabalho destes dicionários, coleções de frases e serviços. Obrigado a todos.', 'Profe is built on the work of these dictionaries, sentence collections and services. Thank you to all of them.'),
+    dictionaries: dois('Dicionários', 'Dictionaries'),
+    sentences: dois('Frases de exemplo', 'Example sentences'),
+    words: dois('Lista de palavras do Tilde', 'Word list for Tilde'),
+    translations: dois('Traduções', 'Translations'),
+    pronunciation: dois('Pronúncia', 'Pronunciation'),
+    noAi: dois('Este site não usa chatbots nem modelos de linguagem de IA.', 'No AI chatbot or language model runs on this site.'),
+  },
+
   settings: {
     label: dois('Definições', 'Settings'),
     appearance: dois('Aspeto', 'Appearance'),
@@ -1052,17 +1046,13 @@ const GERMAN = {
     chat: zwei('Chat', 'Chat'),
     languages: zwei('Sprachen', 'Languages'),
     langLabel: zwei('Sprache der Seite', 'Site language'),
+    credits: zwei('Quellen', 'Credits'),
   },
 
   meta: {
     home: zwei('Profe', 'Profe'),
     skip: zwei('Zum Inhalt springen', 'Skip to content'),
-    footer: zwei('Definitionen aus dem', 'definitions from the'),
     copyright: zwei('Von YC', 'By YC'),
-    noAi: zwei('Diese Seite nutzt keinen KI-Chatbot und kein Sprachmodell. Übersetzungen von DeepL.', 'No AI chatbot or language model runs on this site. Translations by DeepL.'),
-    footerDict: zwei('Wiktionary', 'German Wiktionary'),
-    footerHref: zwei('https://de.wiktionary.org', 'https://de.wiktionary.org'),
-    footerCredit: zwei(' (CC BY-SA)', ' (CC BY-SA)'),
   },
 
   hero: {
@@ -1110,8 +1100,8 @@ const GERMAN = {
     eyebrow: zwei('Wörterbuch', 'Dictionary'),
     title: zwei('Schlag ein Wort nach', 'Look up a word'),
     lead: zwei(
-      'Definitionen aus dem Wiktionary, mit Synonymen und Beispielen.',
-      'Definitions from the German Wiktionary, with synonyms and examples.',
+      'Definitionen mit Synonymen und Beispielen.',
+      'Definitions with synonyms and examples.',
     ),
     button: zwei('Suchen', 'Search'),
     tryWith: zwei('Probier mal', 'Try'),
@@ -1127,8 +1117,8 @@ const GERMAN = {
     ),
     dictionary: zwei('Wörterbuch', 'Dictionary'),
     dictionaryBody: zwei(
-      'Das Wiktionary, mit Synonymen und Beispielen.',
-      'The German Wiktionary, with synonyms and examples.',
+      'Ein Wörterbuch mit Synonymen und Beispielen.',
+      'A dictionary with synonyms and examples.',
     ),
     chat: zwei('Chat', 'Chat'),
     chatBody: zwei(
@@ -1167,8 +1157,6 @@ const GERMAN = {
     likeVerb: zwei('konjugiert wie {verb}', 'conjugated like {verb}'),
     pronominal: zwei('reflexiv: mich, dich, sich', 'reflexive: mich, dich, sich'),
     voseo: zwei('{form}', '{form}'),
-    fromRae: zwei('Formen aus dem Wörterbuch', 'forms from the dictionary'),
-    generated: zwei('erzeugte Formen', 'generated forms'),
     auxiliary: zwei('Hilfsverb {aux}', 'auxiliary {aux}'),
     separable: zwei('trennbar: {prefix}', 'separable: {prefix}'),
   },
@@ -1177,8 +1165,8 @@ const GERMAN = {
     eyebrow: zwei('Wörterbuch', 'Dictionary'),
     title: zwei('Was das Wörterbuch sagt', 'What the dictionary says'),
     lead: zwei(
-      'Jede Bedeutung aus dem Wiktionary, mit Synonymen und einem Beispiel.',
-      'Every sense from the German Wiktionary, with synonyms and an example.',
+      'Jede Bedeutung, mit Synonymen und einem Beispiel.',
+      'Every sense, with synonyms and an example.',
     ),
     search: zwei('Such ein Wort', 'Search a word'),
     button: zwei('Suchen', 'Search'),
@@ -1191,16 +1179,10 @@ const GERMAN = {
     noResults: zwei('Keine Treffer', 'No results'),
     didYouMean: zwei('Meintest du?', 'Did you mean?'),
     corrected: zwei('Ergebnisse für „{to}“. Bei „{from}“ fehlt der Umlaut oder das ß.', 'Showing “{to}”. “{from}” is missing its umlaut or ß.'),
-    seeOnRae: zwei('auf de.wiktionary.org ansehen', 'view on de.wiktionary.org'),
     synonyms: zwei('Synonyme', 'Synonyms'),
     antonyms: zwei('Gegenwörter', 'Antonyms'),
     locutions: zwei('Redewendungen und Ausdrücke', 'Phrases and expressions'),
     inUse: zwei('Im Gebrauch', 'In use'),
-    seeEntry: zwei('Eintrag ansehen', 'view the entry'),
-    notRae: zwei(
-      'Das Wörterbuch ist im Moment nicht erreichbar.',
-      'The dictionary is unavailable right now.',
-    ),
     speak: zwei('Wort anhören', 'Hear the word'),
     speakFailed: zwei('Konnte nicht ausgesprochen werden.', 'Could not pronounce that.'),
     speakSpent: zwei('Die Aussprachen für diesen Monat sind aufgebraucht.', 'This month’s pronunciations are used up.'),
@@ -1248,6 +1230,17 @@ const GERMAN = {
     hide: zwei('Geschichte ausblenden', 'Hide the story'),
   },
 
+  credits: {
+    title: zwei('Quellen', 'Credits'),
+    lead: zwei('Profe baut auf der Arbeit dieser Wörterbücher, Satzsammlungen und Dienste auf. Vielen Dank an alle.', 'Profe is built on the work of these dictionaries, sentence collections and services. Thank you to all of them.'),
+    dictionaries: zwei('Wörterbücher', 'Dictionaries'),
+    sentences: zwei('Beispielsätze', 'Example sentences'),
+    words: zwei('Wortliste für Tilde', 'Word list for Tilde'),
+    translations: zwei('Übersetzungen', 'Translations'),
+    pronunciation: zwei('Aussprache', 'Pronunciation'),
+    noAi: zwei('Diese Seite nutzt keinen KI-Chatbot und kein Sprachmodell.', 'No AI chatbot or language model runs on this site.'),
+  },
+
   settings: {
     label: zwei('Einstellungen', 'Settings'),
     appearance: zwei('Darstellung', 'Appearance'),
@@ -1267,17 +1260,13 @@ const DUTCH = {
     chat: twee('Chat', 'Chat'),
     languages: twee('Talen', 'Languages'),
     langLabel: twee('Taal van de site', 'Site language'),
+    credits: twee('Bronnen', 'Credits'),
   },
 
   meta: {
     home: twee('Profe', 'Profe'),
     skip: twee('Ga naar de inhoud', 'Skip to content'),
-    footer: twee('definities uit het', 'definitions from the'),
     copyright: twee('Door YC', 'By YC'),
-    noAi: twee('Deze site gebruikt geen AI-chatbot of taalmodel. Vertalingen door DeepL.', 'No AI chatbot or language model runs on this site. Translations by DeepL.'),
-    footerDict: twee('WikiWoordenboek', 'WikiWoordenboek'),
-    footerHref: twee('https://nl.wiktionary.org', 'https://nl.wiktionary.org'),
-    footerCredit: twee(' (CC BY-SA)', ' (CC BY-SA)'),
   },
 
   hero: {
@@ -1325,8 +1314,8 @@ const DUTCH = {
     eyebrow: twee('Woordenboek', 'Dictionary'),
     title: twee('Zoek een woord op', 'Look up a word'),
     lead: twee(
-      'Definities uit het WikiWoordenboek, met synoniemen en voorbeelden.',
-      'Definitions from the WikiWoordenboek, with synonyms and examples.',
+      'Definities met synoniemen en voorbeelden.',
+      'Definitions with synonyms and examples.',
     ),
     button: twee('Zoek', 'Search'),
     tryWith: twee('Probeer', 'Try'),
@@ -1342,8 +1331,8 @@ const DUTCH = {
     ),
     dictionary: twee('Woordenboek', 'Dictionary'),
     dictionaryBody: twee(
-      'Het WikiWoordenboek, met synoniemen en voorbeelden.',
-      'The WikiWoordenboek, with synonyms and examples.',
+      'Een woordenboek met synoniemen en voorbeelden.',
+      'A dictionary with synonyms and examples.',
     ),
     chat: twee('Chat', 'Chat'),
     chatBody: twee(
@@ -1382,8 +1371,6 @@ const DUTCH = {
     likeVerb: twee('wordt vervoegd als {verb}', 'conjugated like {verb}'),
     pronominal: twee('wederkerend: me, je, zich', 'reflexive: me, je, zich'),
     voseo: twee('{form}', '{form}'),
-    fromRae: twee('vormen uit het woordenboek', 'forms from the dictionary'),
-    generated: twee('gegenereerde vormen', 'generated forms'),
     auxiliary: twee('hulpwerkwoord {aux}', 'auxiliary {aux}'),
     separable: twee('scheidbaar: {prefix}', 'separable: {prefix}'),
   },
@@ -1392,8 +1379,8 @@ const DUTCH = {
     eyebrow: twee('Woordenboek', 'Dictionary'),
     title: twee('Wat het woordenboek zegt', 'What the dictionary says'),
     lead: twee(
-      'Elke betekenis uit het WikiWoordenboek, met synoniemen en een voorbeeld.',
-      'Every sense from the WikiWoordenboek, with synonyms and an example.',
+      'Elke betekenis, met synoniemen en een voorbeeld.',
+      'Every sense, with synonyms and an example.',
     ),
     search: twee('Zoek een woord', 'Search a word'),
     button: twee('Zoek', 'Search'),
@@ -1406,16 +1393,10 @@ const DUTCH = {
     noResults: twee('Geen resultaten', 'No results'),
     didYouMean: twee('Bedoelde je?', 'Did you mean?'),
     corrected: twee('Resultaten voor «{to}». Bij «{from}» ontbreekt het accent.', 'Showing “{to}”. “{from}” is missing its accent.'),
-    seeOnRae: twee('bekijk op nl.wiktionary.org', 'view on nl.wiktionary.org'),
     synonyms: twee('Synoniemen', 'Synonyms'),
     antonyms: twee('Antoniemen', 'Antonyms'),
     locutions: twee('Uitdrukkingen en zegswijzen', 'Phrases and expressions'),
     inUse: twee('In gebruik', 'In use'),
-    seeEntry: twee('bekijk het lemma', 'view the entry'),
-    notRae: twee(
-      'Het woordenboek is op dit moment niet bereikbaar.',
-      'The dictionary is unavailable right now.',
-    ),
     speak: twee('Luister naar het woord', 'Hear the word'),
     speakFailed: twee('Uitspreken is niet gelukt.', 'Could not pronounce that.'),
     speakSpent: twee('De uitspraken van deze maand zijn op.', 'This month’s pronunciations are used up.'),
@@ -1461,6 +1442,17 @@ const DUTCH = {
     look: twee('Bekijk in het woordenboek', 'See it in the dictionary'),
     story: twee('Het verhaal', 'The story'),
     hide: twee('Verhaal verbergen', 'Hide the story'),
+  },
+
+  credits: {
+    title: twee('Bronnen', 'Credits'),
+    lead: twee('Profe bouwt op het werk van deze woordenboeken, zinnenverzamelingen en diensten. Met dank aan allemaal.', 'Profe is built on the work of these dictionaries, sentence collections and services. Thank you to all of them.'),
+    dictionaries: twee('Woordenboeken', 'Dictionaries'),
+    sentences: twee('Voorbeeldzinnen', 'Example sentences'),
+    words: twee('Woordenlijst voor Tilde', 'Word list for Tilde'),
+    translations: twee('Vertalingen', 'Translations'),
+    pronunciation: twee('Uitspraak', 'Pronunciation'),
+    noAi: twee('Deze site gebruikt geen AI-chatbot of taalmodel.', 'No AI chatbot or language model runs on this site.'),
   },
 
   settings: {
