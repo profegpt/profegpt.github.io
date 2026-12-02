@@ -88,14 +88,6 @@ function paintChrome() {
       className: 'footer__site', href: WEBSITE, target: '_blank', rel: 'noopener', textContent: WEBSITE.replace(/^https:\/\//, ''),
     }));
   }
-  footer.appendChild(Object.assign(document.createElement('span'), {
-    className: 'footer__legal',
-    textContent: t('meta.copyright'),
-  }));
-  footer.appendChild(Object.assign(document.createElement('span'), {
-    className: 'footer__legal',
-    textContent: t('meta.noAi'),
-  }));
 }
 
 let teardown = null;
