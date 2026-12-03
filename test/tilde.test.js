@@ -173,7 +173,7 @@ ok('a word that is not one offers nothing', same(check('qxzvw', lex), { ok: fals
 
 ok('the shared result', shareText(3, ['barco', 'árbol'], 'árbol', { hint: true })
   === 'Tilde #3 2/6 💡\n\n🟨🟨🟨⬜🟨\n🟩🟩🟩🟩🟩');
-ok('the accent square is purple', shareText(1, ['sabana', 'sábana'], 'sábana').split('\n')[2] === '🟩🟪🟩🟩🟩🟩');
+ok('the accent square is blue', shareText(1, ['sabana', 'sábana'], 'sábana').split('\n')[2] === '🟩🟦🟩🟩🟩🟩');
 const lost = Array(MAX_GUESSES).fill('barco');
 ok('a lost game is X/6, with no bulb unless the hint was used', shareText(9, lost, 'árbol').startsWith('Tilde #9 X/6\n'));
 
