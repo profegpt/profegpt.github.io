@@ -254,17 +254,16 @@ const inlineSafe = (code) => code.replace(/<\/script/gi, '<\\/script').replace(/
 /**
  * The drawings, inlined. Apps Script serves no files of its own, so every
  * `/assets/art/name.svg` the page, the stylesheet or the scripts mention is
- * replaced by the picture itself as a data URI: the oil-painted WebP copies
- * (scripts/oil-paint.mjs), a few kilobytes each rather than a round trip each.
+ * replaced by the picture itself as a data URI. They are small flat SVGs, so
+ * this costs a few kilobytes each rather than a round trip each.
  */
-const ART = /\/assets\/art\/([\w-]+)\.(svg|webp)/g;
-const MIME = { svg: 'image/svg+xml', webp: 'image/webp' };
+const ART = /\/assets\/art\/([\w-]+)\.svg/g;
 
 function inlineArt(text, label) {
-  const out = text.replace(ART, (_all, name, ext) => {
-    const file = path.join(ROOT, 'public/assets/art', `${name}.${ext}`);
-    if (!fs.existsSync(file)) throw new Error(`${label}: no drawing called ${name}.${ext}`);
-    return `data:${MIME[ext]};base64,${fs.readFileSync(file).toString('base64')}`;
+  const out = text.replace(ART, (_all, name) => {
+    const file = path.join(ROOT, 'public/assets/art', `${name}.svg`);
+    if (!fs.existsSync(file)) throw new Error(`${label}: no drawing called ${name}`);
+    return `data:image/svg+xml;base64,${fs.readFileSync(file).toString('base64')}`;
   });
   if (out.includes('/assets/')) throw new Error(`${label}: an asset was not inlined for Apps Script`);
   return out;

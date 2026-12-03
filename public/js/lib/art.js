@@ -12,34 +12,34 @@ import { withBase } from './site.js';
 import { currentTheme } from './theme.js';
 
 const ART = {
-  logo: '/assets/art/logo.webp',
-  mascot: '/assets/art/mascot.webp',
-  es: '/assets/art/es.webp',
-  fr: '/assets/art/fr.webp',
-  it: '/assets/art/it.webp',
-  de: '/assets/art/de.webp',
-  nl: '/assets/art/nl.webp',
-  pt: '/assets/art/pt.webp',
+  logo: '/assets/art/logo.svg',
+  mascot: '/assets/art/mascot.svg',
+  es: '/assets/art/es.svg',
+  fr: '/assets/art/fr.svg',
+  it: '/assets/art/it.svg',
+  de: '/assets/art/de.svg',
+  nl: '/assets/art/nl.svg',
+  pt: '/assets/art/pt.svg',
   // Each country picture again in two halves on the same canvas, for the
   // home page's cards, which build the landmark and then fade the food.
-  'es-landmark': '/assets/art/es-landmark.webp',
-  'es-food': '/assets/art/es-food.webp',
-  'fr-landmark': '/assets/art/fr-landmark.webp',
-  'fr-food': '/assets/art/fr-food.webp',
-  'it-landmark': '/assets/art/it-landmark.webp',
-  'it-food': '/assets/art/it-food.webp',
-  'de-landmark': '/assets/art/de-landmark.webp',
-  'de-food': '/assets/art/de-food.webp',
-  'nl-landmark': '/assets/art/nl-landmark.webp',
-  'nl-food': '/assets/art/nl-food.webp',
-  'pt-landmark': '/assets/art/pt-landmark.webp',
-  'pt-food': '/assets/art/pt-food.webp',
-  translator: '/assets/art/translator.webp',
-  conjugator: '/assets/art/conjugator.webp',
-  dictionary: '/assets/art/dictionary.webp',
-  chat: '/assets/art/chat.webp',
-  tilde: '/assets/art/tilde.webp',
-  soon: '/assets/art/soon.webp',
+  'es-landmark': '/assets/art/es-landmark.svg',
+  'es-food': '/assets/art/es-food.svg',
+  'fr-landmark': '/assets/art/fr-landmark.svg',
+  'fr-food': '/assets/art/fr-food.svg',
+  'it-landmark': '/assets/art/it-landmark.svg',
+  'it-food': '/assets/art/it-food.svg',
+  'de-landmark': '/assets/art/de-landmark.svg',
+  'de-food': '/assets/art/de-food.svg',
+  'nl-landmark': '/assets/art/nl-landmark.svg',
+  'nl-food': '/assets/art/nl-food.svg',
+  'pt-landmark': '/assets/art/pt-landmark.svg',
+  'pt-food': '/assets/art/pt-food.svg',
+  translator: '/assets/art/translator.svg',
+  conjugator: '/assets/art/conjugator.svg',
+  dictionary: '/assets/art/dictionary.svg',
+  chat: '/assets/art/chat.svg',
+  tilde: '/assets/art/tilde.svg',
+  soon: '/assets/art/soon.svg',
 };
 
 /**
@@ -49,7 +49,7 @@ const ART = {
  * the two as the theme changes.
  */
 const DARK = {
-  mascot: '/assets/art/mascot-dark.webp',
+  mascot: '/assets/art/mascot-dark.svg',
 };
 
 const resolve = (path) => (path.startsWith('/') ? withBase(path) : path);
