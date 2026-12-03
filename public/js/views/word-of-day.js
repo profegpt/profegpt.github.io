@@ -1,4 +1,4 @@
-import { el, icon } from '../lib/dom.js';
+import { el } from '../lib/dom.js';
 import { lang, t } from '../lib/i18n.js';
 import { page } from '../lib/study.js';
 import { nextMidnight, wordOfDay } from '../lib/word-of-day.js';
@@ -33,7 +33,7 @@ export function wordCard(language, { label = null } = {}) {
       class: 'btn btn--sm',
       href: `${page('/diccionario', language)}?q=${encodeURIComponent(entry.word)}`,
       'data-link': '',
-    }, t('word.look'), icon('M5 12h14m0 0-6-6m6 6-6 6', { size: 14 })));
+    }, t('word.look')));
 
   if (entry.story) {
     const story = el('p', { class: 'wotd__story', hidden: true }, english ? entry.story.en : (entry.story[language] ?? entry.story.en));

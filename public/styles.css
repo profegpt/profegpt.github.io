@@ -1012,13 +1012,14 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
 /* --- tilde: the daily word game ------------------------------------------------ */
 
 /* Duolingo's own answer colours, which the site has otherwise no use for:
-   green for right, its purple for the accent that is not, gold for a letter
+   green for right, its blue for the accent that is not, gold for a letter
    elsewhere, grey for none. Tiles and keys are the site's buttons — a 2px
    border, a 4px bottom edge, 12px corners — filled flat. */
 .tilde {
   --green: #58cc02;
   --green-dark: #58a700;
-  --purple-dark: #a568cc;
+  --blue: #1cb0f6;
+  --blue-dark: #1899d6;
   --grey: #777777;
   --grey-dark: #5b5b5b;
   display: block;
@@ -1058,11 +1059,11 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
 .tile--filled { border-color: var(--line-hi); }
 .tile--correct, .tile--accent, .tile--present, .tile--absent { color: #fff; }
 .tile--correct { background: var(--green); border-color: var(--green-dark); }
-.tile--accent { background: var(--purple); border-color: var(--purple-dark); }
+.tile--accent { background: var(--blue); border-color: var(--blue-dark); }
 .tile--present { background: var(--gold); border-color: var(--gold-dark); }
 .tile--absent { background: var(--grey); border-color: var(--grey-dark); }
 /* The accent state carries a mark of its own as well as its colour, so it
-   never depends on telling purple from anything else. */
+   never depends on telling blue from anything else. */
 .tile--accent::after {
   content: '´';
   position: absolute;
@@ -1118,7 +1119,7 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
 .key--wide { flex: 1.6 1 0; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; display: grid; place-items: center; }
 .key--correct, .key--accent, .key--present, .key--absent { color: #fff; }
 .key--correct, .key--correct:hover { background: var(--green); border-color: var(--green-dark); }
-.key--accent, .key--accent:hover { background: var(--purple); border-color: var(--purple-dark); }
+.key--accent, .key--accent:hover { background: var(--blue); border-color: var(--blue-dark); }
 .key--present, .key--present:hover { background: var(--gold); border-color: var(--gold-dark); }
 .key--absent, .key--absent:hover { background: var(--grey); border-color: var(--grey-dark); }
 

@@ -1,4 +1,4 @@
-import { el, icon } from '../lib/dom.js';
+import { el } from '../lib/dom.js';
 import { art } from '../lib/art.js';
 import { t } from '../lib/i18n.js';
 import { DEFAULT_STUDY, page, setStudyLang, studyLang } from '../lib/study.js';
@@ -44,7 +44,7 @@ export function renderHome(main) {
   const soonBody = el('span', { class: 'langbox__english' });
 
   const enter = el('button', { class: 'btn btn--primary home__enter', type: 'button', onclick: () => go() },
-    enterLabel, icon('M5 12h14m0 0-6-6m6 6-6 6', { size: 16 }));
+    enterLabel);
 
   const boxes = LANGUAGES.map((language) => {
     const box = el('button', {

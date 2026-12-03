@@ -1354,20 +1354,26 @@ def chat():
 
 
 def tilde():
-    """Tilde, the word game: three letter tiles fanned out like the
-    conjugator's cards, in the game's own colours: yellow for a letter
-    elsewhere, purple for the wrong accent, green in front for a letter in
-    place, carrying the mark the game is named after."""
+    """Tilde, the word game: a 3x3 board of letter tiles, as a finished game
+    looks. The top row misses (grey); the middle row has a letter in place
+    (green), the letter with the wrong accent in the middle (blue, carrying
+    the mark the game is named after) and a letter elsewhere (yellow); the
+    bottom row is the solved word, three greens."""
     art = Art('tilde.svg', 96, 96)
-    s = 40
-    for col, dark, ang, cx, cy in ((GOLD, GOLD_D, -14, 30, 36), (PURPLE, PURPLE_D, -3, 46, 42), (GREEN, GREEN_D, 10, 61, 53)):
-        art.push(rotate(ang, cx, cy))
-        card_lip(art, cx - s / 2, cy - s / 2, s, s, 9, col, dark, lip=5)
-        art.pop()
-    # the tilde: one stroke, up over a hump and down through a dip
-    art.push(rotate(10, 61, 53))
-    art.line(bezier((48.5, 57), (53.5, 43), (66.5, 65), (73.5, 50)), WHITE, 6.5, what='tilde')
-    art.pop()
+    s, gap, lip = 24, 5, 3
+    x0 = (96 - 3 * s - 2 * gap) / 2
+    y0 = (96 - 3 * s - 2 * gap - lip) / 2
+    rows = (
+        ((GREY2, GREY3), (GREY2, GREY3), (GREY2, GREY3)),
+        ((GREEN, GREEN_D), (BLUE, BLUE_D), (GOLD, GOLD_D)),
+        ((GREEN, GREEN_D), (GREEN, GREEN_D), (GREEN, GREEN_D)),
+    )
+    for r, row in enumerate(rows):
+        for c, (col, dark) in enumerate(row):
+            card_lip(art, x0 + c * (s + gap), y0 + r * (s + gap), s, s, 6, col, dark, lip=lip)
+    # the tilde on the blue tile: one stroke, up over a hump and down through a dip
+    cx, cy = x0 + s + gap + s / 2, y0 + s + gap + s / 2
+    art.line(bezier((cx - 7, cy + 2), (cx - 3, cy - 6), (cx + 3, cy + 6), (cx + 7, cy - 2)), WHITE, 3.2, what='tilde')
     return art
 
 

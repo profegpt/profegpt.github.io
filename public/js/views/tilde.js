@@ -326,7 +326,7 @@ function play(root, { answers, lex }) {
       class: 'btn',
       href: `${page('/diccionario')}?q=${encodeURIComponent(lemma ?? answer)}`,
       'data-link': '',
-    }, t('tilde.lookUp'), icon('M5 12h14m0 0-6-6m6 6-6 6', { size: 14 }));
+    }, t('tilde.lookUp'));
     const conjugate = lemma ? el('a', {
       class: 'btn',
       href: `${page('/conjugacion')}?v=${encodeURIComponent(lemma)}`,

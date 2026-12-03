@@ -335,8 +335,8 @@ const SPANISH = {
       'La pista enseña una frase real con la palabra tapada, y su traducción. Quien la usa lleva una 💡 en el resultado.',
       'The hint shows a real sentence with the word blanked out, and its translation. Using it puts a 💡 in your result.'),
     howShare: two(
-      'Al compartir, 🟩 es letra en su sitio, 🟪 letra con otra tilde, 🟨 letra en otro sitio y ⬜ letra que no está.',
-      'In a shared result, 🟩 is a letter in place, 🟪 a letter with the wrong accent, 🟨 a letter elsewhere, and ⬜ a letter that is not there.'),
+      'Al compartir, 🟩 es letra en su sitio, 🟦 letra con otra tilde, 🟨 letra en otro sitio y ⬜ letra que no está.',
+      'In a shared result, 🟩 is a letter in place, 🟦 a letter with the wrong accent, 🟨 a letter elsewhere, and ⬜ a letter that is not there.'),
     state: {
       correct: two('en su sitio', 'in place'),
       accent: two('otra tilde', 'wrong accent'),

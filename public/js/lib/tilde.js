@@ -188,7 +188,7 @@ function enyeVariants(word) {
 
 // -------------------------------------------------------- the results ----
 
-const SQUARES = { correct: '🟩', accent: '🟪', present: '🟨', absent: '⬜' };
+const SQUARES = { correct: '🟩', accent: '🟦', present: '🟨', absent: '⬜' };
 
 /** The result to paste: "Tilde #3 4/6 💡", then a row of squares a guess. */
 /**
