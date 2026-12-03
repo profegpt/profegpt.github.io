@@ -53,6 +53,7 @@ export function page(config) {
     `<script type="module" src="${base}/js/app.js"></script>`,
     [
       `<script>window.__PROFEGPT_PAGES__ = ${settings};</script>`,
+      `<script>\n${inlineSafe(read('pages/ladder.js'))}\n</script>`,
       `<script>\n${inlineSafe(read('pages/client.js'))}\n</script>`,
       `<script type="module" src="${base}/js/app.js"></script>`,
     ].join('\n  '),

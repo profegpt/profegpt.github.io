@@ -46,17 +46,22 @@ const SHIM = `<script>/* runs outside script.google.com: google.script.run goes 
   var calls = {
     api: function (request) {
       request = request || {};
-      return fetch(API, {
-        method: 'POST', credentials: 'omit',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ method: request.method, url: request.url, headers: request.headers, body: request.body }),
-      }).then(function (r) {
-        if (!r.ok) throw new Error('The server could not be reached (' + r.status + ').');
-        return r.json();
-      }).then(function (o) {
-        if (!o || !o.id) throw new Error((o && o.error) || 'The server did not accept the request.');
-        return collect(o.id, Date.now() + 60000);
-      });
+      var body = JSON.stringify({ method: request.method, url: request.url, headers: request.headers, body: request.body });
+      var direct = function () {
+        return fetch(API, {
+          method: 'POST', credentials: 'omit',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: body,
+        }).then(function (r) {
+          if (!r.ok) throw new Error('The server could not be reached (' + r.status + ').');
+          return r.json();
+        }).then(function (o) {
+          if (!o || !o.id) throw new Error((o && o.error) || 'The server did not accept the request.');
+          return collect(o.id, Date.now() + 60000);
+        });
+      };
+      /* where a network blocks the web app, pages/ladder.js tries its other roads */
+      return window.__learningLadder ? window.__learningLadder.send('p', body, direct) : direct();
     },
     apiResult: function (id) { return result(id); },
   };
@@ -104,7 +109,9 @@ if (head < 0) throw new Error('no <head> in the page');
 // Base64, because a "#" colour left bare in a data: URL ends the URL there and the icon breaks.
 const globe = `data:image/svg+xml;base64,${fs.readFileSync(new URL('../public/favicon.svg', import.meta.url)).toString('base64')}`;
 const ICONS = `<link rel="icon" type="image/svg+xml" href="${globe}"><link rel="apple-touch-icon" href="${globe}">`;
-html = html.slice(0, head + 6) + ICONS + SHIM + html.slice(head + 6);
+// The backend ladder (pages/ladder.js) goes first, so the shim below finds it.
+const LADDER = `<script>${fs.readFileSync(new URL('../pages/ladder.js', import.meta.url), 'utf8')}</script>`;
+html = html.slice(0, head + 6) + LADDER + ICONS + SHIM + html.slice(head + 6);
 for (const [index, script] of [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].entries()) {
   new vm.Script(script[1], { filename: `script ${index + 1}` });
 }
