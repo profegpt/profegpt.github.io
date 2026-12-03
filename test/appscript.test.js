@@ -260,9 +260,10 @@ await test('a browser that gets real answers stops the stashing', async () => {
 
 await test('the drawings are inlined into the page, and the old photographs are not', () => {
   const html = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
-  assert.ok(html.includes('data:image/svg+xml;base64,'));
+  // The oil-painted drawings (scripts/oil-paint.mjs), as WebP data URIs.
+  assert.ok(html.includes('data:image/webp;base64,'));
   // The photographs' file names, not the cities: Tilde's word list has madrid in it.
-  assert.ok(!/(?:madrid|paris|rome)-(?:day|night)|\.webp/.test(html), 'a wallpaper made it into the page');
+  assert.ok(!/(?:madrid|paris|rome)-(?:day|night)|\/assets\/[\w/-]+\.webp/.test(html), 'a wallpaper made it into the page');
   assert.ok(!fs.existsSync(path.join(dist, 'assets')));
 });
 

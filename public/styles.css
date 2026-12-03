@@ -621,9 +621,9 @@ main[data-page] .page::before {
   background: no-repeat center / contain;
   pointer-events: none;
 }
-main[data-page="conjugacion"] .page::before { background-image: url("/assets/art/conjugator.svg"); }
-main[data-page="diccionario"] .page::before { background-image: url("/assets/art/dictionary.svg"); }
-main[data-page="tilde"] .page::before { background-image: url("/assets/art/tilde.svg"); }
+main[data-page="conjugacion"] .page::before { background-image: url("/assets/art/conjugator.webp"); }
+main[data-page="diccionario"] .page::before { background-image: url("/assets/art/dictionary.webp"); }
+main[data-page="tilde"] .page::before { background-image: url("/assets/art/tilde.webp"); }
 
 .page__head { margin-bottom: 36px; padding-right: 150px; }
 .page__head .eyebrow { display: none; }

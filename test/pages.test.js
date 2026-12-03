@@ -61,7 +61,7 @@ test('a deep link is answered with the app, not a 404 page', () => {
 test('Jekyll is switched off, and every drawing is shipped', () => {
   assert.ok(fs.existsSync(path.join(out, '.nojekyll')));
   for (const name of ['logo', 'mascot', 'es', 'fr', 'it', 'translator', 'conjugator', 'dictionary', 'chat', 'soon']) {
-    assert.ok(fs.existsSync(path.join(out, 'assets/art', `${name}.svg`)), name);
+    assert.ok(fs.existsSync(path.join(out, 'assets/art', `${name}.webp`)), name);
   }
 });
 
