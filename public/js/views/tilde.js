@@ -1,4 +1,5 @@
 import { el, icon, ICONS, clear } from '../lib/dom.js';
+import { art } from '../lib/art.js';
 import { t } from '../lib/i18n.js';
 import { page } from '../lib/study.js';
 import { PERSON_LABELS } from '../lib/conjugator.js';
@@ -76,9 +77,8 @@ export function renderTilde(main) {
 
   main.append(el('div', { class: 'page shell' },
     el('div', { class: 'page__head' },
-      el('p', { class: 'eyebrow' }, t('tilde.title')),
-      el('h1', {}, t('tilde.title')),
-      el('p', {}, t('tilde.lead'))),
+      el('h1', { class: 'sr-only' }, t('tilde.title')),
+      art('tilde', { className: 'tilde__art' })),
     root));
 
   let game = null;

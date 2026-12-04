@@ -257,9 +257,7 @@ export function renderDictionary(main) {
 
   main.append(el('div', { class: 'page shell' },
     el('div', { class: 'page__head' },
-      el('p', { class: 'eyebrow' }, t('dictionary.eyebrow')),
-      el('h1', {}, t('dictionary.title')),
-      el('p', {}, t('dictionary.lead'))),
+      el('h1', { class: 'sr-only' }, t('dictionary.title'))),
     form,
     el('div', { style: { marginTop: '34px' } }, results),
   ));

@@ -1,5 +1,4 @@
 import { el, icon, ICONS, clear, debounce, postJson } from '../lib/dom.js';
-import { art } from '../lib/art.js';
 import { pick, t } from '../lib/i18n.js';
 import { page, studyLang } from '../lib/study.js';
 import {
@@ -35,47 +34,15 @@ const MAX_CHARS = 500;
  * them is the home page, where the language is chosen (views/home.js).
  */
 export function renderTranslatorPage(main) {
-  // The name in Duolingo's huge lowercase green, the language under it, and
-  // the language's landmark on the right.
-  const hero = el('section', { class: 'hero shell' },
-    el('div', { class: 'hero__copy' },
-      el('h1', { class: 'hero__title' },
-        el('span', {}, 'profe'),
-        el('span', {}, t('translator.studyName'))),
-      el('p', { class: 'hero__sub' }, t('hero.sub')),
-      el('div', { class: 'hero__cta' },
-        el('a', { class: 'btn btn--primary', href: `${page()}#traductor`, 'data-link': '' }, t('hero.ctaTranslate')),
-        el('a', { class: 'btn', href: page('/chat'), 'data-link': '' }, t('hero.ctaChat')))),
-    el('div', { class: 'hero__art' }, art(studyLang())));
-
   const translator = el('section', { class: 'translator shell', id: 'traductor' });
   buildTranslator(translator);
 
   const finder = buildFinder();
 
-  // Tilde, the word game, is Spanish only, so only the Spanish side has its
-  // card, and the four stand two by two.
-  const tilde = studyLang() === 'es';
-  const features = el('section', { class: 'features shell' },
-    el('div', { class: `features__grid${tilde ? ' features__grid--four' : ''}` },
-      feature('conjugator', page('/conjugacion'), t('features.conjugation'), t('features.conjugationBody')),
-      feature('dictionary', page('/diccionario'), t('features.dictionary'), t('features.dictionaryBody')),
-      feature('chat', page('/chat'), t('features.chat'), t('features.chatBody')),
-      tilde ? feature('tilde', page('/tilde'), t('features.tilde'), t('features.tildeBody')) : null));
-
-  // The word of the day sits between the hero and the translator.
+  // The page opens on the translator; the dictionary search and the word of the day follow.
   const word = el('section', { class: 'wotd-row shell' }, wordCard(studyLang()));
 
-  main.append(hero, el('hr', { class: 'rule' }), word, translator, finder, features);
-}
-
-/** One of Duolingo's investor-site cards: a tilted picture, then the words. */
-function feature(picture, href, title, body) {
-  return el('a', { class: 'feature', href, 'data-link': '' },
-    art(picture, { className: 'feature__art' }),
-    el('div', {},
-      el('h3', {}, title),
-      el('p', {}, body)));
+  main.append(translator, finder, word);
 }
 
 /** Send the visitor to the dictionary page with the query already applied. */
@@ -116,10 +83,7 @@ function buildFinder() {
   return el('section', { class: 'finder', id: 'buscador' },
     el('div', { class: 'shell' },
       el('div', { class: 'finder__grid' },
-        el('div', {},
-          el('p', { class: 'eyebrow' }, t('finder.eyebrow')),
-          el('h2', {}, t('finder.title')),
-          el('p', { class: 'finder__lead' }, t('finder.lead'))),
+        el('h2', { class: 'sr-only' }, t('finder.title')),
         el('div', {},
           form,
           hints))));
@@ -278,10 +242,7 @@ function buildTranslator(root) {
 
   root.append(
     el('div', { class: 'translator__head' },
-      el('div', {},
-        el('p', { class: 'eyebrow' }, t('translator.eyebrow')),
-        el('h2', {}, t('translator.title')),
-        el('p', {}, t('translator.lead'))),
+      el('h2', { class: 'sr-only' }, t('translator.title')),
       el('button', { class: 'btn btn--primary', type: 'button', onclick: () => translate(true) }, t('translator.button'))),
     el('div', { class: 'trio' }, sourcePane, swap, targetPane),
   );
