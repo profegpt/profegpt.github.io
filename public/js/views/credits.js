@@ -66,7 +66,6 @@ export function renderCredits(main) {
       el('ul', { class: 'credits__list' }, ...group.items.map(item)))),
     el('section', { class: 'credits__group' },
       el('h2', { class: 'mood__title' }, t('credits.photos')),
-      el('p', {}, t('credits.photosNote')),
       el('ul', { class: 'credits__list' }, ...Object.entries(PHOTOS).flatMap(([code, photos]) => photos.map((photo) =>
         el('li', { class: 'credits__item' },
           el('span', { class: 'credits__language' }, `${languageName(code)}: `),

@@ -380,7 +380,6 @@ const SPANISH = {
     translations: two('Traducciones', 'Translations'),
     pronunciation: two('Pronunciación', 'Pronunciation'),
     photos: two('Fotografías', 'Photographs'),
-    photosNote: two('Pintadas al óleo a partir de las fotografías originales.', 'Painted in oil from the original photographs.'),
     noAi: two('Este sitio no usa ningún chatbot ni modelo de lenguaje de IA.', 'No AI chatbot or language model runs on this site.'),
   },
 
@@ -592,7 +591,6 @@ const FRENCH = {
     translations: deux('Traductions', 'Translations'),
     pronunciation: deux('Prononciation', 'Pronunciation'),
     photos: deux('Photographies', 'Photographs'),
-    photosNote: deux('Peintes à l’huile à partir des photographies originales.', 'Painted in oil from the original photographs.'),
     noAi: deux('Ce site n’utilise aucun chatbot ni modèle de langage d’IA.', 'No AI chatbot or language model runs on this site.'),
   },
 
@@ -804,7 +802,6 @@ const ITALIAN = {
     translations: due('Traduzioni', 'Translations'),
     pronunciation: due('Pronuncia', 'Pronunciation'),
     photos: due('Fotografie', 'Photographs'),
-    photosNote: due('Dipinte a olio a partire dalle fotografie originali.', 'Painted in oil from the original photographs.'),
     noAi: due('Questo sito non usa chatbot né modelli linguistici di IA.', 'No AI chatbot or language model runs on this site.'),
   },
 
@@ -1017,7 +1014,6 @@ const PORTUGUESE = {
     translations: dois('Traduções', 'Translations'),
     pronunciation: dois('Pronúncia', 'Pronunciation'),
     photos: dois('Fotografias', 'Photographs'),
-    photosNote: dois('Pintadas a óleo a partir das fotografias originais.', 'Painted in oil from the original photographs.'),
     noAi: dois('Este site não usa chatbots nem modelos de linguagem de IA.', 'No AI chatbot or language model runs on this site.'),
   },
 
@@ -1230,7 +1226,6 @@ const GERMAN = {
     translations: zwei('Übersetzungen', 'Translations'),
     pronunciation: zwei('Aussprache', 'Pronunciation'),
     photos: zwei('Fotografien', 'Photographs'),
-    photosNote: zwei('Als Ölbilder nach den Originalfotos gemalt.', 'Painted in oil from the original photographs.'),
     noAi: zwei('Diese Seite nutzt keinen KI-Chatbot und kein Sprachmodell.', 'No AI chatbot or language model runs on this site.'),
   },
 
@@ -1443,7 +1438,6 @@ const DUTCH = {
     translations: twee('Vertalingen', 'Translations'),
     pronunciation: twee('Uitspraak', 'Pronunciation'),
     photos: twee('Foto\'s', 'Photographs'),
-    photosNote: twee('In olieverf geschilderd naar de oorspronkelijke foto\'s.', 'Painted in oil from the original photographs.'),
     noAi: twee('Deze site gebruikt geen AI-chatbot of taalmodel.', 'No AI chatbot or language model runs on this site.'),
   },
 

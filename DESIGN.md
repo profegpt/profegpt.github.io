@@ -40,8 +40,8 @@ fill. Nothing is wrapped in a card for the sake of it.
 
 ## Pictures
 Photographs of each country (landmarks, cities, landscapes, food, festivals),
-painted in oil with an anisotropic Kuwahara filter whose strokes follow the
-edges, painted at each display size (`scripts/paint-photos.py`), credited on
+shown as they were taken (no filter; the oil-painted set is kept at the git tag
+`painted-photos`), credited on
 the Credits page, no captions. They are spread over the site
 (`PLAN` in `public/js/data/photos.js`): behind half of the translator, under
 "find a word", beside the word of the day, and one themed section per page in

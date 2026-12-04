@@ -4,7 +4,7 @@ import { PHOTOS, PLAN } from '../data/photos.js';
 
 /**
  * The pictures: photographs of the country whose language is being studied,
- * painted in oil (scripts/paint-photos.py) and credited on the Credits page.
+ * as they were taken, credited on the Credits page.
  * They are spread over the site rather than gathered in one place:
  *
  *   - behind half of the translator, under "find a word", beside the word of
@@ -31,7 +31,7 @@ export function photoUrl(lang, name, small = false) {
 
 const find = (lang, name) => PHOTOS[lang]?.find((photo) => photo.name === name) || null;
 
-/** A painted picture as an <img>, both sizes offered, loaded when near. */
+/** A photograph as an <img>, both sizes offered, loaded when near. */
 export function picture(lang, name, { className = '', sizes = '(max-width: 760px) 100vw, 50vw' } = {}) {
   const photo = find(lang, name);
   if (!photo) return null;
@@ -88,7 +88,7 @@ export function inline(lang, path, className, sizes = '(max-width: 760px) 100vw,
   return (PLAN[lang]?.inline?.[path] || []).map((name) => picture(lang, name, { className, sizes }));
 }
 
-/** The landmark, painted, for the language page. */
+/** The landmark, for the language page. */
 export function landmark(lang, className) {
   return picture(lang, 'landmark', { className, sizes: '(max-width: 760px) 50vw, 25vw' });
 }

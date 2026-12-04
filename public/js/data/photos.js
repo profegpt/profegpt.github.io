@@ -1,6 +1,6 @@
 /**
- * The photographs, painted in oil from Wikimedia Commons originals by
- * scripts/paint-photos.py, with what their licences ask for: the author, the
+ * The photographs, Wikimedia Commons originals shown as they were taken
+ * (scaled to 1200 and 600 pixels wide), with what their licences ask for: the author, the
  * licence and a link to the original (shown on the Credits page). color is a
  * picture's mean colour, which tints the section it sits in.
  */
