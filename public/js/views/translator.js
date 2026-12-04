@@ -133,7 +133,7 @@ function buildTranslator(root) {
     type: 'button',
     title: t('translator.listen'),
     'aria-label': t('translator.listen'),
-  }, icon(ICONS.speaker, { size: 15 }));
+  }, icon(ICONS.speaker, { size: 16 }));
 
   listen.addEventListener('click', async () => {
     const text = output.textContent.trim();
@@ -176,7 +176,7 @@ function buildTranslator(root) {
   paintListen();
 
   const copy = el('button', { class: 'btn btn--sm', type: 'button', title: t('translator.copy') },
-    icon(ICONS.copy, { size: 13 }), t('translator.copy'));
+    icon(ICONS.copy, { size: 14 }), t('translator.copy'));
 
   copy.addEventListener('click', async () => {
     if (!output.textContent.trim()) return;

@@ -28,8 +28,8 @@ function describeFlags(result, language) {
   const parts = [];
   if (result.flags.stemChange) {
     parts.push(language === 'es'
-      ? `con cambio de raíz ${result.flags.stemChange.replace(':', '/')}`
-      : `with a ${result.flags.stemChange.replace(':', '/')} stem change`);
+      ? `con cambio de raíz ${result.flags.stemChange.replace(':', ' → ')}`
+      : `with a ${result.flags.stemChange.replace(':', ' → ')} stem change`);
   }
   if (result.flags.irregular) parts.push('irregular');
   if (result.flags.derivedFrom) {

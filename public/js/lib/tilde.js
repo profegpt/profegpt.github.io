@@ -152,38 +152,16 @@ export function lexicon(guesses) {
 }
 
 /**
- * Whether a guess can be played.
+ * Whether a guess can be played: a word once its accents are set aside. It is played exactly as typed, with no
+ * correction (futbol stays futbol, and the board shows the missing accent in blue), because putting the accents in
+ * is the player's job. Ñ is its own letter, so manana is not mañana.
  *
- *   { ok: true }                       a word: it is scored and uses a turn
- *   { ok: false, suggestions: [...] }  not a word as typed, but the same letters
- *                                      with other accents are — cancion for
- *                                      canción — so the player is asked, and
- *                                      keeps the turn
- *   { ok: false, suggestions: [] }     not a word at all
- *
- * Failing an accent, an n where ñ belongs is offered too (manana → mañana):
- * someone on a keyboard without ñ has made a typing slip, not a guess.
+ *   { ok: true }   a word, accents right or not: it is scored and uses a turn
+ *   { ok: false }  not a word at all: the turn is kept
  */
 export function check(guess, lex) {
   const word = String(guess).toLowerCase().normalize('NFC');
-  if (lex.words.has(word)) return { ok: true, suggestions: [] };
-  let suggestions = lex.byPlain.get(plain(word)) ?? [];
-  if (!suggestions.length) {
-    suggestions = enyeVariants(plain(word)).flatMap((key) => lex.byPlain.get(key) ?? []);
-  }
-  return { ok: false, suggestions: [...suggestions].sort() };
-}
-
-/** Every spelling with one or more of a word's n's turned to ñ. */
-function enyeVariants(word) {
-  const at = [...word].flatMap((letter, i) => (letter === 'n' ? [i] : []));
-  const out = [];
-  for (let mask = 1; mask < 2 ** at.length; mask += 1) {
-    const chars = [...word];
-    at.forEach((i, bit) => { if (mask & (1 << bit)) chars[i] = 'ñ'; });
-    out.push(chars.join(''));
-  }
-  return out;
+  return { ok: lex.words.has(word) || lex.byPlain.has(plain(word)) };
 }
 
 // -------------------------------------------------------- the results ----

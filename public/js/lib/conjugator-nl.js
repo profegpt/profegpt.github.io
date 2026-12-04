@@ -372,7 +372,7 @@ function stemOf(root, names) {
   if (/([bcdfgklmnprstz])\1$/.test(raw)) {
     // A doubled consonant closes the syllable in the infinitive only.
     stem = raw.slice(0, -1);
-    ortho.push(`${raw.slice(-2)}/${raw.at(-1)}`);
+    ortho.push(`${raw.slice(-2)} → ${raw.at(-1)}`);
   } else {
     // A single a, e, o or u before a single final consonant is long in the
     // infinitive's open syllable; it doubles when the syllable closes. Not
@@ -393,7 +393,7 @@ function stemOf(root, names) {
         // The trema goes once the vowels no longer collide: kopiëren → kopieer; creëren → creëer.
         const doubled = vowel === 'ë' ? (previous === 'i' ? 'ee' : 'ëe') : vowel + vowel;
         stem = head + doubled + consonant;
-        ortho.push(`${vowel}/${doubled}`);
+        ortho.push(`${vowel} → ${doubled}`);
       }
     }
   }
@@ -401,10 +401,10 @@ function stemOf(root, names) {
   // v and z are not written at the end of a word.
   if (stem.endsWith('v')) {
     stem = `${stem.slice(0, -1)}f`;
-    ortho.push('v/f');
+    ortho.push('v → f');
   } else if (stem.endsWith('z')) {
     stem = `${stem.slice(0, -1)}s`;
-    ortho.push('z/s');
+    ortho.push('z → s');
   }
 
   // 't kofschip, judged on the infinitive's own consonant: leven → leefde.

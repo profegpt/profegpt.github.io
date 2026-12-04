@@ -238,9 +238,9 @@ function spellingKind(full) {
 }
 
 const SPELLING_LABELS = {
-  h: (stem) => `${stem.at(-1)}/${stem.at(-1)}h`,
-  ci: (stem) => `${stem.slice(-2)}/${stem.at(-2)}`,
-  i: () => 'ii/i',
+  h: (stem) => `${stem.at(-1)} → ${stem.at(-1)}h`,
+  ci: (stem) => `${stem.slice(-2)} → ${stem.at(-2)}`,
+  i: () => 'ii → i',
   í: () => 'í tonica',
 };
 

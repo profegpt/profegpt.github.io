@@ -189,10 +189,10 @@ results.push(pt('conjugate propor').then((result) => {
   ok('propor is conjugated like pôr', /conjugated like \*pôr\*/.test(body) && /of the pôr family/.test(body), body.slice(0, 160));
 }));
 results.push(pt('conjuga dormir').then((result) => {
-  ok('dormir names its vowel change', /alternância vocálica o\/u/.test(text(result.blocks)), text(result.blocks).slice(0, 160));
+  ok('dormir names its vowel change', /alternância vocálica o → u/.test(text(result.blocks)), text(result.blocks).slice(0, 160));
 }));
 results.push(pt('conjuga ficar').then((result) => {
-  ok('ficar names its spelling change', /ortografia c\/qu/.test(text(result.blocks)), text(result.blocks).slice(0, 160));
+  ok('ficar names its spelling change', /ortografia c → qu/.test(text(result.blocks)), text(result.blocks).slice(0, 160));
 }));
 ok('ser is hairy', PACK.isHairy(conjugate('ser')) && PACK.isHairy(conjugate('pôr')) && PACK.isHairy(conjugate('fazer')));
 ok('manter is not', !PACK.isHairy(conjugate('manter')) && !PACK.isHairy(conjugate('falar')));

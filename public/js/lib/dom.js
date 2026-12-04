@@ -41,9 +41,27 @@ const SVG_NS = 'http:' + '/' + '/www.w3.org/2000/svg';
  * than outlines at 16px, which is the size these run at in the header.
  */
 // Every drawn icon on the site is a 2px line on a 24px grid (DESIGN.md).
-export function icon(shape, { size = 18, fill = false, width = 2 } = {}) {
+/**
+ * Where each icon's drawing sits in its 24px box: the box round its filled parts and the box round the centre lines
+ * of its stroked parts (measured with getBBox). icon() centres the ink, not the nominal box, so every icon sits
+ * exactly in the middle of its button at any size.
+ */
+const BOXES = {"swap":{"fill":null,"stroke":[3.5,4,20.5,20]},"search":{"fill":null,"stroke":[3,3,21,21]},"copy":{"fill":null,"stroke":[3,3,19,21]},"send":{"fill":null,"stroke":[4,4,21,21]},"speaker":{"fill":[4,5.3,12,18.7],"stroke":[15.4,7,20.119,17]},"down":{"fill":null,"stroke":[6,5,18,19]},"bulb":{"fill":[5.53,2.6,18.47,17.1],"stroke":[9.6,20.4,14.4,20.4]},"info":{"fill":[2.5,2.5,21.5,21.5],"stroke":null},"close":{"fill":null,"stroke":[5,5,19,19]},"podium":{"fill":null,"stroke":[3,6,21,18]},"help":{"fill":null,"stroke":[8,4.479,16,19.6]},"backspace":{"fill":null,"stroke":[5,6,21,18]},"lock":{"fill":[4.6,10.2,19.4,20.8],"stroke":[8.4,4,15.6,10.2]},"unlock":{"fill":[4.6,10.2,19.4,20.8],"stroke":[8.4,4.038,15.3,10.2]},"sun":{"fill":[7.598,7.6,16.4,16.4],"stroke":[2.3,2.3,21.7,21.7]},"moon":{"fill":[3.083,3.5,20.5,20.917],"stroke":null},"gear":{"fill":null,"stroke":[2.64,2.64,21.36,21.36]}};
+
+function centred(shape, size) {
+  const name = Object.keys(ICONS).find((key) => ICONS[key] === shape);
+  const box = name && BOXES[name];
+  if (!box) return '0 0 24 24';
+  const half = 24 / size; // half of a 2px line, in the drawing's units
+  const parts = [box.fill, box.stroke && [box.stroke[0] - half, box.stroke[1] - half, box.stroke[2] + half, box.stroke[3] + half]].filter(Boolean);
+  const x = (Math.min(...parts.map((b) => b[0])) + Math.max(...parts.map((b) => b[2]))) / 2;
+  const y = (Math.min(...parts.map((b) => b[1])) + Math.max(...parts.map((b) => b[3]))) / 2;
+  return `${+(x - 12).toFixed(3)} ${+(y - 12).toFixed(3)} 24 24`;
+}
+
+export function icon(shape, { size = 18, fill = false } = {}) {
   const svg = document.createElementNS(SVG_NS, 'svg');
-  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('viewBox', centred(shape, size));
   svg.setAttribute('width', size);
   svg.setAttribute('height', size);
   svg.setAttribute('stroke-linecap', 'round');
@@ -61,7 +79,9 @@ export function icon(shape, { size = 18, fill = false, width = 2 } = {}) {
     } else {
       node.setAttribute('fill', 'none');
       node.setAttribute('stroke', 'currentColor');
-      node.setAttribute('stroke-width', String(part.width ?? width));
+      // Every line is 2px on screen at any icon size: the width does not scale with the drawing.
+      node.setAttribute('stroke-width', '2');
+      node.setAttribute('vector-effect', 'non-scaling-stroke');
     }
     svg.appendChild(node);
   }
@@ -101,6 +121,10 @@ export const ICONS = {
   // Tilde's delete key: a tag pointing left, with a cross in it.
   // A × whose ink runs edge to edge of its 24px box (with round caps), so it lines up with a padding exactly.
   close: 'M5 5l14 14M19 5L5 19',
+  // Tilde's numbers: a podium. The third-place block (right) is a square; second (left) is one and a half squares
+  // tall, first (middle) two. One outline with two dividers, so no line is drawn twice; nothing overshoots.
+  podium: 'M3 18V9h6V6h6v6h6v6ZM9 9v9M15 12v6',
+  help: 'M8 8.5a4 4 0 1 1 5.7 3.6c-1.1.5-1.7 1.4-1.7 2.6v.8M12 19.5v.1',
   backspace: 'M9 6h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-4-6 4-6Zm3.5 3.5 5 5m0-5-5 5',
 
   // Solid bodies with a stroked shackle: an all-outline padlock turns to mush
@@ -123,12 +147,8 @@ export const ICONS = {
   // One filled crescent, cut by a second circle rather than stroked.
   moon: [{ d: 'M20.5 14.6A8.9 8.9 0 0 1 9.4 3.5a8.9 8.9 0 1 0 11.1 11.1z', fill: true }],
 
-  // The settings gear: eight square teeth round a ring, stroked rather than
-  // filled so the hole in the middle survives at header size.
-  gear: [{
-    d: 'M10.3 2.5h3.4l.5 2.6 1.6.7 2.2-1.5 2.4 2.4-1.5 2.2.7 1.6 2.6.5v3.4l-2.6.5-.7 1.6 1.5 2.2-2.4 2.4-2.2-1.5-1.6.7-.5 2.6h-3.4l-.5-2.6-1.6-.7-2.2 1.5-2.4-2.4 1.5-2.2-.7-1.6-2.6-.5v-3.4l2.6-.5.7-1.6-1.5-2.2 2.4-2.4 2.2 1.5 1.6-.7zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
-    width: 1.8,
-  }],
+  // The settings gear: eight teeth round a ring, computed to be exactly symmetric about the centre (12, 12).
+  gear: 'M10.07 5.27L10.35 2.64L13.65 2.64L13.93 5.27A7 7 0 0 1 15.39 5.88L17.45 4.22L19.78 6.55L18.12 8.61A7 7 0 0 1 18.73 10.07L21.36 10.35L21.36 13.65L18.73 13.93A7 7 0 0 1 18.12 15.39L19.78 17.45L17.45 19.78L15.39 18.12A7 7 0 0 1 13.93 18.73L13.65 21.36L10.35 21.36L10.07 18.73A7 7 0 0 1 8.61 18.12L6.55 19.78L4.22 17.45L5.88 15.39A7 7 0 0 1 5.27 13.93L2.64 13.65L2.64 10.35L5.27 10.07A7 7 0 0 1 5.88 8.61L4.22 6.55L6.55 4.22L8.61 5.88A7 7 0 0 1 10.07 5.27ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
 };
 
 export function debounce(fn, wait) {

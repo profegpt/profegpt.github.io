@@ -1586,3 +1586,13 @@ table.conj thead tr:last-child th { border-bottom: 2px solid var(--line); }
 .tilde__end:focus, .tilde__info:focus { outline: none; }
 .tilde__end .tilde__result { padding: 0; border: 0; border-radius: 0; background: none; }
 .tilde__info::backdrop { background: color-mix(in srgb, var(--text) 40%, transparent); }
+/* "cambiar idioma": the same text colour as the other items in the header, outline kept */
+.nav__switch { color: var(--text-faint); }
+.nav__switch:hover, .nav__switch.is-active { color: var(--text-dim); }
+
+/* Icons are boxes, not letters: no baseline gap, never squeezed, so each sits exactly in the middle of its button */
+button svg, a svg, .key svg { display: block; flex: none; }
+/* Tilde's numbers: aligned on the left edge like the title and "intentos", never centred, labels on one line */
+.tilde__numbers { grid-template-columns: repeat(4, max-content); justify-content: start; column-gap: var(--sp-6); row-gap: var(--sp-4); text-align: left; }
+.tilde__numbers dt { white-space: nowrap; }
+@media (max-width: 480px) { .tilde__numbers { grid-template-columns: repeat(2, max-content); column-gap: var(--sp-7); } }

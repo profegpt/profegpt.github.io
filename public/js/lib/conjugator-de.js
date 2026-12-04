@@ -88,11 +88,11 @@ export const CLASS_LABELS = {
 
 /** The present-tense vowel changes of du and er, as the card shows them. */
 export const STEM_CHANGE_LABELS = {
-  'e→i': 'e/i',
-  'e→ie': 'e/ie',
-  'a→ä': 'a/ä',
-  'au→äu': 'au/äu',
-  'o→ö': 'o/ö',
+  'e→i': 'e → i',
+  'e→ie': 'e → ie',
+  'a→ä': 'a → ä',
+  'au→äu': 'au → äu',
+  'o→ö': 'o → ö',
 };
 
 const VOWEL = /[aeiouäöüy]/;
@@ -443,9 +443,9 @@ class GermanVerb {
   /** What the card says after "Schreibung": the adjustment that only keeps the spelling right. */
   ortho() {
     if (this.irr.praesens) return null;
-    if (this.kind === 'eln') return '-ele/-le';
+    if (this.kind === 'eln') return '-ele → -le';
     if (this.insert) return 'e-Einschub';
-    if (this.kind === 'en' && SIBILANT.test(this.stem)) return '-st/-t';
+    if (this.kind === 'en' && SIBILANT.test(this.stem)) return '-st → -t';
     return null;
   }
 }

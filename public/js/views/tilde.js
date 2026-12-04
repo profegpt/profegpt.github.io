@@ -175,20 +175,6 @@ function play(root, { answers, lex }) {
   const say = (...parts) => message.replaceChildren(...parts);
 
   /** "¿Querías decir canción?" — and the word, pressed, goes into the row. */
-  function offer(suggestions) {
-    const parts = [t('tilde.didYouMean'), ' '];
-    suggestions.slice(0, 3).forEach((word, i) => {
-      if (i) parts.push(` ${t('tilde.or')} `);
-      parts.push(el('button', {
-        class: 'tilde__suggestion',
-        type: 'button',
-        lang: 'es',
-        onclick: () => { state.typing = letters(word); paintTyping(); say(); },
-      }, word));
-    });
-    parts.push('?');
-    say(...parts);
-  }
 
   // --- the keyboard --------------------------------------------------------
 
@@ -241,9 +227,8 @@ function play(root, { answers, lex }) {
     const word = state.typing.join('');
     const verdict = check(word, lex);
     if (!verdict.ok) {
-      // Not a word: the turn is kept, and an accent slip is offered its word.
-      if (verdict.suggestions.length) offer(verdict.suggestions);
-      else say(t('tilde.unknown', { word }));
+      // Not a word: the turn is kept. A word with its accents wrong or missing is played as typed, never corrected.
+      say(t('tilde.unknown', { word }));
       return;
     }
     state.guesses.push(word);
@@ -379,7 +364,7 @@ function play(root, { answers, lex }) {
   const help = el('button', {
     class: 'tilde__tool tilde__help', type: 'button', 'aria-label': t('tilde.colours'), title: t('tilde.colours'),
     onclick: () => show(info),
-  }, drawn('M8 8.5a4 4 0 1 1 5.7 3.6c-1.1.5-1.7 1.4-1.7 2.6v.8M12 19.5v.1'));
+  }, drawn(ICONS.help));
   const closeStats = el('button', { class: 'tilde__info-close', type: 'button', 'aria-label': t('tilde.close') }, icon(ICONS.close, { size: 24 }));
   const statsDialog = el('dialog', { class: 'tilde__info tilde__statsdlg', 'aria-label': t('tilde.stats') }, closeStats, statsBox);
   closeStats.addEventListener('click', () => statsDialog.close());
@@ -389,7 +374,7 @@ function play(root, { answers, lex }) {
   const statsButton = el('button', {
     class: 'tilde__tool tilde__statsbtn', type: 'button', 'aria-label': t('tilde.stats'), title: t('tilde.stats'),
     onclick: () => show(statsDialog),
-  }, drawn('M3 21h18M4 21v-7h5v7M9.5 21V7h5v14M15 21V11h5v10'));
+  }, drawn(ICONS.podium));
   // The game in the middle, as large as the window allows; what belongs to Tilde on either side.
   const left = el('aside', { class: 'tilde__side' },
     el('h2', { class: 'tilde__name' }, 'tilde'),

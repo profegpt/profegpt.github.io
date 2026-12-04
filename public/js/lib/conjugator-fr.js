@@ -520,7 +520,7 @@ export function conjugate(input, { plain = false } = {}) {
     flags: {
       irregular: Boolean(verb.base),
       stemChange: verb.change?.kind ?? null,
-      ortho: verb.soften ? (verb.soften === 'c' ? 'c/ç' : 'g/ge') : null,
+      ortho: verb.soften ? (verb.soften === 'c' ? 'c → ç' : 'g → ge') : null,
       derivedFrom: verb.prefix ? verb.base : null,
       auxiliary: auxName,
       group: verb.class === 'er' ? 1 : (verb.class === 'ir' && !verb.shortIr && !verb.base) ? 2 : 3,

@@ -120,12 +120,12 @@ expect('arguir', 'indicativo.preteritoPerfeito', ['argui', 'arguiste', 'arguiu',
 expect('averiguar', 'indicativo.presente', ['averiguo', 'averiguas', 'averigua', 'averiguamos', 'averiguais', 'averiguam']);
 expect('averiguar', 'indicativo.preteritoPerfeito', ['averiguei', 'averiguaste', 'averiguou', 'averiguámos', 'averiguastes', 'averiguaram']);
 expect('perdoar', 'indicativo.presente', ['perdoo', 'perdoas', 'perdoa', 'perdoamos', 'perdoais', 'perdoam']);
-check('ficar is flagged c/qu', conjugate('ficar').flags.ortho === 'c/qu');
-check('chegar is flagged g/gu', conjugate('chegar').flags.ortho === 'g/gu');
-check('começar is flagged ç/c', conjugate('começar').flags.ortho === 'ç/c');
-check('conhecer is flagged c/ç', conjugate('conhecer').flags.ortho === 'c/ç');
-check('dirigir is flagged g/j', conjugate('dirigir').flags.ortho === 'g/j');
-check('erguer is flagged gu/g', conjugate('erguer').flags.ortho === 'gu/g');
+check('ficar is flagged c → qu', conjugate('ficar').flags.ortho === 'c → qu');
+check('chegar is flagged g → gu', conjugate('chegar').flags.ortho === 'g → gu');
+check('começar is flagged ç → c', conjugate('começar').flags.ortho === 'ç → c');
+check('conhecer is flagged c → ç', conjugate('conhecer').flags.ortho === 'c → ç');
+check('dirigir is flagged g → j', conjugate('dirigir').flags.ortho === 'g → j');
+check('erguer is flagged gu → g', conjugate('erguer').flags.ortho === 'gu → g');
 check('falar has no spelling flag', conjugate('falar').flags.ortho === null);
 check('ficar is not irregular', conjugate('ficar').flags.irregular === false);
 check('fiquei is not an irregular cell', !irregularCells('ficar').has('indicativo.preteritoPerfeito.eu'));
@@ -265,7 +265,7 @@ check('construir is flagged u→ó', conjugate('construir').flags.stemChange ===
 check('sair is flagged a→ai', conjugate('sair').flags.stemChange === 'a→ai');
 check('proibir is flagged i→í', conjugate('proibir').flags.stemChange === 'i→í');
 check('reunir is flagged u→ú', conjugate('reunir').flags.stemChange === 'u→ú');
-check('atribuir is flagged i/í', conjugate('atribuir').flags.ortho === 'i/í');
+check('atribuir is flagged i → í', conjugate('atribuir').flags.ortho === 'i → í');
 check('saímos is not an irregular cell', !irregularCells('sair').has('indicativo.presente.nos'));
 check('saio is an irregular cell', irregularCells('sair').has('indicativo.presente.eu'));
 

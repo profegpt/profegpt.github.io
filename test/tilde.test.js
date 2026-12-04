@@ -159,15 +159,13 @@ for (const answer of ANSWERS) {
 
 // ------------------------------------------------------ did you mean ----
 
-const cancion = check('cancion', lex);
-ok('cancion is not played', cancion.ok === false);
-ok('cancion offers canción', same(cancion.suggestions, ['canción']), cancion.suggestions.join(', '));
-ok('pidio offers pidió', same(check('pidio', lex).suggestions, ['pidió']));
-ok('arbol offers árbol', same(check('arbol', lex).suggestions, ['árbol']));
-ok('a wrong accent is put right too', check('cánción', lex).suggestions.includes('canción'));
-ok('manana offers mañana', check('manana', lex).suggestions.includes('mañana'));
+// No correction: a word with missing or wrong accents is played as typed.
+ok('cancion is played as typed', check('cancion', lex).ok === true);
+ok('futbol is played as typed', check('futbol', lex).ok === true);
+ok('cánción is played as typed', check('cánción', lex).ok === true);
 ok('canción is played', check('canción', lex).ok && check('CANCIÓN', lex).ok);
-ok('a word that is not one offers nothing', same(check('qxzvw', lex), { ok: false, suggestions: [] }));
+ok('manana is not mañana (ñ is its own letter)', check('manana', lex).ok === lex.words.has('manana'));
+ok('a word that is not one is refused', check('qxzvw', lex).ok === false);
 
 // ------------------------------------------------------------ results ----
 

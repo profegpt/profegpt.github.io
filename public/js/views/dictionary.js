@@ -247,7 +247,7 @@ export function renderDictionary(main) {
 
   const form = el('form', { class: 'search' },
     el('div', { class: 'search__field' },
-      icon(ICONS.search, { size: 15 }),
+      icon(ICONS.search, { size: 16 }),
       input,
       el('button', { class: 'btn btn--primary btn--sm', type: 'submit' }, t('dictionary.button'))));
 

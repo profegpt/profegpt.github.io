@@ -303,3 +303,36 @@ window.addEventListener('studychange', paintChrome);
 paintChrome();
 
 navigate();
+
+// Icon buttons on whole pixels. A button that follows text (a word, a label) can land on a fractional position. The
+// browser rounds an icon's drawing to a whole pixel but paints the button's border where it falls, so the icon looks a
+// hair off centre. Each icon-only button in the normal flow is moved by under half a pixel onto the pixel grid with a
+// relative offset (applied before the browser rounds, unlike a transform, and nothing else on the page moves).
+let snapQueued = false;
+function snapIcons() {
+  snapQueued = false;
+  for (const button of document.querySelectorAll('button, a')) {
+    if (!button.querySelector(':scope > svg') || button.textContent.trim()) continue;
+    if (!button.dataset.snap) {
+      if (getComputedStyle(button).position !== 'static') continue; // placed by the stylesheet on whole pixels already
+      button.dataset.snap = '1';
+      button.style.position = 'relative';
+    }
+    button.style.left = '0px';
+    button.style.top = '0px';
+    // The icon's own box is what the browser rounds, so it is the icon that is put on whole pixels (a button of
+    // fractional width, such as a keyboard key, has a fractional middle).
+    const box = button.querySelector(':scope > svg').getBoundingClientRect();
+    if (!box.width) continue;
+    const dx = Math.round(box.left) - box.left;
+    const dy = Math.round(box.top) - box.top;
+    button.style.left = `${dx.toFixed(3)}px`;
+    button.style.top = `${dy.toFixed(3)}px`;
+  }
+}
+const queueSnap = () => { if (!snapQueued) { snapQueued = true; requestAnimationFrame(snapIcons); } };
+new MutationObserver(queueSnap).observe(document.body, { childList: true, subtree: true });
+window.addEventListener('resize', queueSnap);
+document.fonts?.ready.then(queueSnap);
+document.addEventListener('transitionend', queueSnap);
+queueSnap();

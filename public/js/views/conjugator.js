@@ -74,14 +74,14 @@ export const ENGINES = {
       ['conjugator.compoundGer', 'gerundioCompuesto'],
     ],
     stemChangeLabels: {
-      'e:ie': 'e/ie',
-      'o:ue': 'o/ue',
-      'e:i': 'e/i',
-      'u:ue': 'u/ue',
-      'i:ie': 'i/ie',
-      'o:hue': 'o/hue',
-      'i:í': 'i/í',
-      'u:ú': 'u/ú',
+      'e:ie': 'e → ie',
+      'o:ue': 'o → ue',
+      'e:i': 'e → i',
+      'u:ue': 'u → ue',
+      'i:ie': 'i → ie',
+      'o:hue': 'o → hue',
+      'i:í': 'i → í',
+      'u:ú': 'u → ú',
       uir: 'inserta y',
     },
     // The RAE publishes its own tables; the local ones are merged under them.
@@ -123,9 +123,9 @@ export const ENGINES = {
       ['conjugator.compoundGer', 'participeCompose'],
     ],
     stemChangeLabels: {
-      'e→è': 'e/è',
-      'é→è': 'é/è',
-      'y→i': 'y/i',
+      'e→è': 'e → è',
+      'é→è': 'é → è',
+      'y→i': 'y → i',
       double: 'consonne doublée',
     },
     // There is no French authority with an API to merge in — see
@@ -170,7 +170,7 @@ export const ENGINES = {
       ['conjugator.compoundGer', 'gerundioPassato'],
     ],
     // The only stem change Italian has is the -isc- infix; spelling changes
-    // (c/ch, gi/g) come from the engine already worded for display.
+    // (c → ch, gi → g) come from the engine already worded for display.
     stemChangeLabels: { isc: '-isc-' },
     // As for French, there is no authority with an API, so the engine is the table.
     authoritative: false,
@@ -353,7 +353,7 @@ export function renderConjugator(main) {
     el('div', { class: 'toolbar' },
       tabs,
       el('div', { class: 'search' },
-        el('div', { class: 'search__field' }, icon(ICONS.search, { size: 15 }), searchInput),
+        el('div', { class: 'search__field' }, icon(ICONS.search, { size: 16 }), searchInput),
         suggestions)),
     results,
   ));

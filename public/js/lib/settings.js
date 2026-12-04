@@ -78,6 +78,10 @@ export function mountSettings(holder) {
   function open() {
     panel = build();
     holder.appendChild(panel);
+    // In the header the menu hangs below the header's own bottom line, a 12px gap clear of it, at any header height
+    // (one row on a computer, two on a phone), so its rounded corner never crosses that line.
+    const bar = document.documentElement.classList.contains('is-tilde') ? null : button.closest('header, .site-header, .nav');
+    if (bar) panel.style.top = `${Math.round(bar.getBoundingClientRect().bottom - holder.getBoundingClientRect().top + 12)}px`;
     button.setAttribute('aria-expanded', 'true');
 
     // Deferred so the click that opened the menu does not immediately shut it.

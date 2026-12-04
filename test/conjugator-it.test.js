@@ -110,8 +110,8 @@ expect('studiare', 'congiuntivo.presente', ['studi', 'studi', 'studi', 'studiamo
 expect('inviare', 'indicativo.presente', ['invio', 'invii', 'invia', 'inviamo', 'inviate', 'inviano']);
 expect('inviare', 'congiuntivo.presente', ['invii', 'invii', 'invii', 'inviamo', 'inviate', 'inviino']);
 expect('inviare', 'indicativo.futuro', ['invierò', 'invierai', 'invierà', 'invieremo', 'invierete', 'invieranno']);
-check('cercare is flagged c/ch', conjugate('cercare').flags.ortho === 'c/ch');
-check('mangiare is flagged gi/g', conjugate('mangiare').flags.ortho === 'gi/g');
+check('cercare is flagged c → ch', conjugate('cercare').flags.ortho === 'c → ch');
+check('mangiare is flagged gi → g', conjugate('mangiare').flags.ortho === 'gi → g');
 
 // --- the auxiliaries -------------------------------------------------------
 expect('essere', 'indicativo.presente', ['sono', 'sei', 'è', 'siamo', 'siete', 'sono']);

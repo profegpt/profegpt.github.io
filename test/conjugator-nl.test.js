@@ -132,10 +132,10 @@ expect('kopiëren', 'indicatief.ovt', six('kopieerde', 'kopieerden'));
 expect('kopiëren', 'vormen.voltooidDeelwoord', 'gekopieerd');
 expect('beamen', 'indicatief.ott', ott('beaam', 'beaamt', 'beamen'));
 expect('evalueren', 'indicatief.ott', ott('evalueer', 'evalueert', 'evalueren'));
-check('leven is flagged v/f', conjugate('leven').flags.ortho === 'e/ee, v/f');
-check('reizen is flagged z/s', conjugate('reizen').flags.ortho === 'z/s');
-check('lopen is flagged o/oo', conjugate('lopen').flags.ortho === 'o/oo');
-check('zitten is flagged tt/t', conjugate('zitten').flags.ortho === 'tt/t');
+check('leven is flagged v → f', conjugate('leven').flags.ortho === 'e → ee, v → f');
+check('reizen is flagged z → s', conjugate('reizen').flags.ortho === 'z → s');
+check('lopen is flagged o → oo', conjugate('lopen').flags.ortho === 'o → oo');
+check('zitten is flagged tt → t', conjugate('zitten').flags.ortho === 'tt → t');
 check('werken has no spelling flag', conjugate('werken').flags.ortho === null);
 check('no stem changes', conjugate('lopen').flags.stemChange === null && Object.keys(STEM_CHANGE_LABELS).length === 0);
 
