@@ -5,19 +5,22 @@ replaced (the current one is borrowed); everything else here is settled.
 
 ## Type
 Two families: `--display` (Fredoka) for headings and the wordmark, `--sans`
-(Nunito) for everything else. Six sizes, each with one job:
+(Nunito) for everything else. Three sizes only:
 
 | Token | Size | Job |
 |---|---|---|
-| `--t-cap` | 13px | captions, chips, small labels, the footer |
-| `--t-small` | 15px | interface text: buttons, the nav, form labels |
-| `--t-body` | 17px | reading text: definitions, examples, answers |
-| `--t-h3` | 22px | sub-headings inside a page |
-| `--t-h2` | 26 to 30px | section headings, the word of the day |
-| `--t-h1` | 34 to 48px | page titles and dictionary headwords |
+| `--t-small` | 15px | interface text: buttons, the nav, labels, the footer |
+| `--t-body` | 17px | reading text, and sub-headings (in the display face) |
+| `--t-title` | 32 to 48px | page titles, section titles, headwords |
 
-Text is never shrunk to fit. Headings are written in sentence case; nothing is
-forced to upper or lower case, and there is no letter-spacing on labels.
+The wordmark in the header is the logo and keeps its own size. Text is never
+shrunk to fit. Headings are lowercase (words being taught keep their own
+case); there is no letter-spacing on labels.
+
+## Buttons and boxes
+Two kinds of button: secondary (2px outline, white) and primary (filled with
+the brand colour). Every chip, key, tab and icon button is one of the two.
+One box thickness: every border is 2px.
 
 ## Spacing
 A 4px scale, and every margin, padding and gap is one of these:
@@ -34,9 +37,13 @@ inputs: a border is 2px and one colour, and a filled button's border is its
 fill. Nothing is wrapped in a card for the sake of it.
 
 ## Pictures
-Photographs of each country (landmark, food, traditions), painted in oil with
-a Kuwahara filter (`scripts/paint-photos.py`), credited on the Credits page. The
-widest closes each page full width; the rest share one row at one height. The
+Photographs of each country (landmarks, cities, landscapes, food, festivals),
+painted in oil with a Kuwahara filter (`scripts/paint-photos.py`), credited on
+the Credits page, no captions. They are spread over the site
+(`PLAN` in `public/js/data/photos.js`): behind half of the translator, under
+"find a word", beside the word of the day, and one themed section per page in
+its own layout (mosaic, grid, split, stagger, filmstrip, pair), tinted with the
+mean colour of its own pictures. The
 old drawn illustrations are kept in `archive/art-drawn` and the git tag
 `drawn-illustrations`.
 

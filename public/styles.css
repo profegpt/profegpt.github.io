@@ -60,8 +60,9 @@
   --radius: 16px;
   /* Spacing: a 4px scale. Every margin, padding and gap uses one of these. */
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
-  /* Type: six sizes, each with one job (see DESIGN.md). */
-  --t-cap: 13px; --t-small: 15px; --t-body: 17px; --t-h3: 22px; --t-h2: clamp(26px, 3vw, 30px); --t-h1: clamp(34px, 5vw, 48px);
+  /* Type: three sizes (see DESIGN.md). */
+  --t-small: 15px; --t-body: 17px; --t-title: clamp(32px, 5vw, 48px);
+  --t-cap: var(--t-small); --t-h3: var(--t-body); --t-h2: var(--t-title); --t-h1: var(--t-title);
   --radius-xs: 8px;
   --radius-sm: 12px;
 
@@ -115,7 +116,7 @@ img { max-width: 100%; }
 button, input, textarea, select { font: inherit; color: inherit; }
 ::selection { background: var(--brand-light); color: #fff; }
 
-:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: var(--radius-xs); }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: var(--radius-xs); }
 
 .shell { width: 100%; max-width: calc(var(--shell) + 2 * clamp(20px, 4vw, 48px)); margin: 0 auto; padding: 0 clamp(var(--sp-5), 4vw, var(--sp-7)); }
 
@@ -527,31 +528,8 @@ html:not([data-study="es"]) .nav__links a[data-nav="tilde"] { display: none !imp
 .finder__form input:focus { border-color: var(--brand); background: var(--bg); }
 .finder__form input::placeholder { color: var(--text-faint); font-weight: 600; }
 .finder__form .btn { min-height: 54px; }
-.finder__hints { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; margin-top: var(--sp-4); font-size: var(--t-small); color: var(--text-dim); }
-.finder__hints > * { flex: none; white-space: nowrap; }
 
 /* Word buttons: small Duolingo tiles. */
-.finder__hints button,
-.wordlist button,
-.starters button {
-  padding: var(--sp-2) var(--sp-3);
-  border: 2px solid var(--line);
-  border-radius: var(--radius-sm);
-  background: var(--bg);
-  color: var(--text);
-  font-size: var(--t-small);
-  font-weight: 700;
-  cursor: pointer;
-}
-.finder__hints button:hover,
-.wordlist button:hover,
-.starters button:hover { background: var(--panel-soft); }
-.finder__hints button:active,
-.wordlist button:active,
-
-/* --- the way into the other pages: Duolingo's investor-site cards --------------- */
-
-.features { padding-top: var(--sp-2); padding-bottom: var(--sp-7); }
 .features__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5); }
 /* The Spanish side has a fourth card, Tilde, so its four stand two by two. */
 .features__grid--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -894,7 +872,7 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
 .msg__body pre code { padding: 0; background: none; }
 .msg__body h1, .msg__body h2, .msg__body h3 { margin: var(--sp-4) 0 var(--sp-2); font-family: var(--display); font-weight: 700; font-size: var(--t-h3); letter-spacing: -0.01em; color: var(--heading); }
 .msg__body strong { font-weight: 900; }
-.msg__body blockquote { margin: 0 0 var(--sp-3); padding-left: var(--sp-3); border-left: 4px solid var(--line); color: var(--text-dim); }
+.msg__body blockquote { margin: 0 0 var(--sp-3); padding-left: var(--sp-3); border-left: 2px solid var(--line); color: var(--text-dim); }
 
 .composer {
   display: flex;
@@ -915,7 +893,6 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
   width: 46px;
   height: 46px;
   border: 0;
-  border-bottom: 4px solid var(--brand-dark);
   border-radius: var(--radius-sm);
   background: var(--brand);
   color: #fff;
@@ -1238,6 +1215,10 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
 .nav__switch { flex: none; padding: var(--sp-2) var(--sp-3); border: 2px solid var(--line); border-radius: var(--radius-sm); color: var(--text-dim); font-size: var(--t-small); font-weight: 800; white-space: nowrap; }
 .nav__switch:hover, .nav__switch.is-active { color: var(--brand); border-color: var(--brand-light); }
 
+/* Switch language: a plain outlined link beside the settings button */
+.nav__switch { flex: none; padding: var(--sp-2) var(--sp-3); border: 2px solid var(--line); border-radius: var(--radius-sm); color: var(--text-dim); font-size: var(--t-small); font-weight: 800; white-space: nowrap; }
+.nav__switch:hover, .nav__switch.is-active { color: var(--brand); border-color: var(--brand-light); }
+
 /* Pictures at the foot of every page: the widest full width, the rest in one row at one height */
 .gallery { display: grid; gap: var(--sp-4); padding-top: var(--sp-7); padding-bottom: var(--sp-7); }
 .gallery__item { margin: 0; min-width: 0; }
@@ -1259,3 +1240,95 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
 .langgrid { list-style: none; margin: 0; padding: 0; }
 .langgrid > li { min-width: 0; }
 .chat .page__head { text-align: left; }
+
+/* ---- Three rules the whole site keeps (DESIGN.md) ----------------------------------------------- */
+/* Headings are lowercase. Words being taught (headwords, the word of the day, Tilde's answer) keep their own case. */
+h1, h2, h3, .section__title, .mood__title { text-transform: lowercase; }
+.entry__head h2, .verbcard h2, .wotd__word, .tilde__answer, .msg__body h1, .msg__body h2, .msg__body h3 { text-transform: none; }
+
+/* Two kinds of button. Secondary: outlined. Primary: filled. Everything pressable is one or the other. */
+.btn, .chip, .swap, .speak, .key, .tabs > button, .starters button, .suggestions__item,
+.nav__settings, .settings__choice, .nav__switch, .wotd-gallery__chip {
+  border: 2px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
+  font-size: var(--t-small);
+  font-weight: 800;
+}
+.btn:hover, .chip:hover, .swap:hover, .speak:hover, .key:hover, .tabs > button:hover, .starters button:hover,
+.suggestions__item:hover, .nav__settings:hover, .settings__choice:hover, .nav__switch:hover, .wotd-gallery__chip:hover {
+  border-color: var(--brand); background: var(--bg); color: var(--brand);
+}
+.btn--primary, .composer__send, .tabs > button.is-active, .settings__choice.is-active, .wotd-gallery__chip.is-active, .nav__switch.is-active {
+  border: 2px solid var(--brand); border-radius: var(--radius-sm); background: var(--brand); color: #fff;
+}
+.btn--primary:hover, .composer__send:hover, .tabs > button.is-active:hover { border-color: var(--brand); background: var(--brand); color: #fff; }
+.composer__send:disabled { border-color: var(--line); background: var(--bg); color: var(--text-faint); }
+/* Tilde's keys keep the colours of the game */
+.key--correct, .key--accent, .key--present, .key--absent { color: #fff; }
+.key--correct, .key--correct:hover { background: var(--green); border-color: var(--green); color: #fff; }
+.key--accent, .key--accent:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+.key--present, .key--present:hover { background: var(--gold); border-color: var(--gold); color: #fff; }
+.key--absent, .key--absent:hover { background: var(--grey); border-color: var(--grey); color: #fff; }
+
+/* ---- Pictures (DESIGN.md: spread over the site, coloured by their section) ---------------------- */
+body { overflow-x: hidden; }
+.langbox__art { display: block; width: 100%; height: auto; aspect-ratio: 7 / 6; object-fit: cover; border-radius: var(--radius); background: var(--panel-soft); }
+
+/* The translator: a picture fills the right half, from the middle of the page to its edge */
+.translator.has-pic { position: relative; isolation: isolate; }
+.translator__pic { position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: calc(50% + (100vw - 100%) / 2); height: 100%; object-fit: cover; }
+.translator.has-pic .pane { background: var(--bg); }
+.translator.has-pic .swap { background: var(--bg); }
+
+/* Find a word: a wide picture underneath the search */
+.finder__pic { display: block; width: 100%; height: auto; aspect-ratio: 21 / 8; object-fit: cover; margin-top: var(--sp-5); border-radius: var(--radius); }
+
+/* The word of the day beside its picture */
+.wotd-split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6); align-items: center; }
+.wotd-split__pic { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+
+/* A page's own section of pictures, tinted with their colour */
+.pics { padding: var(--sp-7) 0; background: color-mix(in srgb, var(--tint, var(--bg)) 16%, var(--bg)); }
+.pics__title { margin: 0 0 var(--sp-5); font-family: var(--display); font-weight: 700; font-size: var(--t-title); line-height: 1; color: color-mix(in srgb, var(--tint, var(--heading)) 65%, var(--text)); }
+.pics__item { min-width: 0; min-height: 0; }
+.pics__item img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius); }
+/* mosaic: one large picture and four small ones */
+.pics--mosaic .pics__grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 180px; gap: var(--sp-4); }
+.pics--mosaic .pics__item--1 { grid-column: span 2; grid-row: span 2; }
+/* grid: three across, the first picture two wide and two tall */
+.pics--grid .pics__grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 220px; gap: var(--sp-4); }
+.pics--grid .pics__item--1 { grid-column: span 2; grid-row: span 2; }
+/* split: one tall picture beside a column of smaller ones */
+.pics--split .pics__grid { display: grid; grid-template-columns: 3fr 2fr; grid-auto-rows: 150px; gap: var(--sp-4); }
+.pics--split .pics__item--1 { grid-row: span 3; }
+/* staggered: a row, every other picture set lower */
+.pics--stagger .pics__grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--sp-4); align-items: start; }
+.pics--stagger .pics__item { aspect-ratio: 3 / 4; }
+.pics--stagger .pics__item:nth-child(even) { margin-top: var(--sp-7); }
+/* filmstrip: tall pictures in a row that scrolls sideways */
+.pics--strip .pics__grid { margin-right: calc((100% - 100vw) / 2); padding-right: var(--sp-5); display: flex; gap: var(--sp-4); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.pics--strip .pics__grid::-webkit-scrollbar { display: none; }
+.pics--strip .pics__item { flex: 0 0 auto; height: 420px; scroll-snap-align: start; }
+.pics--strip .pics__item img { width: auto; }
+/* pair: two pictures of different widths */
+.pics--pair .pics__grid { display: grid; grid-template-columns: 3fr 2fr; grid-auto-rows: 320px; gap: var(--sp-4); }
+
+@media (max-width: 760px) {
+  .translator__pic { position: static; display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin-bottom: var(--sp-5); border-radius: var(--radius); }
+  .translator.has-pic { display: flex; flex-direction: column; }
+  .wotd-split { grid-template-columns: 1fr; gap: var(--sp-5); }
+  .finder__pic { aspect-ratio: 4 / 3; }
+  .pics--mosaic .pics__grid, .pics--grid .pics__grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 150px; }
+  .pics--mosaic .pics__item--1, .pics--grid .pics__item--1 { grid-column: span 2; grid-row: span 1; }
+  .pics--split .pics__grid, .pics--pair .pics__grid { grid-template-columns: 1fr; grid-auto-rows: 220px; }
+  .pics--split .pics__item--1 { grid-row: span 1; }
+  .pics--stagger .pics__grid { grid-template-columns: 1fr 1fr; }
+  .pics--stagger .pics__item:nth-child(even) { margin-top: 0; }
+  .pics--strip .pics__item { height: 280px; }
+}
+
+/* The wordmark is the logo, drawn in type: the one size outside the three */
+.nav__wordmark { font-size: 30px; }
+@media (max-width: 760px) { .nav__wordmark { font-size: 24px; } }

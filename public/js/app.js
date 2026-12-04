@@ -5,7 +5,7 @@ import { renderDictionary } from './views/dictionary.js';
 import { renderChat } from './views/chat.js';
 import { renderTilde } from './views/tilde.js';
 import { renderCredits } from './views/credits.js';
-import { gallery } from './lib/gallery.js';
+import { sections } from './lib/gallery.js';
 import { clear } from './lib/dom.js';
 import { mountSettings } from './lib/settings.js';
 import { t } from './lib/i18n.js';
@@ -166,11 +166,8 @@ async function navigate() {
       ? t('meta.home')
       : `Profe: ${t(`nav.${NAV_KEYS[route.nav]}`)}`;
     teardown = (await route.render(main)) || null;
-    // Every page of a language ends with that country's pictures.
-    if (!route.home && route.path !== '/creditos') {
-      const pictures = gallery(studyLang());
-      if (pictures) main.append(pictures);
-    }
+    // Each page of a language has its own section of that country's pictures.
+    if (!route.home && route.path !== '/creditos') main.append(...sections(studyLang(), route.path));
     currentKey = key;
     if (!hash) window.scrollTo({ top: 0 });
   }

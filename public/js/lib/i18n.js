@@ -147,9 +147,7 @@ const SPANISH = {
       'Definitions with synonyms and examples.',
     ),
     button: two('Busca', 'Search'),
-    tryWith: two('Prueba con', 'Try'),
     label: two('Busca una palabra en el diccionario', 'Search for a word in the dictionary'),
-    samples: two('sobremesa,madrugar,entrañable,friolero,estrenar,ojalá,trasnochar,chiringuito', 'sobremesa,madrugar,entrañable,friolero,estrenar,ojalá,trasnochar,chiringuito'),
   },
 
   features: {
@@ -462,9 +460,7 @@ const FRENCH = {
       'Definitions with synonyms and examples.',
     ),
     button: deux('Cherchez', 'Search'),
-    tryWith: deux('Essayez', 'Try'),
     label: deux('Cherchez un mot dans le dictionnaire', 'Search for a word in the dictionary'),
-    samples: deux('flâner,dépaysement,râler,chaleureux,bricoler,bouquiner,débrouillard,chuchoter', 'flâner,dépaysement,râler,chaleureux,bricoler,bouquiner,débrouillard,chuchoter'),
   },
 
   features: {
@@ -675,9 +671,7 @@ const ITALIAN = {
       'Definitions with synonyms and examples.',
     ),
     button: due('Cerca', 'Search'),
-    tryWith: due('Prova con', 'Try'),
     label: due('Cerca una parola nel dizionario', 'Search for a word in the dictionary'),
-    samples: due('sprezzatura,magari,abbiocco,meriggiare,menefreghista,chiacchierare,pisolino,spuntino', 'sprezzatura,magari,abbiocco,meriggiare,menefreghista,chiacchierare,pisolino,spuntino'),
   },
 
   features: {
@@ -890,9 +884,7 @@ const PORTUGUESE = {
       'Definitions with synonyms and examples.',
     ),
     button: dois('Procurar', 'Search'),
-    tryWith: dois('Experimenta', 'Try'),
     label: dois('Procurar uma palavra no dicionário', 'Search for a word in the dictionary'),
-    samples: dois('saudade,desenrascar,desabafar,madrugada,pirilampo,petiscar,aconchego,alfacinha', 'saudade,desenrascar,desabafar,madrugada,pirilampo,petiscar,aconchego,alfacinha'),
   },
 
   features: {
@@ -1104,9 +1096,7 @@ const GERMAN = {
       'Definitions with synonyms and examples.',
     ),
     button: zwei('Suchen', 'Search'),
-    tryWith: zwei('Probier mal', 'Try'),
     label: zwei('Such ein Wort im Wörterbuch', 'Search for a word in the dictionary'),
-    samples: zwei('Fernweh,gemütlich,Feierabend,Kummerspeck,Schadenfreude,verschlimmbessern,Ohrwurm,Zeitgeist', 'Fernweh,gemütlich,Feierabend,Kummerspeck,Schadenfreude,verschlimmbessern,Ohrwurm,Zeitgeist'),
   },
 
   features: {
@@ -1318,9 +1308,7 @@ const DUTCH = {
       'Definitions with synonyms and examples.',
     ),
     button: twee('Zoek', 'Search'),
-    tryWith: twee('Probeer', 'Try'),
     label: twee('Zoek een woord in het woordenboek', 'Search for a word in the dictionary'),
-    samples: twee('gezellig,uitwaaien,voorpret,uitbuiken,natafelen,borrel,gedoe,lekker', 'gezellig,uitwaaien,voorpret,uitbuiken,natafelen,borrel,gedoe,lekker'),
   },
 
   features: {

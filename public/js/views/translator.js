@@ -5,6 +5,7 @@ import {
   acceptsAnswer, initialDirection, requestBody, swapPanes,
 } from '../lib/translator-state.js';
 import { wordCard } from './word-of-day.js';
+import { placed, placedTint } from '../lib/gallery.js';
 
 /**
  * The two sides of the translator: the language the site is about, and English.
@@ -40,7 +41,14 @@ export function renderTranslatorPage(main) {
   const finder = buildFinder();
 
   // The page opens on the translator; the dictionary search and the word of the day follow.
-  const word = el('section', { class: 'wotd-row shell' }, wordCard(studyLang()));
+  const word = el('section', { class: 'wotd-row shell' },
+    el('div', { class: 'wotd-split' },
+      wordCard(studyLang()),
+      placed(studyLang(), 'word', { className: 'wotd-split__pic', sizes: '(max-width: 760px) 100vw, 40vw' })));
+
+  // Half the translator stands on a picture of the country.
+  const behind = placed(studyLang(), 'translator', { className: 'translator__pic', sizes: '50vw' });
+  if (behind) { translator.classList.add('has-pic'); translator.prepend(behind); placedTint(translator, studyLang(), 'translator'); }
 
   main.append(translator, finder, word);
 }
@@ -59,7 +67,7 @@ function buildFinder() {
   const input = el('input', {
     type: 'search',
     name: 'q',
-    placeholder: t('finder.samples').split(',')[0],
+    placeholder: t('finder.label'),
     autocomplete: 'off',
     spellcheck: false,
     'aria-label': t('finder.label'),
@@ -74,37 +82,13 @@ function buildFinder() {
     openDictionary(input.value);
   });
 
-  const hints = el('div', { class: 'finder__hints' },
-    el('span', {}, t('finder.tryWith')),
-    ...t('finder.samples').split(',').map((word) =>
-      el('button', { type: 'button', onclick: () => openDictionary(word) }, word)));
-  fitOnOneLine(hints);
-
   return el('section', { class: 'finder', id: 'buscador' },
     el('div', { class: 'shell' },
       el('div', { class: 'finder__grid' },
         el('h2', {}, t('finder.title')),
         el('div', {},
-          form,
-          hints))));
-}
-
-/**
- * Keep the sample words to a single line: as many as fit, never a second row.
- *
- * Measured rather than clipped with CSS, because a button clipped out of sight
- * can still be reached with Tab. Every word is shown, then any that wrapped
- * below the first line is hidden — again whenever the width changes, so a
- * wide screen offers more of them and a phone fewer.
- */
-function fitOnOneLine(row) {
-  const fit = () => {
-    const items = [...row.children];
-    for (const item of items) item.hidden = false;
-    const top = items[0]?.offsetTop ?? 0;
-    for (const item of items) if (item.offsetTop > top + 4) item.hidden = true;
-  };
-  new ResizeObserver(fit).observe(row);
+          form)),
+      placed(studyLang(), 'finder', { className: 'finder__pic', sizes: '(max-width: 1200px) 100vw, 1100px' })));
 }
 
 function buildTranslator(root) {
