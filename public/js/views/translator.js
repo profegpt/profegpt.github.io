@@ -1,3 +1,4 @@
+import { count } from '../lib/usage.js';
 import { el, icon, ICONS, clear, debounce, postJson } from '../lib/dom.js';
 import { pick, t } from '../lib/i18n.js';
 import { page, studyLang } from '../lib/study.js';
@@ -286,6 +287,7 @@ function buildTranslator(root) {
       // An answer for other text or the other direction is not this one's.
       if (!acceptsAnswer(request, { text: input.value, direction: direction() }, data)) return;
       output.textContent = data.translation || '';
+      if (data.translation) count('t');
       state.shown = data.translation ? { text, from: request.from, to: request.to } : null;
       paintNotes(data.notes);
       engine.textContent = data.engine ? t('translator.engine', { engine: data.engine }) : '';

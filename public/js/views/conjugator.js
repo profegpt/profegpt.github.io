@@ -1,3 +1,4 @@
+import { count } from '../lib/usage.js';
 import { inline } from '../lib/gallery.js';
 import { el, icon, ICONS, clear, debounce, fold, getJson } from '../lib/dom.js';
 import * as spanish from '../lib/conjugator.js';
@@ -377,7 +378,7 @@ export function renderConjugator(main) {
       suggestions.appendChild(el('button', {
         type: 'button',
         role: 'option',
-        onclick: () => { searchInput.value = verb; clear(suggestions); show(verb); },
+        onclick: () => { searchInput.value = verb; clear(suggestions); count('c'); show(verb); },
       }, el('span', {}, verb), el('em', {}, gloss)));
     }
   }
@@ -406,7 +407,7 @@ export function renderConjugator(main) {
       event.preventDefault();
       onType.cancel();
       if (activeSuggestion >= 0 && options[activeSuggestion]) options[activeSuggestion].click();
-      else if (searchInput.value.trim()) { clear(suggestions); show(searchInput.value.trim()); }
+      else if (searchInput.value.trim()) { clear(suggestions); count('c'); show(searchInput.value.trim()); }
     } else if (event.key === 'Escape') {
       clear(suggestions);
     }
@@ -473,6 +474,7 @@ export function renderConjugator(main) {
   const requested = new URLSearchParams(window.location.search).get('v');
   if (requested) {
     searchInput.value = requested;
+    count('c');
     show(requested);
   } else {
     show(firstValue, firstMode);

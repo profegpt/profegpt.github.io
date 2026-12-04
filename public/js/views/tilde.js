@@ -1,3 +1,4 @@
+import { count } from '../lib/usage.js';
 import { el, icon, ICONS, clear } from '../lib/dom.js';
 import { art } from '../lib/art.js';
 import { t } from '../lib/i18n.js';
@@ -296,7 +297,7 @@ function play(root, { answers, lex }) {
     ending.replaceChildren(close, result());
     reopen.hidden = false;
     paintStats();
-    if (open && !ending.open) ending.showModal();
+    if (open && !ending.open) { count('g'); ending.showModal(); }
   }
 
   function result() {

@@ -1,3 +1,4 @@
+import { count } from '../lib/usage.js';
 import { inline } from '../lib/gallery.js';
 import { el, icon, ICONS, clear, getJson } from '../lib/dom.js';
 import { lang, t } from '../lib/i18n.js';
@@ -282,6 +283,7 @@ export function renderDictionary(main) {
       if (ticket !== state.request) return;
       clear(results);
       results.appendChild(renderEntry(data, search));
+      count('d');
     } catch (error) {
       if (ticket !== state.request) return;
       clear(results);

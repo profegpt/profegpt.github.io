@@ -1,3 +1,4 @@
+import { visit } from './lib/usage.js';
 import { renderHome } from './views/home.js';
 import { renderTranslatorPage } from './views/translator.js';
 import { renderConjugator } from './views/conjugator.js';
@@ -280,6 +281,7 @@ document.addEventListener('click', (event) => {
   if (!event.target.closest('#nav, .drawer-toggle, .settings')) closeDrawer();
 });
 hideAddresses(document);
+visit();
 new MutationObserver(() => hideAddresses(document)).observe(document.body, { childList: true, subtree: true });
 
 // A language change rebuilds the current view, since every string is baked in
