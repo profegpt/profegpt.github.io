@@ -1,6 +1,5 @@
 import { el, icon, ICONS, clear } from '../lib/dom.js';
 import { renderMarkdown } from '../lib/markdown.js';
-import { art } from '../lib/art.js';
 import { t } from '../lib/i18n.js';
 import { ask, getState, isBusy, subscribe } from '../lib/chat-session.js';
 
@@ -17,8 +16,7 @@ export function renderChat(main) {
     icon(ICONS.send, { size: 16, fill: true }));
 
   const composer = el('form', { class: 'composer' }, input, send);
-  const hint = el('p', { class: 'composer__hint' }, t('chat.groundedOnly'));
-  const chat = el('div', { class: 'chat' }, log, composer, hint);
+  const chat = el('div', { class: 'chat' }, log, composer);
   main.append(el('div', { class: 'page shell' }, chat));
 
   // --- painting ------------------------------------------------------------
@@ -67,9 +65,7 @@ export function renderChat(main) {
 
   function greeting() {
     return el('div', { class: 'empty chat__greeting' },
-      art('chat', { className: 'chat__art' }),
-      el('h3', {}, t('chat.title')),
-      el('p', {}, t('chat.lead')),
+      el('h2', { class: 'sr-only' }, t('chat.title')),
       el('div', { class: 'starters', style: { justifyContent: 'center' } },
         ...t('chat.starters').split('|').map((starter) => el('button', {
           type: 'button',

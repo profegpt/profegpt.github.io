@@ -39,7 +39,6 @@ test('so does every picture in the stylesheet', () => {
   const bare = [...css.matchAll(/url\("(\/[^"]*)"\)/g)].map((match) => match[1])
     .filter((value) => !value.startsWith('/profegpt/'));
   assert.deepEqual(bare, []);
-  assert.ok(css.includes('url("/profegpt/assets/art/'));
 });
 
 test('the app is told where it lives', () => {
