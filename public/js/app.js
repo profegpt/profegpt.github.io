@@ -273,20 +273,30 @@ window.addEventListener('popstate', () => { goingBack = false; navigate(); });
 document.addEventListener('keydown', onLinkKey);
 
 // The sidebar on Tilde: the menu button opens and closes it (a second press closes it), as do Escape and a click outside.
+// It slides only while it is being opened or closed (drawer-moving): arriving on Tilde, or leaving it, the sidebar is
+// simply where it belongs, with no glimpse of the top bar sliding away.
+let drawerMoveTimer = 0;
+function moveDrawer(open) {
+  const html = document.documentElement;
+  if (html.classList.contains('menu-open') === open) return;
+  html.classList.add('drawer-moving');
+  void html.offsetWidth; // the transition is in place before the sidebar moves
+  html.classList.toggle('menu-open', open);
+  document.querySelector('.drawer-toggle')?.setAttribute('aria-expanded', String(open));
+  clearTimeout(drawerMoveTimer);
+  drawerMoveTimer = setTimeout(() => html.classList.remove('drawer-moving'), 400);
+}
+/** Closed at once, without sliding: a move to another page. */
 function closeDrawer() {
-  document.documentElement.classList.remove('menu-open');
+  document.documentElement.classList.remove('menu-open', 'drawer-moving');
   document.querySelector('.drawer-toggle')?.setAttribute('aria-expanded', 'false');
 }
 const drawerButton = document.querySelector('.drawer-toggle');
-drawerButton?.addEventListener('click', () => {
-  const open = !document.documentElement.classList.contains('menu-open');
-  document.documentElement.classList.toggle('menu-open', open);
-  drawerButton.setAttribute('aria-expanded', String(open));
-});
-document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeDrawer(); });
+drawerButton?.addEventListener('click', () => moveDrawer(!document.documentElement.classList.contains('menu-open')));
+document.addEventListener('keydown', (event) => { if (event.key === 'Escape') moveDrawer(false); });
 document.addEventListener('click', (event) => {
   if (!document.documentElement.classList.contains('menu-open')) return;
-  if (!event.target.closest('#nav, .drawer-toggle, .settings')) closeDrawer();
+  if (!event.target.closest('#nav, .drawer-toggle, .settings')) moveDrawer(false);
 });
 hideAddresses(document);
 visit();
