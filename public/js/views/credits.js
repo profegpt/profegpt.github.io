@@ -1,5 +1,6 @@
 import { el } from '../lib/dom.js';
 import { lang, t } from '../lib/i18n.js';
+import { PHOTOS } from '../data/photos.js';
 
 /**
  * Credits: every source the site draws on, named once, on a page of its own,
@@ -63,5 +64,14 @@ export function renderCredits(main) {
     ...LINKS.map((group) => el('section', { class: 'credits__group' },
       el('h2', { class: 'mood__title' }, t(group.head)),
       el('ul', { class: 'credits__list' }, ...group.items.map(item)))),
+    el('section', { class: 'credits__group' },
+      el('h2', { class: 'mood__title' }, t('credits.photos')),
+      el('p', {}, t('credits.photosNote')),
+      el('ul', { class: 'credits__list' }, ...Object.entries(PHOTOS).flatMap(([code, photos]) => photos.map((photo) =>
+        el('li', { class: 'credits__item' },
+          el('span', { class: 'credits__language' }, `${languageName(code)}: `),
+          el('a', { href: photo.source, target: '_blank', rel: 'noopener' }, photo.caption),
+          `, ${photo.author}, `,
+          photo.licenceUrl ? el('a', { href: photo.licenceUrl, target: '_blank', rel: 'noopener' }, photo.licence) : photo.licence))))),
     el('p', { class: 'page__footnote' }, t('credits.noAi'))));
 }

@@ -71,7 +71,8 @@ await test('health counts no API keys on a bare project', async () => {
 
 await test('the page carries every module and no unresolved asset', () => {
   const html = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
-  assert.ok(!html.includes('/assets/'));
+  // Photographs are the one exception: the page fetches them (public/js/lib/gallery.js).
+  assert.ok(!/\/assets\/(?!photos\/)/.test(html));
   assert.ok(!html.includes('type="module"'));
   assert.ok(html.includes("__require('public/js/app.js')"));
   assert.ok(!html.includes('__ASSET_VERSION__'));
@@ -262,7 +263,7 @@ await test('the drawings are inlined into the page, and the old photographs are 
   const html = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
   assert.ok(html.includes('data:image/svg+xml;base64,'));
   // The photographs' file names, not the cities: Tilde's word list has madrid in it.
-  assert.ok(!/(?:madrid|paris|rome)-(?:day|night)|\.webp/.test(html), 'a wallpaper made it into the page');
+  assert.ok(!/(?:madrid|paris|rome)-(?:day|night)/.test(html), 'a wallpaper made it into the page');
   assert.ok(!fs.existsSync(path.join(dist, 'assets')));
 });
 

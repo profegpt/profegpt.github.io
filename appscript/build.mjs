@@ -265,7 +265,8 @@ function inlineArt(text, label) {
     if (!fs.existsSync(file)) throw new Error(`${label}: no drawing called ${name}`);
     return `data:image/svg+xml;base64,${fs.readFileSync(file).toString('base64')}`;
   });
-  if (out.includes('/assets/')) throw new Error(`${label}: an asset was not inlined for Apps Script`);
+  // Photographs are not inlined: the page fetches them from jsDelivr (public/js/lib/gallery.js).
+  if (/\/assets\/(?!photos\/)/.test(out)) throw new Error(`${label}: an asset was not inlined for Apps Script`);
   return out;
 }
 

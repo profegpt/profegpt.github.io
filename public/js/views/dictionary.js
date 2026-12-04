@@ -257,7 +257,7 @@ export function renderDictionary(main) {
 
   main.append(el('div', { class: 'page shell' },
     el('div', { class: 'page__head' },
-      el('h1', { class: 'sr-only' }, t('dictionary.title'))),
+      el('h1', {}, t('nav.dictionary'))),
     form,
     el('div', { style: { marginTop: '34px' } }, results),
   ));
@@ -290,12 +290,7 @@ export function renderDictionary(main) {
 
   const initial = new URLSearchParams(window.location.search).get('q');
   if (initial) search(initial);
-  else {
-    results.appendChild(el('div', { class: 'empty' },
-      el('h3', {}, t('dictionary.emptyTitle')),
-      el('p', {}, t('dictionary.emptyBody'))));
-    input.focus();
-  }
+  else input.focus();
 
   return null;
 }

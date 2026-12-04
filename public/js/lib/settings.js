@@ -41,7 +41,7 @@ export function mountSettings(holder) {
   }
 
   const onOutside = (event) => { if (!holder.contains(event.target)) close(); };
-  const onKey = (event) => { if (event.key === 'Escape') { close(); button.focus(); } };
+  const onKey = (event) => { if (event.key === 'Escape') close(); };
 
   /** One button of a pair, marked when it is the current choice. */
   function choice(isOn, onPick, content, label = null) {

@@ -55,15 +55,15 @@ export const ENGINES = {
     ],
     subjunctiveSimple: [
       ['presente', 'Presente', 'present'],
-      ['imperfectoRa', 'Pretérito imperfecto', 'imperfect · -ra'],
-      ['imperfectoSe', 'Pretérito imperfecto', 'imperfect · -se'],
-      ['futuro', 'Futuro simple', 'future · rare'],
+      ['imperfectoRa', 'Pretérito imperfecto', 'imperfect, -ra'],
+      ['imperfectoSe', 'Pretérito imperfecto', 'imperfect, -se'],
+      ['futuro', 'Futuro simple', 'future, rare'],
     ],
     subjunctiveCompound: [
       ['perfecto', 'Pretérito perfecto compuesto', 'present perfect'],
-      ['pluscuamperfectoRa', 'Pretérito pluscuamperfecto', 'past perfect · -ra'],
-      ['pluscuamperfectoSe', 'Pretérito pluscuamperfecto', 'past perfect · -se'],
-      ['futuroPerfecto', 'Futuro compuesto', 'future perfect · rare'],
+      ['pluscuamperfectoRa', 'Pretérito pluscuamperfecto', 'past perfect, -ra'],
+      ['pluscuamperfectoSe', 'Pretérito pluscuamperfecto', 'past perfect, -se'],
+      ['futuroPerfecto', 'Futuro compuesto', 'future perfect, rare'],
     ],
     nonFinite: [
       ['conjugator.gerund', 'gerundio'],
@@ -95,24 +95,24 @@ export const ENGINES = {
     indicativeSimple: [
       ['present', 'Présent', 'present'],
       ['imparfait', 'Imparfait', 'imperfect'],
-      ['passeSimple', 'Passé simple', 'past historic · literary'],
+      ['passeSimple', 'Passé simple', 'past historic, literary'],
       ['futur', 'Futur simple', 'future'],
       ['conditionnel', 'Conditionnel présent', 'conditional'],
     ],
     indicativeCompound: [
       ['passeCompose', 'Passé composé', 'present perfect'],
       ['plusQueParfait', 'Plus-que-parfait', 'past perfect'],
-      ['passeAnterieur', 'Passé antérieur', 'past anterior · literary'],
+      ['passeAnterieur', 'Passé antérieur', 'past anterior, literary'],
       ['futurAnterieur', 'Futur antérieur', 'future perfect'],
       ['conditionnelPasse', 'Conditionnel passé', 'conditional perfect'],
     ],
     subjunctiveSimple: [
       ['present', 'Présent', 'present'],
-      ['imparfait', 'Imparfait', 'imperfect · literary'],
+      ['imparfait', 'Imparfait', 'imperfect, literary'],
     ],
     subjunctiveCompound: [
       ['passe', 'Passé', 'present perfect'],
-      ['plusQueParfait', 'Plus-que-parfait', 'past perfect · literary'],
+      ['plusQueParfait', 'Plus-que-parfait', 'past perfect, literary'],
     ],
     nonFinite: [
       ['conjugator.gerund', 'participePresent'],
@@ -142,14 +142,14 @@ export const ENGINES = {
     indicativeSimple: [
       ['presente', 'Presente', 'present'],
       ['imperfetto', 'Imperfetto', 'imperfect'],
-      ['passatoRemoto', 'Passato remoto', 'past historic · literary'],
+      ['passatoRemoto', 'Passato remoto', 'past historic, literary'],
       ['futuro', 'Futuro semplice', 'future'],
       ['condizionale', 'Condizionale presente', 'conditional'],
     ],
     indicativeCompound: [
       ['passatoProssimo', 'Passato prossimo', 'present perfect'],
       ['trapassatoProssimo', 'Trapassato prossimo', 'past perfect'],
-      ['trapassatoRemoto', 'Trapassato remoto', 'past anterior · literary'],
+      ['trapassatoRemoto', 'Trapassato remoto', 'past anterior, literary'],
       ['futuroAnteriore', 'Futuro anteriore', 'future perfect'],
       ['condizionalePassato', 'Condizionale passato', 'conditional perfect'],
     ],
@@ -352,7 +352,7 @@ export function renderConjugator(main) {
 
   main.append(el('div', { class: 'page shell' },
     el('div', { class: 'page__head' },
-      el('h1', { class: 'sr-only' }, t('conjugator.title'))),
+      el('h1', {}, t('nav.conjugation'))),
     el('div', { class: 'toolbar' },
       tabs,
       el('div', { class: 'search' },

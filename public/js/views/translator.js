@@ -83,7 +83,7 @@ function buildFinder() {
   return el('section', { class: 'finder', id: 'buscador' },
     el('div', { class: 'shell' },
       el('div', { class: 'finder__grid' },
-        el('h2', { class: 'sr-only' }, t('finder.title')),
+        el('h2', {}, t('finder.title')),
         el('div', {},
           form,
           hints))));
@@ -242,8 +242,7 @@ function buildTranslator(root) {
 
   root.append(
     el('div', { class: 'translator__head' },
-      el('h2', { class: 'sr-only' }, t('translator.title')),
-      el('button', { class: 'btn btn--primary', type: 'button', onclick: () => translate(true) }, t('translator.button'))),
+      el('h1', {}, t('nav.translator'))),
     el('div', { class: 'trio' }, sourcePane, swap, targetPane),
   );
 

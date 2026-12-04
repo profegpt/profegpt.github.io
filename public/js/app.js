@@ -5,11 +5,12 @@ import { renderDictionary } from './views/dictionary.js';
 import { renderChat } from './views/chat.js';
 import { renderTilde } from './views/tilde.js';
 import { renderCredits } from './views/credits.js';
+import { gallery } from './lib/gallery.js';
 import { clear } from './lib/dom.js';
 import { mountSettings } from './lib/settings.js';
 import { t } from './lib/i18n.js';
 import {
-  DEFAULT_STUDY, page, pageOf, setStudyLang, studyFromPath,
+  DEFAULT_STUDY, page, pageOf, setStudyLang, studyFromPath, studyLang,
 } from './lib/study.js';
 import { BASE, withBase, withoutBase } from './lib/site.js';
 
@@ -63,8 +64,8 @@ const NAV_PATHS = {
   diccionario: '/diccionario',
   chat: '/chat',
   tilde: '/tilde',
-  // The home page's language choice, from any side of the site.
-  idiomas: 'home#idiomas',
+  // The language page, from any side of the site.
+  idiomas: 'languages',
 };
 
 /** Whether the page on screen is the home page, which has no language's links. */
@@ -74,12 +75,13 @@ function paintChrome() {
   document.documentElement.classList.toggle('is-home', onHome);
   for (const link of document.querySelectorAll('[data-nav]')) {
     const path = NAV_PATHS[link.dataset.nav];
-    if (path.startsWith('home')) link.href = withBase(`/${path.slice(4)}`);
+    if (path === 'languages') link.href = withBase('/idiomas');
     else link.href = path.startsWith('/#') ? `${page()}${path.slice(1)}` : page(path);
     link.textContent = t(`nav.${NAV_KEYS[link.dataset.nav]}`);
   }
   const brand = document.querySelector('.nav__brand');
-  brand.href = withBase('/');
+  // Home is the Spanish front page.
+  brand.href = page('/', DEFAULT_STUDY);
   brand.title = t('home.back');
   document.querySelector('.skip-link').textContent = t('meta.skip');
   const footer = document.querySelector('.footer__text');
@@ -118,8 +120,9 @@ function match() {
   const study = studyFromPath(pathname);
 
   if (!study) {
-    const path = withoutBase(pathname);
-    if (path === '/' || path === '') return HOME;
+    const path = withoutBase(pathname).replace(/\/+$/, '');
+    // The language page; everything else without a language opens on Spanish.
+    if (path === '/idiomas') return HOME;
     history.replaceState({}, '', withBase(`/${DEFAULT_STUDY}${path}${search}${hash}`));
     return match();
   }
@@ -163,6 +166,11 @@ async function navigate() {
       ? t('meta.home')
       : `Profe: ${t(`nav.${NAV_KEYS[route.nav]}`)}`;
     teardown = (await route.render(main)) || null;
+    // Every page of a language ends with that country's pictures.
+    if (!route.home && route.path !== '/creditos') {
+      const pictures = gallery(studyLang());
+      if (pictures) main.append(pictures);
+    }
     currentKey = key;
     if (!hash) window.scrollTo({ top: 0 });
   }

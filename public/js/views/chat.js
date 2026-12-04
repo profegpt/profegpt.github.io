@@ -17,7 +17,7 @@ export function renderChat(main) {
 
   const composer = el('form', { class: 'composer' }, input, send);
   const chat = el('div', { class: 'chat' }, log, composer);
-  main.append(el('div', { class: 'page shell' }, chat));
+  main.append(el('div', { class: 'page shell' }, el('div', { class: 'page__head' }, el('h1', {}, t('nav.chat'))), chat));
 
   // --- painting ------------------------------------------------------------
 
@@ -65,7 +65,6 @@ export function renderChat(main) {
 
   function greeting() {
     return el('div', { class: 'empty chat__greeting' },
-      el('h2', { class: 'sr-only' }, t('chat.title')),
       el('div', { class: 'starters', style: { justifyContent: 'center' } },
         ...t('chat.starters').split('|').map((starter) => el('button', {
           type: 'button',

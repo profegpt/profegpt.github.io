@@ -87,7 +87,7 @@ const SPANISH = {
     dictionary: two('Diccionario', 'Dictionary'),
     chat: two('Chat', 'Chat'),
     tilde: two('Tilde', 'Tilde'),
-    languages: two('Idiomas', 'Languages'),
+    languages: two('Cambiar idioma', 'Switch language'),
     langLabel: two('Idioma de la web', 'Site language'),
     credits: two('Créditos', 'Credits'),
   },
@@ -122,7 +122,7 @@ const SPANISH = {
     clear: two('Borra', 'Clear'),
     listen: two('Escucha la traducción', 'Hear the translation'),
     copy: two('Copia', 'Copy'),
-    copied: two('¡Copiado!', 'Copied'),
+    copied: two('Copiado', 'Copied'),
     copyFailed: two('No se pudo', 'Could not copy'),
     ready: two('Listo', 'Ready'),
     working: two('traduciendo…', 'translating…'),
@@ -202,7 +202,7 @@ const SPANISH = {
     stemChange: two('cambio de raíz {change}', 'stem change {change}'),
     spelling: two('ortografía {change}', 'spelling {change}'),
     likeVerb: two('se conjuga como {verb}', 'conjugated like {verb}'),
-    pronominal: two('pronominal · me / te / se', 'pronominal · me / te / se'),
+    pronominal: two('pronominal, me / te / se', 'pronominal, me / te / se'),
     voseo: two('voseo {form}', 'voseo {form}'),
     auxiliary: two('auxiliar {aux}', 'auxiliary {aux}'),
   },
@@ -233,8 +233,8 @@ const SPANISH = {
     speakFailed: two('No se pudo pronunciar.', 'Could not pronounce that.'),
     speakSpent: two('Se acabaron las pronunciaciones de este mes.', 'This month’s pronunciations are used up.'),
     templateNote: two(
-      'Ejemplo de plantilla. Todavía no hay ninguna frase real con esta palabra.',
-      'Template example. There is no real sentence with this word yet.'),
+      'Ejemplo de plantilla. Todavía no hay ninguna frase publicada con esta palabra.',
+      'Template example. There is no published sentence with this word yet.'),
   },
 
   chat: {
@@ -264,8 +264,6 @@ const SPANISH = {
       'A translator, conjugation tables, a dictionary and a tutor for each language. Pick one to begin.'),
     choose: two('Elige un idioma', 'Choose a language'),
     enter: two('Entra', 'Enter'),
-    soon: two('Más idiomas', 'More languages'),
-    soonBody: two('Próximamente.', 'Coming soon.'),
     back: two('Inicio', 'Home'),
   },
 
@@ -291,21 +289,21 @@ const SPANISH = {
     keyboard: two('Teclado', 'Keyboard'),
     enter: two('Envía', 'Enter'),
     delete: two('Borra', 'Delete'),
-    tooShort: two('Faltan letras.', 'Not enough letters.'),
+    tooShort: two('A la palabra le faltan letras.', 'The word needs more letters.'),
     unknown: two('«{word}» no está en la lista de palabras.', '“{word}” is not in the word list.'),
     didYouMean: two('¿Querías decir', 'Did you mean'),
     or: two('o', 'or'),
     hint: two('Pista', 'Hint'),
     hintLabel: two('Muestra una frase con la palabra', 'Show a sentence with the word'),
     hintTitle: two('Una frase con la palabra', 'A sentence with the word'),
-    won: two('¡Increíble!|¡Magnífico!|¡Olé!|¡Muy bien!|¡Bien!|¡Por los pelos!', 'Incredible!|Magnificent!|Olé!|Very good!|Good!|Phew!'),
-    lost: two('¡Mecachis en todo!', 'Oh, drat!'),
+    won: two('Acertaste a la primera.|Acertaste en dos intentos.|Acertaste en tres intentos.|Acertaste en cuatro intentos.|Acertaste en cinco intentos.|Acertaste en el último intento.', 'You got it on the first try.|You got it in two tries.|You got it in three tries.|You got it in four tries.|You got it in five tries.|You got it on the last try.'),
+    lost: two('La palabra se te escapó esta vez.', 'The word got away from you this time.'),
     was: two('La palabra era', 'The word was'),
     meaning: two('en inglés', 'in English'),
     lookUp: two('Ver en el diccionario', 'See it in the dictionary'),
     conjugate: two('Conjuga {verb}', 'Conjugate {verb}'),
     share: two('Comparte', 'Share'),
-    copied: two('¡Copiado!', 'Copied'),
+    copied: two('Copiado', 'Copied'),
     copyFailed: two('No se pudo copiar', 'Could not copy'),
     tomorrow: two('Mañana hay otra.', 'There is another tomorrow.'),
     stats: two('Tus números', 'Your numbers'),
@@ -317,7 +315,7 @@ const SPANISH = {
     how: two('Cómo se juega', 'How to play'),
     howLead: two(
       'Adivina la palabra del día en seis intentos. Cada intento tiene que ser una palabra de verdad, tan larga como el tablero, y valen las formas de los verbos: pidió, hagamos, hubiera.',
-      'Guess the day’s word in six tries. Every guess has to be a real word as long as the board, and verb forms count: pidió, hagamos, hubiera.'),
+      'Guess the day’s word in six tries. Every guess has to be a word in the dictionary, as long as the board, and verb forms count: pidió, hagamos, hubiera.'),
     howColours: two('Después de cada intento, cada letra cambia de color:', 'After each guess, every letter changes colour:'),
     correct: two('en la palabra y en su sitio, tilde incluida.', 'in the word and in the right place, accent and all.'),
     accent: two('va ahí, pero con otra tilde: escribiste a y era á, o al revés. Cuenta antes que el amarillo.', 'belongs there, but with a different accent: you typed a and it was á, or the other way round. It counts before yellow.'),
@@ -332,11 +330,11 @@ const SPANISH = {
       'Las vocales con tilde tienen su propia fila en el teclado de la pantalla. En un teclado sin tildes, escribe la vocal y luego un apóstrofo: a y \' dan á, u y " dan ü, n y ~ dan ñ.',
       'The accented vowels have a row of their own on the on-screen keyboard. On a keyboard without them, type the vowel and then an apostrophe: a then \' gives á, u then " gives ü, n then ~ gives ñ.'),
     howHint: two(
-      'La pista enseña una frase real con la palabra tapada, y su traducción. Quien la usa lleva una 💡 en el resultado.',
-      'The hint shows a real sentence with the word blanked out, and its translation. Using it puts a 💡 in your result.'),
+      'La pista enseña una frase escrita por alguien con la palabra tapada, y su traducción. Quien la usa lleva una bombilla en el resultado.',
+      'The hint shows a sentence someone wrote, with the word blanked out, and its translation. Using it puts a light bulb in your result.'),
     howShare: two(
-      'Al compartir, 🟩 es letra en su sitio, 🟦 letra con otra tilde, 🟨 letra en otro sitio y ⬜ letra que no está.',
-      'In a shared result, 🟩 is a letter in place, 🟦 a letter with the wrong accent, 🟨 a letter elsewhere, and ⬜ a letter that is not there.'),
+      'Al compartir el resultado, cada casilla sale del color de su letra, igual que en el tablero.',
+      'A shared result shows each square in the colour of its letter, as on the board.'),
     state: {
       correct: two('en su sitio', 'in place'),
       accent: two('otra tilde', 'wrong accent'),
@@ -384,6 +382,8 @@ const SPANISH = {
     words: two('Lista de palabras de Tilde', 'Word list for Tilde'),
     translations: two('Traducciones', 'Translations'),
     pronunciation: two('Pronunciación', 'Pronunciation'),
+    photos: two('Fotografías', 'Photographs'),
+    photosNote: two('Pintadas al óleo a partir de las fotografías originales.', 'Painted in oil from the original photographs.'),
     noAi: two('Este sitio no usa ningún chatbot ni modelo de lenguaje de IA.', 'No AI chatbot or language model runs on this site.'),
   },
 
@@ -402,7 +402,7 @@ const FRENCH = {
     conjugation: deux('Conjugaison', 'Conjugation'),
     dictionary: deux('Dictionnaire', 'Dictionary'),
     chat: deux('Chat', 'Chat'),
-    languages: deux('Langues', 'Languages'),
+    languages: deux('Changer de langue', 'Switch language'),
     langLabel: deux('Langue du site', 'Site language'),
     credits: deux('Crédits', 'Credits'),
   },
@@ -437,7 +437,7 @@ const FRENCH = {
     clear: deux('Effacez', 'Clear'),
     listen: deux('Écoutez la traduction', 'Hear the translation'),
     copy: deux('Copiez', 'Copy'),
-    copied: deux('Copié !', 'Copied'),
+    copied: deux('Copié', 'Copied'),
     copyFailed: deux('Échec', 'Could not copy'),
     ready: deux('Prêt', 'Ready'),
     working: deux('traduction…', 'translating…'),
@@ -513,7 +513,7 @@ const FRENCH = {
     stemChange: deux('changement de radical {change}', 'stem change {change}'),
     spelling: deux('orthographe {change}', 'spelling {change}'),
     likeVerb: deux('se conjugue comme {verb}', 'conjugated like {verb}'),
-    pronominal: deux('pronominal · me / te / se', 'pronominal · me / te / se'),
+    pronominal: deux('pronominal, me / te / se', 'pronominal, me / te / se'),
     voseo: deux('{form}', '{form}'),
     auxiliary: deux('auxiliaire {aux}', 'auxiliary {aux}'),
   },
@@ -547,7 +547,7 @@ const FRENCH = {
     speakSpent: deux('Les prononciations de ce mois-ci sont épuisées.', 'This month’s pronunciations are used up.'),
     templateNote: deux(
       'Exemple type. Il n’existe pas encore de vraie phrase avec ce mot.',
-      'Template example. There is no real sentence with this word yet.'),
+      'Template example. There is no published sentence with this word yet.'),
   },
 
   chat: {
@@ -577,8 +577,6 @@ const FRENCH = {
       'A translator, conjugation tables, a dictionary and a tutor for each language. Pick one to begin.'),
     choose: deux('Choisissez une langue', 'Choose a language'),
     enter: deux('Entrez', 'Enter'),
-    soon: deux('D’autres langues', 'More languages'),
-    soonBody: deux('Bientôt.', 'Coming soon.'),
     back: deux('Accueil', 'Home'),
   },
 
@@ -597,6 +595,8 @@ const FRENCH = {
     words: deux('Liste de mots de Tilde', 'Word list for Tilde'),
     translations: deux('Traductions', 'Translations'),
     pronunciation: deux('Prononciation', 'Pronunciation'),
+    photos: deux('Photographies', 'Photographs'),
+    photosNote: deux('Peintes à l’huile à partir des photographies originales.', 'Painted in oil from the original photographs.'),
     noAi: deux('Ce site n’utilise aucun chatbot ni modèle de langage d’IA.', 'No AI chatbot or language model runs on this site.'),
   },
 
@@ -615,7 +615,7 @@ const ITALIAN = {
     conjugation: due('Coniugazione', 'Conjugation'),
     dictionary: due('Dizionario', 'Dictionary'),
     chat: due('Chat', 'Chat'),
-    languages: due('Lingue', 'Languages'),
+    languages: due('Cambia lingua', 'Switch language'),
     langLabel: due('Lingua del sito', 'Site language'),
     credits: due('Crediti', 'Credits'),
   },
@@ -650,7 +650,7 @@ const ITALIAN = {
     clear: due('Cancella', 'Clear'),
     listen: due('Ascolta la traduzione', 'Hear the translation'),
     copy: due('Copia', 'Copy'),
-    copied: due('Copiato!', 'Copied'),
+    copied: due('Copiato', 'Copied'),
     copyFailed: due('Non riuscito', 'Could not copy'),
     ready: due('Pronto', 'Ready'),
     working: due('traduzione in corso…', 'translating…'),
@@ -726,7 +726,7 @@ const ITALIAN = {
     stemChange: due('cambio della radice {change}', 'stem change {change}'),
     spelling: due('ortografia {change}', 'spelling {change}'),
     likeVerb: due('si coniuga come {verb}', 'conjugated like {verb}'),
-    pronominal: due('pronominale · mi / ti / si', 'pronominal · mi / ti / si'),
+    pronominal: due('pronominale, mi / ti / si', 'pronominal, mi / ti / si'),
     voseo: due('{form}', '{form}'),
     auxiliary: due('ausiliare {aux}', 'auxiliary {aux}'),
   },
@@ -760,7 +760,7 @@ const ITALIAN = {
     speakSpent: due('Le pronunce di questo mese sono finite.', 'This month’s pronunciations are used up.'),
     templateNote: due(
       'Esempio di modello. Non c’è ancora una frase vera con questa parola.',
-      'Template example. There is no real sentence with this word yet.'),
+      'Template example. There is no published sentence with this word yet.'),
   },
 
   chat: {
@@ -790,8 +790,6 @@ const ITALIAN = {
       'A translator, conjugation tables, a dictionary and a tutor for each language. Pick one to begin.'),
     choose: due('Scegli una lingua', 'Choose a language'),
     enter: due('Entra', 'Enter'),
-    soon: due('Altre lingue', 'More languages'),
-    soonBody: due('In arrivo.', 'Coming soon.'),
     back: due('Home', 'Home'),
   },
 
@@ -810,6 +808,8 @@ const ITALIAN = {
     words: due('Elenco di parole di Tilde', 'Word list for Tilde'),
     translations: due('Traduzioni', 'Translations'),
     pronunciation: due('Pronuncia', 'Pronunciation'),
+    photos: due('Fotografie', 'Photographs'),
+    photosNote: due('Dipinte a olio a partire dalle fotografie originali.', 'Painted in oil from the original photographs.'),
     noAi: due('Questo sito non usa chatbot né modelli linguistici di IA.', 'No AI chatbot or language model runs on this site.'),
   },
 
@@ -830,7 +830,7 @@ const PORTUGUESE = {
     conjugation: dois('Conjugação', 'Conjugation'),
     dictionary: dois('Dicionário', 'Dictionary'),
     chat: dois('Chat', 'Chat'),
-    languages: dois('Línguas', 'Languages'),
+    languages: dois('Mudar de língua', 'Switch language'),
     langLabel: dois('Língua do site', 'Site language'),
     credits: dois('Créditos', 'Credits'),
   },
@@ -865,7 +865,7 @@ const PORTUGUESE = {
     clear: dois('Limpar', 'Clear'),
     listen: dois('Ouvir a tradução', 'Hear the translation'),
     copy: dois('Copiar', 'Copy'),
-    copied: dois('Copiado!', 'Copied'),
+    copied: dois('Copiado', 'Copied'),
     copyFailed: dois('Não deu para copiar', 'Could not copy'),
     ready: dois('Pronto', 'Ready'),
     working: dois('a traduzir…', 'translating…'),
@@ -973,8 +973,8 @@ const PORTUGUESE = {
     speakFailed: dois('Não foi possível pronunciá-la.', 'Could not pronounce that.'),
     speakSpent: dois('As pronúncias deste mês esgotaram-se.', 'This month’s pronunciations are used up.'),
     templateNote: dois(
-      'Exemplo de modelo. Ainda não há uma frase real com esta palavra.',
-      'Template example. There is no real sentence with this word yet.'),
+      'Exemplo de modelo. Ainda não há uma frase publicada com esta palavra.',
+      'Template example. There is no published sentence with this word yet.'),
   },
 
   chat: {
@@ -1004,8 +1004,6 @@ const PORTUGUESE = {
       'A translator, conjugation tables, a dictionary and a tutor for each language. Pick one to begin.'),
     choose: dois('Escolhe uma língua', 'Choose a language'),
     enter: dois('Entrar', 'Enter'),
-    soon: dois('Outras línguas', 'More languages'),
-    soonBody: dois('Em breve.', 'Coming soon.'),
     back: dois('Início', 'Home'),
   },
 
@@ -1024,6 +1022,8 @@ const PORTUGUESE = {
     words: dois('Lista de palavras do Tilde', 'Word list for Tilde'),
     translations: dois('Traduções', 'Translations'),
     pronunciation: dois('Pronúncia', 'Pronunciation'),
+    photos: dois('Fotografias', 'Photographs'),
+    photosNote: dois('Pintadas a óleo a partir das fotografias originais.', 'Painted in oil from the original photographs.'),
     noAi: dois('Este site não usa chatbots nem modelos de linguagem de IA.', 'No AI chatbot or language model runs on this site.'),
   },
 
@@ -1044,7 +1044,7 @@ const GERMAN = {
     conjugation: zwei('Konjugation', 'Conjugation'),
     dictionary: zwei('Wörterbuch', 'Dictionary'),
     chat: zwei('Chat', 'Chat'),
-    languages: zwei('Sprachen', 'Languages'),
+    languages: zwei('Sprache wechseln', 'Switch language'),
     langLabel: zwei('Sprache der Seite', 'Site language'),
     credits: zwei('Quellen', 'Credits'),
   },
@@ -1079,7 +1079,7 @@ const GERMAN = {
     clear: zwei('Löschen', 'Clear'),
     listen: zwei('Übersetzung anhören', 'Hear the translation'),
     copy: zwei('Kopieren', 'Copy'),
-    copied: zwei('Kopiert!', 'Copied'),
+    copied: zwei('Kopiert', 'Copied'),
     copyFailed: zwei('Hat nicht geklappt', 'Could not copy'),
     ready: zwei('Bereit', 'Ready'),
     working: zwei('wird übersetzt…', 'translating…'),
@@ -1188,7 +1188,7 @@ const GERMAN = {
     speakSpent: zwei('Die Aussprachen für diesen Monat sind aufgebraucht.', 'This month’s pronunciations are used up.'),
     templateNote: zwei(
       'Beispiel nach Muster. Einen echten Satz mit diesem Wort gibt es noch nicht.',
-      'Template example. There is no real sentence with this word yet.'),
+      'Template example. There is no published sentence with this word yet.'),
   },
 
   chat: {
@@ -1218,8 +1218,6 @@ const GERMAN = {
       'A translator, conjugation tables, a dictionary and a tutor for each language. Pick one to begin.'),
     choose: zwei('Wähl eine Sprache', 'Choose a language'),
     enter: zwei('Los', 'Enter'),
-    soon: zwei('Weitere Sprachen', 'More languages'),
-    soonBody: zwei('Demnächst.', 'Coming soon.'),
     back: zwei('Start', 'Home'),
   },
 
@@ -1238,6 +1236,8 @@ const GERMAN = {
     words: zwei('Wortliste für Tilde', 'Word list for Tilde'),
     translations: zwei('Übersetzungen', 'Translations'),
     pronunciation: zwei('Aussprache', 'Pronunciation'),
+    photos: zwei('Fotografien', 'Photographs'),
+    photosNote: zwei('Als Ölbilder nach den Originalfotos gemalt.', 'Painted in oil from the original photographs.'),
     noAi: zwei('Diese Seite nutzt keinen KI-Chatbot und kein Sprachmodell.', 'No AI chatbot or language model runs on this site.'),
   },
 
@@ -1258,7 +1258,7 @@ const DUTCH = {
     conjugation: twee('Vervoeging', 'Conjugation'),
     dictionary: twee('Woordenboek', 'Dictionary'),
     chat: twee('Chat', 'Chat'),
-    languages: twee('Talen', 'Languages'),
+    languages: twee('Andere taal', 'Switch language'),
     langLabel: twee('Taal van de site', 'Site language'),
     credits: twee('Bronnen', 'Credits'),
   },
@@ -1293,7 +1293,7 @@ const DUTCH = {
     clear: twee('Wis', 'Clear'),
     listen: twee('Luister naar de vertaling', 'Hear the translation'),
     copy: twee('Kopieer', 'Copy'),
-    copied: twee('Gekopieerd!', 'Copied'),
+    copied: twee('Gekopieerd', 'Copied'),
     copyFailed: twee('Niet gelukt', 'Could not copy'),
     ready: twee('Klaar', 'Ready'),
     working: twee('bezig met vertalen…', 'translating…'),
@@ -1402,7 +1402,7 @@ const DUTCH = {
     speakSpent: twee('De uitspraken van deze maand zijn op.', 'This month’s pronunciations are used up.'),
     templateNote: twee(
       'Voorbeeldzin volgens een sjabloon. Er is nog geen echte zin met dit woord.',
-      'Template example. There is no real sentence with this word yet.'),
+      'Template example. There is no published sentence with this word yet.'),
   },
 
   chat: {
@@ -1432,8 +1432,6 @@ const DUTCH = {
       'A translator, conjugation tables, a dictionary and a tutor for each language. Pick one to begin.'),
     choose: twee('Kies een taal', 'Choose a language'),
     enter: twee('Ga verder', 'Enter'),
-    soon: twee('Meer talen', 'More languages'),
-    soonBody: twee('Binnenkort.', 'Coming soon.'),
     back: twee('Home', 'Home'),
   },
 
@@ -1452,6 +1450,8 @@ const DUTCH = {
     words: twee('Woordenlijst voor Tilde', 'Word list for Tilde'),
     translations: twee('Vertalingen', 'Translations'),
     pronunciation: twee('Uitspraak', 'Pronunciation'),
+    photos: twee('Foto\'s', 'Photographs'),
+    photosNote: twee('In olieverf geschilderd naar de oorspronkelijke foto\'s.', 'Painted in oil from the original photographs.'),
     noAi: twee('Deze site gebruikt geen AI-chatbot of taalmodel.', 'No AI chatbot or language model runs on this site.'),
   },
 

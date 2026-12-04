@@ -77,8 +77,7 @@ export function renderTilde(main) {
 
   main.append(el('div', { class: 'page shell' },
     el('div', { class: 'page__head' },
-      el('h1', { class: 'sr-only' }, t('tilde.title')),
-      art('tilde', { className: 'tilde__art' })),
+      el('h1', {}, t('nav.tilde'))),
     root));
 
   let game = null;
