@@ -1,8 +1,9 @@
 /**
  * The settings menu: the gear at the right-hand end of the header.
  *
- * Two choices live in it: light or dark, and the language the interface is
- * written in — the language the site is about, or English. Neither is
+ * Three choices live in it: light or dark, the language the interface is
+ * written in (the language the site is about, or English), and whether the
+ * pictures show their names. Neither is
  * something a reader reaches for mid-lesson, so both sit one click away and
  * the header carries only the page links.
  *
@@ -16,6 +17,7 @@
 import { el, icon, ICONS } from './dom.js';
 import { lang, languageOptions, setLang, t } from './i18n.js';
 import { applyTheme, currentTheme } from './theme.js';
+import { captionsOn, setCaptions } from './gallery.js';
 
 export function mountSettings(holder) {
   const button = el('button', {
@@ -72,7 +74,12 @@ export function mountSettings(holder) {
         // The language the site is about, in its own name, and English. The
         // interface follows at once; the menu stays open, now in that language.
         choice(lang() === study, () => { setLang(study); }, t('translator.studyName')),
-        choice(lang() === english, () => { setLang(english); }, 'English')));
+        choice(lang() === english, () => { setLang(english); }, 'English')),
+      el('p', { class: 'settings__title settings__title--rule' }, t('settings.captions')),
+      el('div', { class: 'settings__choices' },
+        // A name on each picture, in its corner.
+        choice(captionsOn(), () => { setCaptions(true); repaint(); }, t('settings.captionsShow')),
+        choice(!captionsOn(), () => { setCaptions(false); repaint(); }, t('settings.captionsHide'))));
   }
 
   function open() {

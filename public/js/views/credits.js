@@ -1,4 +1,3 @@
-import { toggleCaptions } from '../lib/gallery.js';
 import { el } from '../lib/dom.js';
 import { lang, t } from '../lib/i18n.js';
 import { PHOTOS } from '../data/photos.js';
@@ -59,13 +58,7 @@ function item({ language, name, url, licence }) {
 }
 
 export function renderCredits(main) {
-  // Two taps on the heading switch captions mode (a name on every picture) on or off.
-  const heading = el('h1', { class: 'credits__heading' }, t('credits.title'));
-  let last = 0;
-  heading.addEventListener('pointerup', () => {
-    const now = Date.now();
-    if (now - last < 450) { toggleCaptions(); last = 0; } else last = now;
-  });
+  const heading = el('h1', {}, t('credits.title'));
   main.append(el('div', { class: 'page shell' },
     el('div', { class: 'page__head' },
       heading),

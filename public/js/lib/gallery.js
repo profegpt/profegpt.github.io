@@ -37,17 +37,15 @@ export function shortName(caption) {
 }
 
 /*
- * Captions mode, a hidden switch: tapping the Credits page's heading twice turns it on (and twice again, off). Each
- * picture then wears its name in its bottom left corner. The tags live in one layer over the page, placed from each
+ * Captions mode, a choice in the settings menu (off unless chosen). Each picture then wears its name in its bottom
+ * left corner. The tags live in one layer over the page, placed from each
  * picture's position, so no picture's own layout changes.
  */
 const CAPTIONS = 'profegpt:captions';
 export const captionsOn = () => { try { return localStorage.getItem(CAPTIONS) === '1'; } catch { return false; } };
-export function toggleCaptions() {
-  const on = !captionsOn();
+export function setCaptions(on) {
   try { if (on) localStorage.setItem(CAPTIONS, '1'); else localStorage.removeItem(CAPTIONS); } catch { /* this visit only */ }
   placeCaptions();
-  return on;
 }
 let layer = null;
 let queued = false;

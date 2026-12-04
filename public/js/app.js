@@ -126,7 +126,7 @@ function match() {
     const path = withoutBase(pathname).replace(/\/+$/, '');
     // The language page; everything else without a language opens on Spanish.
     if (path === '/idiomas') return HOME;
-    history.replaceState({}, '', withBase(`/${DEFAULT_STUDY}${path}${search}${hash}`));
+    history.replaceState(history.state, '', withBase(`/${DEFAULT_STUDY}${path}${search}${hash}`));
     return match();
   }
 
@@ -201,7 +201,8 @@ function follow(link) {
   if (url.origin !== window.location.origin) return;
 
   // A menu item for the page already open goes back to the page before it (it toggles).
-  const here = url.pathname === window.location.pathname && url.search === window.location.search;
+  // The page itself counts, not what it shows: the conjugator with ?v=dormir is still the conjugator.
+  const here = url.pathname === window.location.pathname;
   if (here && link.dataset.nav && !url.hash) {
     if (goingBack) return;
     if (position() > 0) { goingBack = true; history.back(); } else {
@@ -213,7 +214,7 @@ function follow(link) {
 
   const samePage = url.pathname === window.location.pathname;
   if (samePage && url.hash) {
-    history.replaceState({}, '', url.pathname + url.hash);
+    history.replaceState(history.state, '', url.pathname + url.hash);
     scrollToHash(url.hash);
     return;
   }

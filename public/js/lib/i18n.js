@@ -386,6 +386,9 @@ const SPANISH = {
   settings: {
     label: two('Ajustes', 'Settings'),
     appearance: two('Apariencia', 'Appearance'),
+    captions: two('Nombres de las fotos', 'Photo names'),
+    captionsShow: two('Mostrar', 'Show'),
+    captionsHide: two('Ocultar', 'Hide'),
     light: two('Modo claro', 'Light mode'),
     dark: two('Modo oscuro', 'Dark mode'),
     classroom: two('Clase', 'Classroom'),
@@ -597,6 +600,9 @@ const FRENCH = {
   settings: {
     label: deux('Réglages', 'Settings'),
     appearance: deux('Apparence', 'Appearance'),
+    captions: deux('Noms des photos', 'Photo names'),
+    captionsShow: deux('Afficher', 'Show'),
+    captionsHide: deux('Masquer', 'Hide'),
     light: deux('Mode clair', 'Light mode'),
     dark: deux('Mode sombre', 'Dark mode'),
     classroom: deux('Classe', 'Classroom'),
@@ -808,6 +814,9 @@ const ITALIAN = {
   settings: {
     label: due('Impostazioni', 'Settings'),
     appearance: due('Aspetto', 'Appearance'),
+    captions: due('Nomi delle foto', 'Photo names'),
+    captionsShow: due('Mostra', 'Show'),
+    captionsHide: due('Nascondi', 'Hide'),
     light: due('Modalità chiara', 'Light mode'),
     dark: due('Modalità scura', 'Dark mode'),
     classroom: due('Classe', 'Classroom'),
@@ -1020,6 +1029,9 @@ const PORTUGUESE = {
   settings: {
     label: dois('Definições', 'Settings'),
     appearance: dois('Aspeto', 'Appearance'),
+    captions: dois('Nomes das fotos', 'Photo names'),
+    captionsShow: dois('Mostrar', 'Show'),
+    captionsHide: dois('Ocultar', 'Hide'),
     light: dois('Modo claro', 'Light mode'),
     dark: dois('Modo escuro', 'Dark mode'),
     classroom: dois('Turma', 'Classroom'),
@@ -1232,6 +1244,9 @@ const GERMAN = {
   settings: {
     label: zwei('Einstellungen', 'Settings'),
     appearance: zwei('Darstellung', 'Appearance'),
+    captions: zwei('Bildnamen', 'Photo names'),
+    captionsShow: zwei('Zeigen', 'Show'),
+    captionsHide: zwei('Ausblenden', 'Hide'),
     light: zwei('Heller Modus', 'Light mode'),
     dark: zwei('Dunkler Modus', 'Dark mode'),
     classroom: zwei('Klasse', 'Classroom'),
@@ -1444,6 +1459,9 @@ const DUTCH = {
   settings: {
     label: twee('Instellingen', 'Settings'),
     appearance: twee('Weergave', 'Appearance'),
+    captions: twee('Namen bij foto\'s', 'Photo names'),
+    captionsShow: twee('Tonen', 'Show'),
+    captionsHide: twee('Verbergen', 'Hide'),
     light: twee('Lichte modus', 'Light mode'),
     dark: twee('Donkere modus', 'Dark mode'),
     classroom: twee('Klas', 'Classroom'),

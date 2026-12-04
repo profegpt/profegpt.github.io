@@ -1,6 +1,6 @@
 import { count } from '../lib/usage.js';
 import { freshExamples } from '../lib/tutor.js';
-import { el, icon, ICONS, clear } from '../lib/dom.js';
+import { working, el, icon, ICONS, clear } from '../lib/dom.js';
 import { renderMarkdown } from '../lib/markdown.js';
 import { studyLang } from '../lib/study.js';
 import { lang, t } from '../lib/i18n.js';
@@ -98,7 +98,7 @@ export function renderChat(main) {
       paintBlocks(body, message.blocks ?? []);
     }
 
-    if (state.busy) bubble('bot').appendChild(el('span', { class: 'spinner' }));
+    if (state.busy) bubble('bot').append(...working());
   }
 
   function resize() {

@@ -1,5 +1,5 @@
 import { count } from '../lib/usage.js';
-import { el, icon, ICONS, clear } from '../lib/dom.js';
+import { working, el, icon, ICONS, clear } from '../lib/dom.js';
 import { art } from '../lib/art.js';
 import { t } from '../lib/i18n.js';
 import { page } from '../lib/study.js';
@@ -74,7 +74,7 @@ function loadWords() {
 
 export function renderTilde(main) {
   const root = el('div', { class: 'tilde' },
-    el('p', { class: 'tilde__loading' }, el('span', { class: 'spinner' }), ' ', t('tilde.loading')));
+    el('p', { class: 'tilde__loading' }, ...working(t('tilde.loading'))));
 
   main.append(el('div', { class: 'page shell' },
     el('div', { class: 'page__head' },

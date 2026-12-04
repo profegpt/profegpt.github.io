@@ -151,6 +151,16 @@ export const ICONS = {
   gear: 'M9.89 5.11L10.09 2.18L13.91 2.18L14.11 5.11A7.2 7.2 0 0 1 16.91 6.73L19.55 5.44L21.46 8.74L19.02 10.38A7.2 7.2 0 0 1 19.02 13.62L21.46 15.26L19.55 18.56L16.91 17.27A7.2 7.2 0 0 1 14.11 18.89L13.91 21.82L10.09 21.82L9.89 18.89A7.2 7.2 0 0 1 7.09 17.27L4.45 18.56L2.54 15.26L4.98 13.62A7.2 7.2 0 0 1 4.98 10.38L2.54 8.74L4.45 5.44L7.09 6.73A7.2 7.2 0 0 1 9.89 5.11ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z',
 };
 
+/**
+ * A loading message: its words and three dots that light up in turn ("traduciendo..."), the same everywhere
+ * something is being fetched. A trailing ellipsis in the words is dropped, since the dots take its place.
+ */
+export function working(text = '') {
+  const words = String(text).replace(/(?:…|\.\.\.)\s*$/, '');
+  const dots = el('span', { class: 'dots', 'aria-hidden': 'true' }, el('span', {}, '.'), el('span', {}, '.'), el('span', {}, '.'));
+  return words ? [words, dots] : [dots];
+}
+
 export function debounce(fn, wait) {
   let timer;
   const wrapped = (...args) => {

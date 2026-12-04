@@ -1,3 +1,4 @@
+import { remember, recall } from '../lib/memory.js';
 import { count } from '../lib/usage.js';
 import { inline } from '../lib/gallery.js';
 import { el, icon, ICONS, clear, debounce, fold } from '../lib/dom.js';
@@ -440,7 +441,8 @@ export function renderConjugator(main) {
     // refreshed and shared — which is what the chat's "full table" link needs.
     const url = new URL(window.location.href);
     url.searchParams.set('v', result.verb);
-    history.replaceState({}, '', url.pathname + url.search);
+    history.replaceState(history.state, '', url.pathname + url.search);
+    remember('verb', result.verb);
 
     // Drawn at once from the site's own conjugator: no waiting on any server.
     state.request += 1;
@@ -455,7 +457,8 @@ export function renderConjugator(main) {
     );
   }
 
-  const requested = new URLSearchParams(window.location.search).get('v');
+  // The verb asked for in the address, or else the last one looked at in this language this visit.
+  const requested = new URLSearchParams(window.location.search).get('v') || recall('verb');
   if (requested) {
     searchInput.value = requested;
     count('c');

@@ -1,5 +1,6 @@
+import { remember, recall } from '../lib/memory.js';
 import { count } from '../lib/usage.js';
-import { el, icon, ICONS, clear, getJson } from '../lib/dom.js';
+import { working, el, icon, ICONS, clear, getJson } from '../lib/dom.js';
 import { lang, t } from '../lib/i18n.js';
 import { studyLang } from '../lib/study.js';
 
@@ -232,6 +233,9 @@ const label = (kind, key) => {
   return table[key] ? table[key][lang() === 'en' ? 1 : 0] : key;
 };
 
+// Entries already fetched this visit, by language, interface language and word.
+const LOOKED_UP = new Map();
+
 export function renderDictionary(main) {
   const state = { request: 0 };
 
@@ -270,14 +274,24 @@ export function renderDictionary(main) {
 
     const url = new URL(window.location.href);
     url.searchParams.set('q', word);
-    history.replaceState({}, '', url.pathname + url.search);
+    history.replaceState(history.state, '', url.pathname + url.search);
+
+    remember('word', word);
 
     const ticket = (state.request += 1);
+    // A word already looked up this visit is shown at once, with no second trip to the server.
+    const cacheKey = `${studyLang()}|${lang()}|${word}`;
+    if (LOOKED_UP.has(cacheKey)) {
+      clear(results);
+      results.appendChild(renderEntry(LOOKED_UP.get(cacheKey), search));
+      return;
+    }
     clear(results);
-    results.appendChild(el('div', { class: 'empty' }, el('p', {}, t('dictionary.looking'))));
+    results.appendChild(el('div', { class: 'empty' }, el('p', {}, ...working(t('dictionary.looking')))));
 
     try {
       const data = await getJson(`/api/dictionary?word=${encodeURIComponent(word)}&lang=${lang()}&study=${studyLang()}`);
+      LOOKED_UP.set(cacheKey, data);
       if (ticket !== state.request) return;
       clear(results);
       results.appendChild(renderEntry(data, search));
@@ -290,7 +304,8 @@ export function renderDictionary(main) {
   }
 
 
-  const initial = new URLSearchParams(window.location.search).get('q');
+  // The word asked for in the address, or else the last one looked up in this language this visit.
+  const initial = new URLSearchParams(window.location.search).get('q') || recall('word');
   if (initial) search(initial);
   else input.focus({ preventScroll: true });
 
@@ -476,5 +491,6 @@ function wordList(label, words, search) {
   return el('div', { class: 'wordlist' },
     el('span', {}, label),
     ...words.slice(0, 12).map((word) =>
-      el('button', { type: 'button', onclick: () => search(word) }, word)));
+      // the same outlined button as the word of the day's "diccionario"; a word keeps its own case (German nouns)
+      el('button', { class: 'btn btn--sm wordlist__word', type: 'button', onclick: () => search(word) }, word)));
 }

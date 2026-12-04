@@ -1,5 +1,6 @@
+import { remember, recall } from '../lib/memory.js';
 import { count } from '../lib/usage.js';
-import { el, icon, ICONS, clear, debounce, postJson } from '../lib/dom.js';
+import { working, el, icon, ICONS, clear, debounce, postJson } from '../lib/dom.js';
 import { pick, t } from '../lib/i18n.js';
 import { page, studyLang } from '../lib/study.js';
 import {
@@ -255,7 +256,13 @@ function buildTranslator(root) {
     state.shown = null;
   }
 
+  /** What the panes hold, kept for the visit so that coming back to this page finds it as it was left. */
+  function keep() {
+    remember('translator', { from: state.from, to: state.to, input: input.value, output: output.textContent, shown: state.shown });
+  }
+
   function sync() {
+    keep();
     counter.textContent = `${input.value.length} / ${MAX_CHARS}`;
     if (!input.value.trim()) {
       // Nothing to translate, so nothing still on its way may land here either.
@@ -282,7 +289,7 @@ function buildTranslator(root) {
 
     clear(status);
     // Translating: the word and three dots that light up in turn.
-    status.append(t('translator.working'), el('span', { class: 'dots', 'aria-hidden': 'true' }, el('span', {}, '.'), el('span', {}, '.'), el('span', {}, '.')));
+    status.append(...working(t('translator.working')));
 
     try {
       const data = await postJson('/api/translate', request, { signal: controller.signal });
@@ -292,6 +299,7 @@ function buildTranslator(root) {
       output.textContent = data.translation || '';
       if (data.translation) count('t');
       state.shown = data.translation ? { text, from: request.from, to: request.to } : null;
+      keep();
       paintNotes(data.notes);
       // Sources are named on the Credits page only.
       engine.textContent = '';
@@ -363,6 +371,7 @@ function buildTranslator(root) {
     swap.classList.toggle('is-turning');
     input.focus({ preventScroll: true });
 
+    keep();
     if (input.value.trim()) translate();
     else { clearAnswer(); status.textContent = t('translator.ready'); }
   });
@@ -376,6 +385,22 @@ function buildTranslator(root) {
     }
   });
 
+  // Back on this page: the panes as they were left, translation included, with nothing fetched again. A sentence
+  // left untranslated (typed, then away before the pause) is translated as usual.
+  const kept = recall('translator');
+  if (kept && typeof kept.input === 'string' && kept.from && kept.to && LANGUAGES(study)[kept.from] && LANGUAGES(study)[kept.to]) {
+    state.from = kept.from;
+    state.to = kept.to;
+    input.value = kept.input.slice(0, MAX_CHARS);
+    if (kept.shown && kept.shown.text === input.value.trim() && kept.output) {
+      output.textContent = kept.output;
+      state.shown = kept.shown;
+      paintLanguages();
+      counter.textContent = `${input.value.length} / ${MAX_CHARS}`;
+      status.textContent = t('translator.ready');
+      return;
+    }
+  }
   paintLanguages();
   sync();
 }

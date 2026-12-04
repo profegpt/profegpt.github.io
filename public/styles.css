@@ -1612,7 +1612,6 @@ button svg, a svg, .key svg { display: block; flex: none; }
   padding: var(--sp-1) var(--sp-2); border-radius: var(--radius-xs); background: var(--bg); color: var(--text);
   font-size: var(--t-small); font-weight: 700; white-space: nowrap;
 }
-.credits__heading { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 
 /* Hover, everywhere the same: whatever can be clicked turns blue (its text, icon and outline). Buttons already filled
    with a colour (the primary button, chosen options, Tilde's coloured keys) keep their fill. Disabled things do not
@@ -1625,3 +1624,4 @@ button svg, a svg, .key svg { display: block; flex: none; }
 .swap svg { transform: rotate(calc(90deg + var(--turn, 0deg))); transition: transform 0.25s ease; }
 @media (max-width: 860px) { .swap svg { transform: rotate(var(--turn, 0deg)); } }
 @media (prefers-reduced-motion: reduce) { .swap svg { transition: none; } }
+.wordlist__word { text-transform: none; }
