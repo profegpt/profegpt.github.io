@@ -267,7 +267,7 @@ const SPANISH = {
   },
 
   word: {
-    title: two('Palabra del día', 'Word of the day'),
+    title: two('palabra del día', 'word of the day'),
     look: two('diccionario', 'dictionary'),
     story: two('historia', 'story'),
     hide: two('ocultar', 'hide'),
@@ -579,7 +579,7 @@ const FRENCH = {
   },
 
   word: {
-    title: deux('Mot du jour', 'Word of the day'),
+    title: deux('mot du jour', 'word of the day'),
     look: deux('dictionnaire', 'dictionary'),
     story: deux('histoire', 'story'),
     hide: deux('masquer', 'hide'),
@@ -793,7 +793,7 @@ const ITALIAN = {
   },
 
   word: {
-    title: due('Parola del giorno', 'Word of the day'),
+    title: due('parola del giorno', 'word of the day'),
     look: due('dizionario', 'dictionary'),
     story: due('storia', 'story'),
     hide: due('nascondi', 'hide'),
@@ -1008,7 +1008,7 @@ const PORTUGUESE = {
   },
 
   word: {
-    title: dois('Palavra do dia', 'Word of the day'),
+    title: dois('palavra do dia', 'word of the day'),
     look: dois('dicionário', 'dictionary'),
     story: dois('história', 'story'),
     hide: dois('ocultar', 'hide'),
@@ -1223,7 +1223,7 @@ const GERMAN = {
   },
 
   word: {
-    title: zwei('Wort des Tages', 'Word of the day'),
+    title: zwei('wort des tages', 'word of the day'),
     look: zwei('wörterbuch', 'dictionary'),
     story: zwei('geschichte', 'story'),
     hide: zwei('ausblenden', 'hide'),
@@ -1438,7 +1438,7 @@ const DUTCH = {
   },
 
   word: {
-    title: twee('Woord van de dag', 'Word of the day'),
+    title: twee('woord van de dag', 'word of the day'),
     look: twee('woordenboek', 'dictionary'),
     story: twee('verhaal', 'story'),
     hide: twee('verbergen', 'hide'),
