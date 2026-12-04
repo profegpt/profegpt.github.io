@@ -157,6 +157,36 @@ plan = (text) => (text === 'cost an arm and a leg' ? 503 : 'Cuesta un brazo y un
 ok('a failed idiom lookup keeps DeepL’s sentence', result?.text === 'Cuesta un brazo y una pierna', JSON.stringify(result));
 
 // --- names: Wikipedia keeps them right --------------------------------------
+/** Wikipedia answering as it really does for a phrase typed in lower case: normalised, then redirected to `target`. */
+const redirecting = (asked, target, link) => (params) => {
+  const titles = (params.get('titles') || '').split('|');
+  if (!titles.includes(asked)) return { query: { pages: { '-1': { missing: '' } } } };
+  const titled = asked.charAt(0).toUpperCase() + asked.slice(1);
+  return {
+    query: {
+      normalized: [{ from: asked, to: titled }],
+      redirects: [{ from: titled, to: target }],
+      pages: { 1: { title: target, langlinks: [{ '*': link }] } },
+    },
+  };
+};
+
+// A redirect counts only when it leads to the same words: "cuban missile crisis" really goes through one.
+wiki = redirecting('cuban missile crisis', 'Cuban Missile Crisis', 'Crisis de los misiles de Cuba');
+({ result } = await run('cuban missile crisis', 'en', 'es'));
+ok('a redirect to the same words is still the name', result?.text === 'Crisis de los misiles de Cuba', JSON.stringify(result));
+
+// "important things" redirects to "Important Things with Demetri Martin": an ordinary phrase, never a TV show.
+wiki = redirecting('important things', 'Important Things with Demetri Martin', 'Important Things with Demetri Martin');
+plan = 'cosas importantes';
+({ result } = await run('important things', 'en', 'es'));
+ok('a redirect to other words is not followed', result?.text === 'cosas importantes', JSON.stringify(result));
+ok('and the answer is DeepL’s', result?.engine === 'DeepL', JSON.stringify(result));
+plan = 'Estas son cosas importantes que hay que saber.';
+({ result } = await run('These are important things to know.', 'en', 'es'));
+ok('nor inside a sentence', result?.text === 'Estas son cosas importantes que hay que saber.', JSON.stringify(result));
+wiki = null;
+
 // A whole input that is a name gets the established name, and DeepL is not asked.
 wiki = article('Cuban Missile Crisis', 'Cuban Missile Crisis', 'Crisi dei missili di Cuba');
 plan = 'crisi dei missili cubani';

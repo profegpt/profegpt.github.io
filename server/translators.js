@@ -216,9 +216,14 @@ async function officialNames(phrases, from, to) {
   }
 
   for (const phrase of phrases) {
-    const resolved = redirected.get(normalised.get(phrase) ?? phrase)
-      ?? normalised.get(phrase) ?? phrase;
+    const titled = normalised.get(phrase) ?? phrase;
+    const resolved = redirected.get(titled) ?? titled;
     if (!pages.has(resolved)) continue;
+    // A redirect is followed only to the same words that were typed, give or take capitals and accents: "cuban missile
+    // crisis" goes on to "Cuban Missile Crisis", but "important things" does not go on to the article it redirects to,
+    // "Important Things with Demetri Martin", which would have replaced an ordinary phrase with a TV show's name.
+    // (Nicknames that redirect to another name, "the big apple", stay DeepL's: without context they may not be names.)
+    if (redirected.has(titled) && normalise(resolved) !== normalise(phrase)) continue;
     const link = pages.get(resolved);
     if (link) found.set(phrase, link);
   }
