@@ -30,7 +30,8 @@ export function clear(node) {
   return node;
 }
 
-const SVG_NS = 'http://www.w3.org/2000/svg';
+// Written without a double slash: Apps Script can cut served script text at one.
+const SVG_NS = 'http:' + '/' + '/www.w3.org/2000/svg';
 
 /**
  * Build an icon from the sprite table below.
