@@ -2,8 +2,10 @@ import { el } from '../lib/dom.js';
 import { art } from '../lib/art.js';
 import { t } from '../lib/i18n.js';
 import { DEFAULT_STUDY, page, setStudyLang, studyLang } from '../lib/study.js';
+import { wordGallery } from './word-of-day.js';
 
 /** The languages whose word of the day turns on the home page. */
+const PRIORITY = ['es', 'fr', 'de'];
 
 /**
  * The home page: the site's name, and the languages it can be about.
@@ -35,6 +37,7 @@ export function renderHome(main) {
   // The page opens on Spanish, and every visit starts there.
   setStudyLang(DEFAULT_STUDY);
 
+  const lead = el('p', { class: 'home__lead' });
   const choose = el('span', {});
   const enterLabel = el('span', {});
   const soonTitle = el('span', { class: 'langbox__name' });
@@ -57,6 +60,7 @@ export function renderHome(main) {
       ondblclick: () => go(),
     },
     picture(language.code),
+    el('span', { class: 'langbox__code' }, language.code.toUpperCase()),
     el('span', { class: 'langbox__name' }, language.name),
     el('span', { class: 'langbox__english' }, language.english));
     return box;
@@ -66,6 +70,7 @@ export function renderHome(main) {
   const soon = el('div', { class: 'langbox langbox--soon', 'aria-disabled': 'true' },
     art('soon', { className: 'langbox__art' }),
     // An empty code line, so the name sits level with the other three.
+    el('span', { class: 'langbox__code', 'aria-hidden': 'true' }, '\u00a0'),
     soonTitle,
     soonBody);
 
@@ -77,20 +82,37 @@ export function renderHome(main) {
 
   // Duolingo's front page: the name huge on the left with a line under it, the
   // globe on the right, and the choice below a rule.
+  // Under the name, the words of the day of the priority languages, in turn.
+  const names = Object.fromEntries(LANGUAGES.map((language) => [language.code, language.name]));
+  let gallery = wordGallery(PRIORITY, { names });
+  const galleryHolder = el('div', { class: 'home__word' }, gallery.element);
+
+  const hero = el('section', { class: 'hero shell' },
+    el('div', { class: 'hero__copy' },
+      el('h1', { class: 'hero__title' }, 'profe'),
+      lead,
+      galleryHolder),
+    el('div', { class: 'hero__art' }, spinningGlobe()));
+
   const section = el('section', { class: 'home shell', id: 'idiomas' },
-    el('h1', { class: 'section__title', id: 'home-choose' }, choose),
+    el('h2', { class: 'section__title', id: 'home-choose' }, choose),
     grid,
     el('div', { class: 'home__go' }, enter));
 
-  main.append(section);
+  main.append(hero, el('hr', { class: 'rule' }), section);
 
   /** The page's own words, in whichever language is chosen. */
   function paint() {
+    lead.textContent = t('home.lead');
     choose.textContent = t('home.choose');
     enterLabel.textContent = t('home.enter');
     soonTitle.textContent = t('home.soon');
     soonBody.textContent = t('home.soonBody');
     document.title = t('home.title');
+    // The gallery's strings are baked in, so a language change redraws it.
+    gallery.stop();
+    gallery = wordGallery(PRIORITY, { names });
+    galleryHolder.replaceChildren(gallery.element);
 
     for (const box of boxes) {
       const on = box.dataset.code === studyLang();
@@ -161,6 +183,7 @@ export function renderHome(main) {
   document.addEventListener('keydown', onKey);
   window.addEventListener('langchange', paint);
   return () => {
+    gallery.stop();
     for (const timer of timers.values()) clearTimeout(timer);
     document.removeEventListener('keydown', onKey);
     window.removeEventListener('langchange', paint);
@@ -230,3 +253,40 @@ function picture(code) {
   return box;
 }
 
+/*
+ * The home picture, with the globe's sphere drawn again on top of it for a
+ * moment: the same sea, land and clouds as mascot.svg, twice side by side,
+ * slid one width east and then taken away, so the globe turns once and
+ * stops exactly as drawn. Every time the home page is drawn: on opening the
+ * site, and on coming back to it. The land leans 22 degrees with the axle
+ * (TILT in scripts/draw-art.py), and the slide runs along that lean, the way a
+ * globe turns about its axis.
+ */
+const LAND = [
+  [-93.4, -134.9, 81.3, 79.6, 39.8], [-134.9, -86.5, 79.6, 86.5, 41.5], [32.9, -86.5, 60.5, 50.2, 25.1],
+  [57.1, -126.3, 84.8, 69.2, 34.6], [-6.9, -27.7, 119.4, 81.3, 40.6], [36.3, 15.6, 69.2, 74.4, 34.6],
+  [-138.4, 17.3, 93.4, 83, 41.5],
+];
+const CLOUDS = [
+  [-31.1, -106.4, 53.6, 33.7, 16.9], [-115.9, -83.9, 70.9, 33.7, 16.9], [-77, -61.4, 54.5, 33.7, 16.9],
+  [79.6, 28.5, 55.4, 33.7, 16.9], [13.8, 74.4, 76.1, 32.9, 16.4],
+];
+const rects = (list, fill) => list.map(([x, y, w, h, r]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"/>`).join('');
+
+function spinningGlobe() {
+  const wrap = el('span', { class: 'hero__globe' }, art('mascot'));
+  if (reducedMotion()) return wrap;
+  const face = rects(LAND, '#78C800') + rects(CLOUDS, '#CCEFFF');
+  wrap.insertAdjacentHTML('beforeend', `<svg class="hero__spin" viewBox="0 0 560 480" aria-hidden="true">
+    <clipPath id="hero-spin-clip"><circle r="128"/></clipPath>
+    <g transform="translate(272 206) scale(0.92)" clip-path="url(#hero-spin-clip)">
+      <rect x="-130" y="-130" width="260" height="260" fill="#92E4FF"/>
+      <g transform="rotate(22)"><g class="hero__spin-face">${face}<g transform="translate(-260 0)">${face}</g></g></g>
+    </g>
+  </svg>`);
+  const overlay = wrap.lastElementChild;
+  overlay.addEventListener('animationend', () => overlay.remove(), { once: true });
+  // A safety net, in case the animation never runs (a background tab).
+  setTimeout(() => overlay.remove(), 3000);
+  return wrap;
+}

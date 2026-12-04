@@ -59,7 +59,8 @@ function item({ language, name, url, licence }) {
 export function renderCredits(main) {
   main.append(el('div', { class: 'page shell' },
     el('div', { class: 'page__head' },
-      el('h1', {}, t('credits.title'))),
+      el('h1', {}, t('credits.title')),
+      el('p', {}, t('credits.lead'))),
     ...LINKS.map((group) => el('section', { class: 'credits__group' },
       el('h2', { class: 'mood__title' }, t(group.head)),
       el('ul', { class: 'credits__list' }, ...group.items.map(item)))),
