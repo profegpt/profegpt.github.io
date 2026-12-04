@@ -51,8 +51,8 @@ Learn these as fixed expressions rather than translating word by word.
 - **essere** with most verbs of movement and change of state (*andare, venire, arrivare, partire, entrare, uscire, tornare, nascere, morire, diventare, restare, rimanere*), with *essere* itself (*sono stato*), with every reflexive verb (*mi sono alzato*) and with *piacere* (*mi è piaciuto*).
 
 Not every verb of movement takes *essere*: *camminare, viaggiare, nuotare, passeggiare* take *avere*. And a few verbs take both, depending on whether they have an object:
-- *Ho finito il lavoro.* · *Il film è finito.*
-- *Ho cominciato il libro.* · *La lezione è cominciata.*
+- *Ho finito il lavoro.*; *Il film è finito.*
+- *Ho cominciato il libro.*; *La lezione è cominciata.*
 
 With *essere*, the participle agrees with the subject like an adjective: *Marco è andato, Giulia è andata, i ragazzi sono andati, le ragazze sono andate.*
 
@@ -82,8 +82,8 @@ Sono espressioni fisse: conviene impararle così, senza tradurle parola per paro
 - **essere** con la maggior parte dei verbi di movimento e di cambiamento di stato (*andare, venire, arrivare, partire, entrare, uscire, tornare, nascere, morire, diventare, restare, rimanere*), con *essere* stesso (*sono stato*), con tutti i verbi riflessivi (*mi sono alzato*) e con *piacere* (*mi è piaciuto*).
 
 Non tutti i verbi di movimento vogliono *essere*: *camminare, viaggiare, nuotare, passeggiare* vogliono *avere*. E alcuni verbi accettano tutti e due, a seconda che abbiano o no un oggetto:
-- *Ho finito il lavoro.* · *Il film è finito.*
-- *Ho cominciato il libro.* · *La lezione è cominciata.*
+- *Ho finito il lavoro.*; *Il film è finito.*
+- *Ho cominciato il libro.*; *La lezione è cominciata.*
 
 Con *essere* il participio si accorda con il soggetto, come un aggettivo: *Marco è andato, Giulia è andata, i ragazzi sono andati, le ragazze sono andate.*
 
@@ -113,7 +113,7 @@ Per il quadro completo, vedi *il passato prossimo*.`,
 **Which auxiliary?** Most verbs take *avere*. Verbs of movement and change of state, *essere* itself and every reflexive verb take *essere* (see *essere e avere*)
 
 **Agreement.** With *essere*, the participle agrees with the **subject**:
-- *Luca è uscito* · *Anna è uscita* · *Sono usciti* · *Sono uscite*
+- *Luca è uscito*; *Anna è uscita*; *Sono usciti*; *Sono uscite*
 
 With *avere*, it does not agree with the subject, but it **must** agree with a direct object pronoun *lo, la, li, le* placed before it:
 - *Hai visto Anna? Sì, l'ho vista.*
@@ -142,7 +142,7 @@ With *mi, ti, ci, vi* the agreement is optional: *Maria, ti ho visto / vista ier
 **Quale ausiliare?** La maggior parte dei verbi prende *avere*. I verbi di movimento e di cambiamento di stato, *essere* stesso e tutti i verbi riflessivi prendono *essere* (vedi *essere e avere*)
 
 **L'accordo.** Con *essere* il participio si accorda con il **soggetto**:
-- *Luca è uscito* · *Anna è uscita* · *Sono usciti* · *Sono uscite*
+- *Luca è uscito*; *Anna è uscita*; *Sono usciti*; *Sono uscite*
 
 Con *avere* non si accorda con il soggetto, ma **deve** accordarsi con un pronome diretto *lo, la, li, le* che lo precede:
 - *Hai visto Anna? Sì, l'ho vista.*
@@ -181,10 +181,10 @@ The classic pairing is one interrupting the other:
 - *Leggevo quando è arrivata Giulia.* (I was reading (background) when Giulia arrived (event))
 
 Some verbs shift meaning between the two:
-- *sapevo* = I knew · *ho saputo* = I found out
-- *conoscevo* = I knew (someone) · *ho conosciuto* = I met
-- *dovevo* = I was supposed to (and perhaps didn't) · *ho dovuto* = I had to (and did)
-- *volevo* = I wanted · *ho voluto* = I insisted on it, I chose to
+- *sapevo* = I knew; *ho saputo* = I found out
+- *conoscevo* = I knew (someone); *ho conosciuto* = I met
+- *dovevo* = I was supposed to (and perhaps didn't); *ho dovuto* = I had to (and did)
+- *volevo* = I wanted; *ho voluto* = I insisted on it, I chose to
 
 The tense is a choice about how you are telling it, not a fact about the clock. The same afternoon can be *pioveva* or *è piovuto*, depending on whether it is the scenery or the news.
 
@@ -252,7 +252,7 @@ Common irregulars: *essere → sia, avere → abbia, andare → vada, fare → f
 
 **Not** after verbs of certainty: *So che è vero. Sono sicuro che viene.*
 
-**Sequence.** When the main verb is past or conditional, the congiuntivo moves to the imperfect: *Penso che sia vero → Pensavo che fosse vero.* · *Vorrei che tu venissi.*
+**Sequence.** When the main verb is past or conditional, the congiuntivo moves to the imperfect: *Penso che sia vero → Pensavo che fosse vero.*; *Vorrei che tu venissi.*
 
 In relaxed speech many Italians use the indicative after *penso che*; in writing and in careful speech the congiuntivo is expected, and getting it right is noticed.`,
       it: `Non è un tempo ma un **modo**. L'indicativo dice ciò che è; il congiuntivo esprime ciò che si pensa, si vuole, si teme o si giudica. Vive quasi sempre in una frase introdotta da **che** o da una congiunzione.
@@ -285,7 +285,7 @@ Irregolari frequenti: *essere → sia, avere → abbia, andare → vada, fare �
 
 **Non** dopo i verbi di certezza: *So che è vero. Sono sicuro che viene.*
 
-**La concordanza.** Se il verbo principale è al passato o al condizionale, il congiuntivo passa all'imperfetto: *Penso che sia vero → Pensavo che fosse vero.* · *Vorrei che tu venissi.*
+**La concordanza.** Se il verbo principale è al passato o al condizionale, il congiuntivo passa all'imperfetto: *Penso che sia vero → Pensavo che fosse vero.*; *Vorrei che tu venissi.*
 
 Nel parlato informale molti usano l'indicativo dopo *penso che*; nello scritto e nel parlato curato ci si aspetta il congiuntivo, e chi lo usa bene si fa notare.`,
     },
@@ -302,9 +302,9 @@ Nel parlato informale molti usano l'indicativo dopo *penso che*; nello scritto e
 
 | | masculine | feminine |
 | --- | --- | --- |
-| definite, singular | **il** · **lo** · **l'** | **la** · **l'** |
-| definite, plural | **i** · **gli** | **le** |
-| indefinite | **un** · **uno** | **una** · **un'** |
+| definite, singular | **il**; **lo**; **l'** | **la**; **l'** |
+| definite, plural | **i**; **gli** | **le** |
+| indefinite | **un**; **uno** | **una**; **un'** |
 
 **Masculine:**
 - **il / i / un** before most consonants: *il libro, i libri, un libro*
@@ -320,24 +320,24 @@ Note the apostrophe: *un amico* (masculine, no apostrophe) but *un'amica* (femin
 **Guessing the gender.**
 - **-o** is usually masculine: *il libro*. Exceptions: *la mano*, and shortened words like *la foto, la moto, la radio*.
 - **-a** is usually feminine: *la casa*. Exceptions: many words from Greek in -ma (*il problema, il programma, il sistema, il tema, il clima*) and *il pianeta, il poeta*.
-- **-e** can be either: *il fiore, il mare* · *la chiave, la notte*. Learn it with the article.
+- **-e** can be either: *il fiore, il mare*; *la chiave, la notte*. Learn it with the article.
 - **-zione, -sione, -tà, -tù** are feminine: *la stazione, la città, la virtù*.
 - Borrowed words ending in a consonant are usually masculine: *il bar, lo sport, il computer*.
 
 **Plurals.**
-- -o → -i (*libro, libri*) · -a → -e (*casa, case*) · -e → -i (*fiore, fiori; chiave, chiavi*)
+- -o → -i (*libro, libri*); -a → -e (*casa, case*); -e → -i (*fiore, fiori; chiave, chiavi*)
 - masculine -a → -i: *il problema, i problemi*
 - **invariable**: words stressed on the last vowel (*la città, le città; il caffè, i caffè*), one-syllable words (*il re, i re*), foreign words (*il film, i film*) and shortened words (*la foto, le foto*)
-- irregular: *l'uomo, gli uomini* · *la mano, le mani* · *l'uovo, le uova* · *il braccio, le braccia* · *il dito, le dita*
+- irregular: *l'uomo, gli uomini*; *la mano, le mani*; *l'uovo, le uova*; *il braccio, le braccia*; *il dito, le dita*
 
 Learn every noun with its article: *lo zaino*, not *zaino*. Recovering it later is much harder than storing it now.`,
       it: `Ogni nome italiano è maschile o femminile, e l'articolo lo mostra. Per i maschili, dipende anche dal **suono con cui comincia la parola che segue**.
 
 | | maschile | femminile |
 | --- | --- | --- |
-| determinativo, singolare | **il** · **lo** · **l'** | **la** · **l'** |
-| determinativo, plurale | **i** · **gli** | **le** |
-| indeterminativo | **un** · **uno** | **una** · **un'** |
+| determinativo, singolare | **il**; **lo**; **l'** | **la**; **l'** |
+| determinativo, plurale | **i**; **gli** | **le** |
+| indeterminativo | **un**; **uno** | **una**; **un'** |
 
 **Maschile:**
 - **il / i / un** davanti alla maggior parte delle consonanti: *il libro, i libri, un libro*
@@ -353,15 +353,15 @@ Attenzione all'apostrofo: *un amico* (maschile, senza apostrofo) ma *un'amica* (
 **Indovinare il genere.**
 - **-o** di solito è maschile: *il libro*. Eccezioni: *la mano*, e le parole accorciate come *la foto, la moto, la radio*.
 - **-a** di solito è femminile: *la casa*. Eccezioni: molte parole di origine greca in -ma (*il problema, il programma, il sistema, il tema, il clima*) e *il pianeta, il poeta*.
-- **-e** può essere l'uno o l'altro: *il fiore, il mare* · *la chiave, la notte*. Va imparato con l'articolo.
+- **-e** può essere l'uno o l'altro: *il fiore, il mare*; *la chiave, la notte*. Va imparato con l'articolo.
 - **-zione, -sione, -tà, -tù** sono femminili: *la stazione, la città, la virtù*.
 - Le parole straniere che finiscono in consonante sono di solito maschili: *il bar, lo sport, il computer*.
 
 **Il plurale.**
-- -o → -i (*libro, libri*) · -a → -e (*casa, case*) · -e → -i (*fiore, fiori; chiave, chiavi*)
+- -o → -i (*libro, libri*); -a → -e (*casa, case*); -e → -i (*fiore, fiori; chiave, chiavi*)
 - maschili in -a → -i: *il problema, i problemi*
 - **invariabili**: le parole accentate sull'ultima vocale (*la città, le città; il caffè, i caffè*), i monosillabi (*il re, i re*), le parole straniere (*il film, i film*) e quelle accorciate (*la foto, le foto*)
-- irregolari: *l'uomo, gli uomini* · *la mano, le mani* · *l'uovo, le uova* · *il braccio, le braccia* · *il dito, le dita*
+- irregolari: *l'uomo, gli uomini*; *la mano, le mani*; *l'uovo, le uova*; *il braccio, le braccia*; *il dito, le dita*
 
 Impara ogni nome con il suo articolo: *lo zaino*, non *zaino*. Recuperarlo dopo costa molto più che memorizzarlo subito.`,
     },
@@ -395,12 +395,12 @@ Note that *in* becomes **ne-**: *nel, nella, negli*.
 *Con* may fuse too (*col, coi*), but *con il, con i* are more usual in writing. *Per, tra* and *fra* never fuse.
 
 **When there is no article, there is nothing to fuse.** Many common places take a bare preposition:
-- **a** with towns and cities: *a Roma, a Milano* · and *a casa, a scuola, a letto*
+- **a** with towns and cities: *a Roma, a Milano*; and *a casa, a scuola, a letto*
 - **in** with countries, regions, rooms, shops and means of transport: *in Italia, in Toscana, in cucina, in banca, in ufficio, in treno, in macchina*
 
-But once the place is qualified, the article returns and fuses: *in Italia* → ***nell'**Italia del Nord* · *in cucina* → ***nella** cucina di mia nonna*.
+But once the place is qualified, the article returns and fuses: *in Italia* → ***nell'**Italia del Nord*; *in cucina* → ***nella** cucina di mia nonna*.
 
-**Da + a person** means *at* or *to someone's place*: *Vado **da** Marco.* · *Sono **dal** dentista.*`,
+**Da + a person** means *at* or *to someone's place*: *Vado **da** Marco.*; *Sono **dal** dentista.*`,
       it: `Cinque preposizioni si fondono con l'articolo determinativo che le segue, e la fusione è obbligatoria: *nel libro*, mai *in il libro*.
 
 | | il | lo | l' | la | i | gli | le |
@@ -422,12 +422,12 @@ Nota che *in* diventa **ne-**: *nel, nella, negli*.
 Anche *con* può fondersi (*col, coi*), ma nello scritto sono più comuni *con il, con i*. *Per, tra* e *fra* non si fondono mai.
 
 **Senza articolo non c'è niente da fondere.** Molti luoghi comuni vogliono la preposizione semplice:
-- **a** con le città: *a Roma, a Milano* · e *a casa, a scuola, a letto*
+- **a** con le città: *a Roma, a Milano*; e *a casa, a scuola, a letto*
 - **in** con i paesi, le regioni, le stanze, i negozi e i mezzi di trasporto: *in Italia, in Toscana, in cucina, in banca, in ufficio, in treno, in macchina*
 
-Ma quando il luogo è determinato, l'articolo torna e si fonde: *in Italia* → ***nell'**Italia del Nord* · *in cucina* → ***nella** cucina di mia nonna*.
+Ma quando il luogo è determinato, l'articolo torna e si fonde: *in Italia* → ***nell'**Italia del Nord*; *in cucina* → ***nella** cucina di mia nonna*.
 
-**Da + una persona** significa *a casa di* o *presso*: *Vado **da** Marco.* · *Sono **dal** dentista.*`,
+**Da + una persona** significa *a casa di* o *presso*: *Vado **da** Marco.*; *Sono **dal** dentista.*`,
     },
   },
 
@@ -444,7 +444,7 @@ Ma quando il luogo è determinato, l'articolo torna e si fonde: *in Italia* → 
 | masculine | **del** pane, **dello** zucchero, **dell'**olio | **dei** libri, **degli** amici, **degli** studenti |
 | feminine | **della** frutta, **dell'**acqua | **delle** mele |
 
-In the plural it is simply the plural of *un / uno / una*: *un libro → dei libri* · *uno studente → degli studenti* · *una mela → delle mele*.
+In the plural it is simply the plural of *un / uno / una*: *un libro → dei libri*; *uno studente → degli studenti*; *una mela → delle mele*.
 
 **Unlike French, Italian can usually leave it out.** *Compro pane e latte* is perfectly natural, and so is *Vuoi del caffè?* or simply *Vuoi un caffè?*. The partitive adds the idea of *a bit of*, *some*; it is never required the way *du pain* is in French.
 
@@ -463,7 +463,7 @@ The pronoun that replaces a partitive is **ne**: *Vuoi del pane? Sì, ne prendo 
 | maschile | **del** pane, **dello** zucchero, **dell'**olio | **dei** libri, **degli** amici, **degli** studenti |
 | femminile | **della** frutta, **dell'**acqua | **delle** mele |
 
-Al plurale è semplicemente il plurale di *un / uno / una*: *un libro → dei libri* · *uno studente → degli studenti* · *una mela → delle mele*.
+Al plurale è semplicemente il plurale di *un / uno / una*: *un libro → dei libri*; *uno studente → degli studenti*; *una mela → delle mele*.
 
 **A differenza del francese, l'italiano di solito può ometterlo.** *Compro pane e latte* è del tutto naturale, come *Vuoi del caffè?* o semplicemente *Vuoi un caffè?*. Il partitivo aggiunge l'idea di *un po'*, *una certa quantità*; non è mai obbligatorio come *du pain* in francese.
 
@@ -496,10 +496,10 @@ Il pronome che sostituisce un partitivo è **ne**: *Vuoi del pane? Sì, ne prend
 | Lei (formal) | La | Le |
 | noi | ci | ci |
 | voi | vi | vi |
-| loro | **li** (m.) · **le** (f.) | **gli** · *loro* |
+| loro | **li** (m.); **le** (f.) | **gli**; *loro* |
 
-- *Vedo Marco.* → ***Lo** vedo.* · *Vedo Anna.* → ***La** vedo.*
-- *Parlo a Marco.* → ***Gli** parlo.* · *Parlo ad Anna.* → ***Le** parlo.*
+- *Vedo Marco.* → ***Lo** vedo.*; *Vedo Anna.* → ***La** vedo.*
+- *Parlo a Marco.* → ***Gli** parlo.*; *Parlo ad Anna.* → ***Le** parlo.*
 - *Telefono ai miei genitori.* → ***Gli** telefono.* (or, more formally, *Telefono **loro**.* *Loro* is the only one that goes after the verb)
 
 *Lo* and *la* drop their vowel before a vowel or *h*: *l'ho visto, l'ho vista.*
@@ -531,10 +531,10 @@ In the passato prossimo, *lo, la, li, le* still make the participle agree: *Le c
 | Lei (formale) | La | Le |
 | noi | ci | ci |
 | voi | vi | vi |
-| loro | **li** (m.) · **le** (f.) | **gli** · *loro* |
+| loro | **li** (m.); **le** (f.) | **gli**; *loro* |
 
-- *Vedo Marco.* → ***Lo** vedo.* · *Vedo Anna.* → ***La** vedo.*
-- *Parlo a Marco.* → ***Gli** parlo.* · *Parlo ad Anna.* → ***Le** parlo.*
+- *Vedo Marco.* → ***Lo** vedo.*; *Vedo Anna.* → ***La** vedo.*
+- *Parlo a Marco.* → ***Gli** parlo.*; *Parlo ad Anna.* → ***Le** parlo.*
 - *Telefono ai miei genitori.* → ***Gli** telefono.* (oppure, in registro formale, *Telefono **loro**.* *Loro* è l'unico che va dopo il verbo)
 
 *Lo* e *la* si apostrofano davanti a vocale o *h*: *l'ho visto, l'ho vista.*
@@ -571,23 +571,23 @@ Al passato prossimo *lo, la, li, le* continuano a far accordare il participio: *
 - *Vai a Roma domani? Sì, **ci** vado in treno.* (there)
 - *Sei mai stato in Sicilia? Sì, **ci** sono stato due volte.*
 - *Pensi all'esame? Sì, **ci** penso sempre.* (*pensare a* → *ci*)
-- *Non **ci** credo!* (I don't believe it.) · *Non **ci** riesco.* (I can't manage it.)
+- *Non **ci** credo!* (I don't believe it.); *Non **ci** riesco.* (I can't manage it.)
 
 It also lives inside some everyday expressions:
 - ***c'è** / **ci sono*** (there is / there are: *C'è un problema. Ci sono due problemi.*)
 - ***ci vuole** / **ci vogliono*** (it takes (time, things needed): *Ci vuole un'ora. Ci vogliono tre uova.*)
 - ***metterci*** (it takes *me / you* (time): *Ci metto venti minuti.*)
-- ***averci*** in speech, with *ce* before the pronoun: *Hai le chiavi? Sì, **ce le** ho.* · *Ce l'ho!*
+- ***averci*** in speech, with *ce* before the pronoun: *Hai le chiavi? Sì, **ce le** ho.*; *Ce l'ho!*
 
 **Ne** replaces **di + something**, and any **quantity**:
 - *Parli spesso del viaggio? Sì, **ne** parlo spesso.* (*parlare di* → *ne*)
 - *Che **ne** pensi?* (What do you think of it?)
 - *Quanti caffè bevi? **Ne** bevo tre.* (The number stays, the noun goes.)
-- *Hai dei soldi? Sì, **ne** ho un po'.* · *No, non **ne** ho.*
+- *Hai dei soldi? Sì, **ne** ho un po'.*; *No, non **ne** ho.*
 
 In the passato prossimo, the participle agrees with what *ne* stands for: *Ho mangiato tre mele → **Ne** ho mangiat**e** tre.*
 
-*Andarsene* (to leave, go away) is built on it: ***Me ne** vado.* · *Se n'è andato.*
+*Andarsene* (to leave, go away) is built on it: ***Me ne** vado.*; *Se n'è andato.*
 
 **Together**, *ci* becomes *ce*: ***ce n'è** uno* (there is one of them), ***ce ne** sono tanti*.
 
@@ -598,23 +598,23 @@ The habit to build is noticing the preposition the verb takes. *Pensare **a*** g
 - *Vai a Roma domani? Sì, **ci** vado in treno.*
 - *Sei mai stato in Sicilia? Sì, **ci** sono stato due volte.*
 - *Pensi all'esame? Sì, **ci** penso sempre.* (*pensare a* → *ci*)
-- *Non **ci** credo!* · *Non **ci** riesco.*
+- *Non **ci** credo!*; *Non **ci** riesco.*
 
 Vive anche dentro alcune espressioni di tutti i giorni:
 - ***c'è** / **ci sono***: *C'è un problema. Ci sono due problemi.*
 - ***ci vuole** / **ci vogliono***: *Ci vuole un'ora. Ci vogliono tre uova.*
 - ***metterci*** (tempo impiegato da qualcuno): *Ci metto venti minuti.*
-- ***averci*** nel parlato, con *ce* davanti al pronome: *Hai le chiavi? Sì, **ce le** ho.* · *Ce l'ho!*
+- ***averci*** nel parlato, con *ce* davanti al pronome: *Hai le chiavi? Sì, **ce le** ho.*; *Ce l'ho!*
 
 **Ne** sostituisce **di + qualcosa**, e qualsiasi **quantità**:
 - *Parli spesso del viaggio? Sì, **ne** parlo spesso.* (*parlare di* → *ne*)
 - *Che **ne** pensi?*
 - *Quanti caffè bevi? **Ne** bevo tre.* (Il numero resta, il nome se ne va.)
-- *Hai dei soldi? Sì, **ne** ho un po'.* · *No, non **ne** ho.*
+- *Hai dei soldi? Sì, **ne** ho un po'.*; *No, non **ne** ho.*
 
 Al passato prossimo il participio si accorda con ciò che *ne* rappresenta: *Ho mangiato tre mele → **Ne** ho mangiat**e** tre.*
 
-Su *ne* si costruisce *andarsene*: ***Me ne** vado.* · *Se n'è andato.*
+Su *ne* si costruisce *andarsene*: ***Me ne** vado.*; *Se n'è andato.*
 
 **Insieme**, *ci* diventa *ce*: ***ce n'è** uno*, ***ce ne** sono tanti*.
 
@@ -631,7 +631,7 @@ L'abitudine da prendere è guardare la preposizione che il verbo richiede. *Pens
     body: {
       en: `**Non** goes before the verb, and before any object pronoun attached to it.
 
-- *Non parlo tedesco.* · *Non lo so.* · *Non mi piace.*
+- *Non parlo tedesco.*; *Non lo so.*; *Non mi piace.*
 
 **Other negative words** go after the verb, and **non stays**:
 
@@ -649,18 +649,18 @@ L'abitudine da prendere è guardare la preposizione che il verbo richiede. *Pens
 **The double negative is standard Italian**, and required. *Non vedo nessuno* is correct; *vedo nessuno* is not. English logic does not apply.
 
 **When the negative word comes first, *non* goes:**
-- *Nessuno è venuto.* · *Niente è cambiato.* · *Neanche io lo so.*
+- *Nessuno è venuto.*; *Niente è cambiato.*; *Neanche io lo so.*
 
 **In compound tenses**, *mai, più, ancora* and *affatto* usually go between the auxiliary and the participle, while *niente* and *nessuno* go after:
-- *Non ho **mai** visto Venezia.* · *Non sono **più** tornato.*
-- *Non ho visto **niente**.* · *Non ho incontrato **nessuno**.*
+- *Non ho **mai** visto Venezia.*; *Non sono **più** tornato.*
+- *Non ho visto **niente**.*; *Non ho incontrato **nessuno**.*
 
-**Nessuno as an adjective** is always singular and takes the shapes of *un / uno / una*: *Non c'è **nessun** problema.* · *Non ho **nessuna** idea.*
+**Nessuno as an adjective** is always singular and takes the shapes of *un / uno / una*: *Non c'è **nessun** problema.*; *Non ho **nessuna** idea.*
 
-Short answers: *Mai!* · *Per niente.* · *Neanch'io.* (me neither)`,
+Short answers: *Mai!*; *Per niente.*; *Neanch'io.* (me neither)`,
       it: `**Non** va prima del verbo, e prima di qualsiasi pronome che lo accompagna.
 
-- *Non parlo tedesco.* · *Non lo so.* · *Non mi piace.*
+- *Non parlo tedesco.*; *Non lo so.*; *Non mi piace.*
 
 **Le altre parole negative** vanno dopo il verbo, e **non resta**:
 
@@ -678,15 +678,15 @@ Short answers: *Mai!* · *Per niente.* · *Neanch'io.* (me neither)`,
 **La doppia negazione è italiano standard**, ed è obbligatoria. *Non vedo nessuno* è corretto; *vedo nessuno* no. La logica dell'inglese qui non vale.
 
 **Quando la parola negativa viene prima del verbo, *non* sparisce:**
-- *Nessuno è venuto.* · *Niente è cambiato.* · *Neanche io lo so.*
+- *Nessuno è venuto.*; *Niente è cambiato.*; *Neanche io lo so.*
 
 **Nei tempi composti** *mai, più, ancora* e *affatto* di solito stanno tra l'ausiliare e il participio, mentre *niente* e *nessuno* vanno dopo:
-- *Non ho **mai** visto Venezia.* · *Non sono **più** tornato.*
-- *Non ho visto **niente**.* · *Non ho incontrato **nessuno**.*
+- *Non ho **mai** visto Venezia.*; *Non sono **più** tornato.*
+- *Non ho visto **niente**.*; *Non ho incontrato **nessuno**.*
 
-**Nessuno come aggettivo** è sempre singolare e prende le forme di *un / uno / una*: *Non c'è **nessun** problema.* · *Non ho **nessuna** idea.*
+**Nessuno come aggettivo** è sempre singolare e prende le forme di *un / uno / una*: *Non c'è **nessun** problema.*; *Non ho **nessuna** idea.*
 
-Risposte brevi: *Mai!* · *Per niente.* · *Neanch'io.*`,
+Risposte brevi: *Mai!*; *Per niente.*; *Neanch'io.*`,
     },
   },
 
@@ -711,11 +711,11 @@ Risposte brevi: *Mai!* · *Per niente.* · *Neanch'io.*`,
 **Position.** Most adjectives go **after** the noun, and colours and nationalities always do: *una macchina rossa, un vino italiano, un ragazzo simpatico*.
 
 A handful also go before, and change meaning with the move:
-- *un **grande** uomo* (a great man) · *un uomo **grande*** (a big man)
-- *una **vecchia** amica* (a friend of many years) · *un'amica **vecchia*** (an elderly friend)
-- *un **povero** ragazzo* (a poor, unfortunate boy) · *un ragazzo **povero*** (a poor, penniless boy)
-- *un **caro** amico* (a dear friend) · *un ristorante **caro*** (an expensive restaurant)
-- ***diversi** libri* (several books) · *libri **diversi*** (different books)
+- *un **grande** uomo* (a great man); *un uomo **grande*** (a big man)
+- *una **vecchia** amica* (a friend of many years); *un'amica **vecchia*** (an elderly friend)
+- *un **povero** ragazzo* (a poor, unfortunate boy); *un ragazzo **povero*** (a poor, penniless boy)
+- *un **caro** amico* (a dear friend); *un ristorante **caro*** (an expensive restaurant)
+- ***diversi** libri* (several books); *libri **diversi*** (different books)
 
 **Bello, buono and grande before the noun** change shape like articles.
 
@@ -747,11 +747,11 @@ After the noun, all three behave normally: *un ragazzo bello, un uomo buono, una
 **La posizione.** La maggior parte degli aggettivi va **dopo** il nome, e i colori e le nazionalità sempre: *una macchina rossa, un vino italiano, un ragazzo simpatico*.
 
 Alcuni possono andare anche prima, e cambiano significato:
-- *un **grande** uomo* (importante) · *un uomo **grande*** (alto, grosso)
-- *una **vecchia** amica* (di lunga data) · *un'amica **vecchia*** (anziana)
-- *un **povero** ragazzo* (sfortunato) · *un ragazzo **povero*** (senza soldi)
-- *un **caro** amico* (amato) · *un ristorante **caro*** (costoso)
-- ***diversi** libri* (parecchi) · *libri **diversi*** (differenti)
+- *un **grande** uomo* (importante); *un uomo **grande*** (alto, grosso)
+- *una **vecchia** amica* (di lunga data); *un'amica **vecchia*** (anziana)
+- *un **povero** ragazzo* (sfortunato); *un ragazzo **povero*** (senza soldi)
+- *un **caro** amico* (amato); *un ristorante **caro*** (costoso)
+- ***diversi** libri* (parecchi); *libri **diversi*** (differenti)
 
 **Bello, buono e grande prima del nome** cambiano forma come gli articoli.
 
@@ -871,7 +871,7 @@ Watch the double *m*: *parleremo* is *we will speak*; *parleremmo* is *we would 
 
 | | the se clause | the main clause | example |
 | --- | --- | --- | --- |
-| **reale**: real | present or future indicative | indicative or imperative | *Se piove, resto a casa.* · *Se avrai tempo, chiamami.* |
+| **reale**: real | present or future indicative | indicative or imperative | *Se piove, resto a casa.*; *Se avrai tempo, chiamami.* |
 | **possibile**: possible | imperfect subjunctive | present conditional | *Se avessi tempo, viaggerei di più.* |
 | **irreale**: contrary to fact, past | pluperfect subjunctive | past conditional | *Se avessi studiato, avrei passato l'esame.* |
 
@@ -901,7 +901,7 @@ Attenzione alla doppia *m*: *parleremo* è futuro; *parleremmo* è condizionale.
 
 | | la frase con se | la frase principale | esempio |
 | --- | --- | --- | --- |
-| **della realtà** | indicativo presente o futuro | indicativo o imperativo | *Se piove, resto a casa.* · *Se avrai tempo, chiamami.* |
+| **della realtà** | indicativo presente o futuro | indicativo o imperativo | *Se piove, resto a casa.*; *Se avrai tempo, chiamami.* |
 | **della possibilità** | congiuntivo imperfetto | condizionale presente | *Se avessi tempo, viaggerei di più.* |
 | **dell'irrealtà** (passato) | congiuntivo trapassato | condizionale passato | *Se avessi studiato, avrei passato l'esame.* |
 
@@ -927,7 +927,7 @@ Nel parlato informale si sente l'imperfetto in tutte e due le parti di un'ipotes
 - *Non lo so.* (I don't know)
 
 **Sapere + infinitive** = to know how to, a skill:
-- *So nuotare.* (I can swim. · *Sai guidare?*)
+- *So nuotare.* (I can swim.; *Sai guidare?*)
 
 Compare *potere*, which is about permission or circumstance: *So guidare, ma oggi non posso: ho bevuto.*
 
@@ -952,7 +952,7 @@ Compare *potere*, which is about permission or circumstance: *So guidare, ma ogg
 - *Non lo so.*
 
 **Sapere + infinito** = essere capaci di fare qualcosa:
-- *So nuotare.* · *Sai guidare?*
+- *So nuotare.*; *Sai guidare?*
 
 Confronta con *potere*, che riguarda il permesso o le circostanze: *So guidare, ma oggi non posso: ho bevuto.*
 
@@ -997,15 +997,15 @@ The person is an indirect pronoun:
 | Le piace | you like (formal) |
 | ci piace | we like |
 | vi piace | you (all) like |
-| gli piace · piace loro | they like |
+| gli piace; piace loro | they like |
 
 With a name or a stressed pronoun, use **a**: *A Marco piace il calcio. A me piace, e a te?* (*A me mi piace* says it twice: common in speech, avoided in writing.)
 
 **Negative:** *Non mi piace il pesce.* To dislike strongly: *Odio il pesce.*
 
 **Past:** *piacere* takes **essere**, and the participle agrees with the thing liked:
-- *Mi è piaciuto il film.* · *Mi è piaciuta la pizza.*
-- *Mi sono piaciuti i libri.* · *Ti sono piaciute le foto?*
+- *Mi è piaciuto il film.*; *Mi è piaciuta la pizza.*
+- *Mi sono piaciuti i libri.*; *Ti sono piaciute le foto?*
 
 **The same backwards pattern** runs through several common verbs:
 - *mancare* (*Mi manchi.* I miss you, literally *you are missing to me*)
@@ -1033,21 +1033,21 @@ La persona è un pronome indiretto:
 | Le piace | a Lei (formale) |
 | ci piace | a noi |
 | vi piace | a voi |
-| gli piace · piace loro | a loro |
+| gli piace; piace loro | a loro |
 
 Con un nome o un pronome tonico si usa **a**: *A Marco piace il calcio. A me piace, e a te?* (*A me mi piace* lo dice due volte: si sente nel parlato, ma nello scritto si evita.)
 
 **Negativo:** *Non mi piace il pesce.* Per un rifiuto netto: *Odio il pesce.*
 
 **Passato:** *piacere* vuole **essere**, e il participio si accorda con la cosa che piace:
-- *Mi è piaciuto il film.* · *Mi è piaciuta la pizza.*
-- *Mi sono piaciuti i libri.* · *Ti sono piaciute le foto?*
+- *Mi è piaciuto il film.*; *Mi è piaciuta la pizza.*
+- *Mi sono piaciuti i libri.*; *Ti sono piaciute le foto?*
 
 **Lo stesso schema** vale per diversi verbi comuni:
 - *mancare* (*Mi manchi.*)
 - *servire* (*Mi serve una penna.*)
 - *interessare, sembrare, bastare* (*Non mi interessa. Mi sembra giusto. Ti basta?*)
-- *dispiacere* (*Mi dispiace.* · *Ti dispiace se apro la finestra?*)
+- *dispiacere* (*Mi dispiace.*; *Ti dispiace se apro la finestra?*)
 
 E da solo, ***Piacere!*** è quello che si dice quando si viene presentati a qualcuno.`,
     },
@@ -1063,19 +1063,19 @@ E da solo, ***Piacere!*** è quello che si dice quando si viene presentati a qua
 
 - *Come stai?* (how are you? to a friend)
 - *Come sta?* (how are you? to a stranger, a client, an older person)
-- *Di dov'è Lei?* · *Lei è italiano?*
+- *Di dov'è Lei?*; *Lei è italiano?*
 
 **Tu** for friends, family, children, pets, people your own age when you're young, and very often among colleagues.
 **Lei** for strangers, shop staff and customers, officials, older people, and teachers, at least at first.
 
-The switch has a name: ***dare del tu*** / ***dare del Lei***. *Possiamo darci del tu?* (Shall we say *tu*?) · *Diamoci del tu!*
+The switch has a name: ***dare del tu*** / ***dare del Lei***. *Possiamo darci del tu?* (Shall we say *tu*?); *Diamoci del tu!*
 
 **Everything follows the third person:**
-- object pronouns: ***La** chiamo domani.* · *Posso offrir**Le** un caffè?*
+- object pronouns: ***La** chiamo domani.*; *Posso offrir**Le** un caffè?*
 - possessives: *È **Sua** questa borsa?*
-- imperatives, which borrow the congiuntivo: ***Venga!** · **Si accomodi.** · **Mi dica.***
+- imperatives, which borrow the congiuntivo: ***Venga!**; **Si accomodi.**; **Mi dica.***
 
-Pronouns stay feminine even to a man (*La ringrazio, signor Rossi*), but adjectives and participles usually agree with the real person: *Lei è stanco, signor Rossi?* · *Lei è stanca, signora?*
+Pronouns stay feminine even to a man (*La ringrazio, signor Rossi*), but adjectives and participles usually agree with the real person: *Lei è stanco, signor Rossi?*; *Lei è stanca, signora?*
 
 **In the plural**, *voi* covers everyone, formal or not: *Cosa prendete?* A formal *Loro* survives only in very ceremonious service: *Loro desiderano?*
 
@@ -1086,19 +1086,19 @@ When in doubt, start with *Lei*. If the other person wants *tu*, they'll say so,
 
 - *Come stai?* (a un amico)
 - *Come sta?* (a uno sconosciuto, a un cliente, a una persona anziana)
-- *Di dov'è Lei?* · *Lei è italiano?*
+- *Di dov'è Lei?*; *Lei è italiano?*
 
 **Tu** con amici, familiari, bambini, animali, coetanei quando si è giovani, e molto spesso tra colleghi.
 **Lei** con sconosciuti, commessi e clienti, impiegati pubblici, persone più anziane e insegnanti, almeno all'inizio.
 
-Il passaggio ha un nome: ***dare del tu*** / ***dare del Lei***. *Possiamo darci del tu?* · *Diamoci del tu!*
+Il passaggio ha un nome: ***dare del tu*** / ***dare del Lei***. *Possiamo darci del tu?*; *Diamoci del tu!*
 
 **Tutto segue la terza persona:**
-- i pronomi: ***La** chiamo domani.* · *Posso offrir**Le** un caffè?*
+- i pronomi: ***La** chiamo domani.*; *Posso offrir**Le** un caffè?*
 - i possessivi: *È **Sua** questa borsa?*
-- l'imperativo, che prende il congiuntivo: ***Venga!** · **Si accomodi.** · **Mi dica.***
+- l'imperativo, che prende il congiuntivo: ***Venga!**; **Si accomodi.**; **Mi dica.***
 
-I pronomi restano femminili anche con un uomo (*La ringrazio, signor Rossi*), ma aggettivi e participi di solito si accordano con la persona reale: *Lei è stanco, signor Rossi?* · *Lei è stanca, signora?*
+I pronomi restano femminili anche con un uomo (*La ringrazio, signor Rossi*), ma aggettivi e participi di solito si accordano con la persona reale: *Lei è stanco, signor Rossi?*; *Lei è stanca, signora?*
 
 **Al plurale** *voi* va bene per tutti, formale o no: *Cosa prendete?* Il *Loro* formale sopravvive solo in contesti molto cerimoniosi: *Loro desiderano?*
 
@@ -1135,18 +1135,18 @@ The *si* changes with the subject:
 - formal imperative, before: ***Si** accomodi.*
 
 **In the passato prossimo** every reflexive verb takes **essere**, and the participle agrees with the subject:
-- *Mi sono alzato* (a man) · *Mi sono alzata* (a woman) · *Ci siamo divertiti* · *Anna si è vestita.*
+- *Mi sono alzato* (a man); *Mi sono alzata* (a woman); *Ci siamo divertiti*; *Anna si è vestita.*
 
-**With parts of the body and clothes**, Italian uses the reflexive and the article where English uses a possessive: *Mi lavo le mani.* (I wash my hands. · *Marco si è rotto la gamba.*)
+**With parts of the body and clothes**, Italian uses the reflexive and the article where English uses a possessive: *Mi lavo le mani.* (I wash my hands.; *Marco si è rotto la gamba.*)
 
-**Reciprocal**: *each other*: *Ci vediamo domani!* · *Si sono conosciuti a Roma.*
+**Reciprocal**: *each other*: *Ci vediamo domani!*; *Si sono conosciuti a Roma.*
 
 **Some change meaning:**
-- *chiamare* to call · *chiamarsi* to be called: *Come ti chiami? Mi chiamo Luca.*
-- *trovare* to find · *trovarsi* to be (somewhere), to get on: *Mi trovo bene a Torino.*
-- *sentire* to hear, to feel · *sentirsi* to feel (a certain way): *Non mi sento bene.*
+- *chiamare* to call; *chiamarsi* to be called: *Come ti chiami? Mi chiamo Luca.*
+- *trovare* to find; *trovarsi* to be (somewhere), to get on: *Mi trovo bene a Torino.*
+- *sentire* to hear, to feel; *sentirsi* to feel (a certain way): *Non mi sento bene.*
 
-**Impersonal *si*** (*one*, *people*, *you* in general: *Come **si** dice…? · In Italia **si** mangia bene.* With a plural noun the verb goes plural: ***Si** vendono case.*)`,
+**Impersonal *si*** (*one*, *people*, *you* in general: *Come **si** dice…?; In Italia **si** mangia bene.* With a plural noun the verb goes plural: ***Si** vendono case.*)`,
       it: `Un verbo riflessivo ha **-si** alla fine dell'infinito: *lavarsi, alzarsi, chiamarsi, vestirsi, divertirsi, sentirsi*.
 
 Il *si* cambia con il soggetto:
@@ -1167,18 +1167,18 @@ Il *si* cambia con il soggetto:
 - all'imperativo formale, prima: ***Si** accomodi.*
 
 **Al passato prossimo** tutti i verbi riflessivi vogliono **essere**, e il participio si accorda con il soggetto:
-- *Mi sono alzato* (un uomo) · *Mi sono alzata* (una donna) · *Ci siamo divertiti* · *Anna si è vestita.*
+- *Mi sono alzato* (un uomo); *Mi sono alzata* (una donna); *Ci siamo divertiti*; *Anna si è vestita.*
 
-**Con le parti del corpo e i vestiti** l'italiano usa il riflessivo e l'articolo dove l'inglese usa il possessivo: *Mi lavo le mani.* · *Marco si è rotto la gamba.*
+**Con le parti del corpo e i vestiti** l'italiano usa il riflessivo e l'articolo dove l'inglese usa il possessivo: *Mi lavo le mani.*; *Marco si è rotto la gamba.*
 
-**Reciproci**: *Ci vediamo domani!* · *Si sono conosciuti a Roma.*
+**Reciproci**: *Ci vediamo domani!*; *Si sono conosciuti a Roma.*
 
 **Alcuni cambiano significato:**
-- *chiamare* · *chiamarsi*: *Come ti chiami? Mi chiamo Luca.*
-- *trovare* · *trovarsi* (essere in un luogo, stare bene o male): *Mi trovo bene a Torino.*
-- *sentire* · *sentirsi* (stato fisico o d'animo): *Non mi sento bene.*
+- *chiamare*; *chiamarsi*: *Come ti chiami? Mi chiamo Luca.*
+- *trovare*; *trovarsi* (essere in un luogo, stare bene o male): *Mi trovo bene a Torino.*
+- *sentire*; *sentirsi* (stato fisico o d'animo): *Non mi sento bene.*
 
-**Il *si* impersonale** (la gente in generale: *Come **si** dice…? · In Italia **si** mangia bene.* Con un nome plurale il verbo va al plurale: ***Si** vendono case.*)`,
+**Il *si* impersonale** (la gente in generale: *Come **si** dice…?; In Italia **si** mangia bene.* Con un nome plurale il verbo va al plurale: ***Si** vendono case.*)`,
     },
   },
 
@@ -1190,8 +1190,8 @@ Il *si* cambia con il soggetto:
     title: { it: 'Comparativi e superlativi', en: 'Comparatives and superlatives' },
     body: {
       en: `**More / less: più … di** and **meno … di** compare two people or things on one quality, and go before a noun, a pronoun or a number:
-- *Marco è più alto **di** Luca.* · *Roma è più grande **di** Firenze.*
-- *Sono meno stanco **di** te.* · *Costa più **di** cento euro.*
+- *Marco è più alto **di** Luca.*; *Roma è più grande **di** Firenze.*
+- *Sono meno stanco **di** te.*; *Costa più **di** cento euro.*
 - *Di* fuses with the article: *più alto **del** fratello.*
 
 **Più … che** is used instead when the comparison is **not** between two nouns: two adjectives, two verbs, two adverbs, two phrases with a preposition, or two quantities:
@@ -1200,10 +1200,10 @@ Il *si* cambia con il soggetto:
 - *Fa più caldo a Roma **che** a Milano.* (two prepositional phrases)
 - *Mangio più verdura **che** carne.* (two quantities)
 
-**As … as:** *(tanto) … quanto* or *(così) … come*: *È alto quanto me.* · *È alto come suo padre.*
+**As … as:** *(tanto) … quanto* or *(così) … come*: *È alto quanto me.*; *È alto come suo padre.*
 
 **The relative superlative**: *the most* (is the article + *più* + adjective, and *of / in* is **di**:)
-- *È il ragazzo più alto **della** classe.* · *Roma è la città più bella **d'**Italia.*
+- *È il ragazzo più alto **della** classe.*; *Roma è la città più bella **d'**Italia.*
 - Often followed by the congiuntivo: *il film più bello che io abbia mai visto.*
 
 **The absolute superlative**: *very, extremely* (adds **-issimo** to the adjective, which then agrees like any other:)
@@ -1221,12 +1221,12 @@ Il *si* cambia con il soggetto:
 | grande | maggiore (più grande) | massimo (grandissimo) |
 | piccolo | minore (più piccolo) | minimo (piccolissimo) |
 
-And the adverbs: *bene → **meglio***, *male → **peggio***. *Migliore* describes a noun, *meglio* describes an action: *Questo vino è **migliore**.* · *Canti **meglio** di me.*
+And the adverbs: *bene → **meglio***, *male → **peggio***. *Migliore* describes a noun, *meglio* describes an action: *Questo vino è **migliore**.*; *Canti **meglio** di me.*
 
 Never *più meglio*: *meglio* already means *more well*.`,
       it: `**Più … di** e **meno … di** confrontano due persone o cose rispetto a una qualità, e si usano davanti a un nome, un pronome o un numero:
-- *Marco è più alto **di** Luca.* · *Roma è più grande **di** Firenze.*
-- *Sono meno stanco **di** te.* · *Costa più **di** cento euro.*
+- *Marco è più alto **di** Luca.*; *Roma è più grande **di** Firenze.*
+- *Sono meno stanco **di** te.*; *Costa più **di** cento euro.*
 - *Di* si unisce all'articolo: *più alto **del** fratello.*
 
 **Più … che** si usa invece quando il confronto **non** è tra due nomi: due aggettivi, due verbi, due avverbi, due espressioni con preposizione, o due quantità:
@@ -1235,10 +1235,10 @@ Never *più meglio*: *meglio* already means *more well*.`,
 - *Fa più caldo a Roma **che** a Milano.* (due complementi)
 - *Mangio più verdura **che** carne.* (due quantità)
 
-**Uguaglianza:** *(tanto) … quanto* o *(così) … come*: *È alto quanto me.* · *È alto come suo padre.*
+**Uguaglianza:** *(tanto) … quanto* o *(così) … come*: *È alto quanto me.*; *È alto come suo padre.*
 
 **Il superlativo relativo** è articolo + *più* + aggettivo, con **di**:
-- *È il ragazzo più alto **della** classe.* · *Roma è la città più bella **d'**Italia.*
+- *È il ragazzo più alto **della** classe.*; *Roma è la città più bella **d'**Italia.*
 - Spesso seguito dal congiuntivo: *il film più bello che io abbia mai visto.*
 
 **Il superlativo assoluto** aggiunge **-issimo** all'aggettivo, che poi si accorda normalmente:
@@ -1256,7 +1256,7 @@ Never *più meglio*: *meglio* already means *more well*.`,
 | grande | maggiore (più grande) | massimo (grandissimo) |
 | piccolo | minore (più piccolo) | minimo (piccolissimo) |
 
-E gli avverbi: *bene → **meglio***, *male → **peggio***. *Migliore* accompagna un nome, *meglio* un'azione: *Questo vino è **migliore**.* · *Canti **meglio** di me.*
+E gli avverbi: *bene → **meglio***, *male → **peggio***. *Migliore* accompagna un nome, *meglio* un'azione: *Questo vino è **migliore**.*; *Canti **meglio** di me.*
 
 Mai *più meglio*: *meglio* è già un comparativo.`,
     },
@@ -1275,7 +1275,7 @@ Mai *più meglio*: *meglio* è già un comparativo.`,
 - *Ti conosco **da** sempre.* (I've known you forever)
 - *Da quanto tempo aspetti? Aspetto **da** mezz'ora.* (How long have you been waiting?)
 
-The same idea with ***è / sono … che***: *Sono due anni che studio italiano.* · *È un'ora che ti aspetto.*
+The same idea with ***è / sono … che***: *Sono due anni che studio italiano.*; *È un'ora che ti aspetto.*
 
 The mistake to avoid is copying the English tense: *ho studiato italiano da due anni* does not say *I have been studying*. Keep the present.
 
@@ -1288,7 +1288,7 @@ The mistake to avoid is copying the English tense: *ho studiato italiano da due 
 - *Per* can often be dropped: *Ho dormito otto ore.*
 
 **Fa**: *ago*. It goes **after** the length of time:
-- *Sono arrivato due anni **fa**.* · *L'ho visto poco **fa**.*
+- *Sono arrivato due anni **fa**.*; *L'ho visto poco **fa**.*
 
 **Tra / fra**: *in* (from now): *Parto **tra** due giorni.* (I'm leaving in two days)`,
       it: `**Da + presente**: qualcosa che è cominciato nel passato e **continua ancora**. L'inglese usa il present perfect; l'italiano il presente.
@@ -1298,7 +1298,7 @@ The mistake to avoid is copying the English tense: *ho studiato italiano da due 
 - *Ti conosco **da** sempre.*
 - *Da quanto tempo aspetti? Aspetto **da** mezz'ora.*
 
-La stessa idea con ***è / sono … che***: *Sono due anni che studio italiano.* · *È un'ora che ti aspetto.*
+La stessa idea con ***è / sono … che***: *Sono due anni che studio italiano.*; *È un'ora che ti aspetto.*
 
 L'errore da evitare è copiare il tempo inglese: *ho studiato italiano da due anni* non vuol dire che lo studi ancora. Resta al presente.
 
@@ -1311,7 +1311,7 @@ L'errore da evitare è copiare il tempo inglese: *ho studiato italiano da due an
 - Spesso *per* si può omettere: *Ho dormito otto ore.*
 
 **Fa**: si mette **dopo** l'indicazione di tempo:
-- *Sono arrivato due anni **fa**.* · *L'ho visto poco **fa**.*
+- *Sono arrivato due anni **fa**.*; *L'ho visto poco **fa**.*
 
 **Tra / fra**: a partire da adesso: *Parto **tra** due giorni.*`,
     },
@@ -1326,12 +1326,12 @@ L'errore da evitare è copiare il tempo inglese: *ho studiato italiano da due an
     title: { it: 'Doppie, accenti e apostrofo', en: 'Double consonants and written accents' },
     body: {
       en: `**Double consonants** are written double because they are **said** long: the sound is held, or the mouth stops for a beat before it. They change meaning, so they are worth the effort:
-- *caro* (dear) · *carro* (cart)
-- *sete* (thirst) · *sette* (seven)
-- *nono* (ninth) · *nonno* (grandfather)
-- *capello* (a hair) · *cappello* (a hat)
-- *pena* (pity) · *penna* (pen)
-- *note* (notes) · *notte* (night)
+- *caro* (dear); *carro* (cart)
+- *sete* (thirst); *sette* (seven)
+- *nono* (ninth); *nonno* (grandfather)
+- *capello* (a hair); *cappello* (a hat)
+- *pena* (pity); *penna* (pen)
+- *note* (notes); *notte* (night)
 
 Say *anno* (year) with a firmly held *n*, especially in *Buon anno!* A single *n* turns it into a word you'd rather not say.
 
@@ -1344,7 +1344,7 @@ Say *anno* (year) with a firmly held *n*, especially in *Buon anno!* A single *n
 | --- | --- |
 | **è**: is | **e**: and |
 | **dà**: gives | **da**: from |
-| **là, lì**: there | **la**: the, her · **li**: them |
+| **là, lì**: there | **la**: the, her; **li**: them |
 | **sì**: yes | **si**: oneself, one |
 | **né**: nor | **ne**: of it |
 | **sé**: oneself | **se**: if |
@@ -1360,12 +1360,12 @@ The capital is ***È***, not *E'*.
 
 Stress inside a word is never written in normal spelling: *telefono, parlano, macchina* are all stressed on the first syllable without a mark. Dictionaries mark it to separate pairs like *àncora* (anchor) and *ancóra* (still).`,
       it: `**Le doppie** si scrivono doppie perché si **pronunciano** lunghe: il suono si tiene, o la bocca si ferma un attimo prima di pronunciarlo. Cambiano il significato, quindi meritano attenzione:
-- *caro* · *carro*
-- *sete* · *sette*
-- *nono* · *nonno*
-- *capello* · *cappello*
-- *pena* · *penna*
-- *note* · *notte*
+- *caro*; *carro*
+- *sete*; *sette*
+- *nono*; *nonno*
+- *capello*; *cappello*
+- *pena*; *penna*
+- *note*; *notte*
 
 *Anno* va pronunciato con una *n* ben tenuta, soprattutto in *Buon anno!*: con una *n* sola diventa un'altra parola.
 
@@ -1378,7 +1378,7 @@ Stress inside a word is never written in normal spelling: *telefono, parlano, ma
 | --- | --- |
 | **è**: verbo | **e**: congiunzione |
 | **dà**: verbo | **da**: preposizione |
-| **là, lì**: avverbi | **la**: articolo, pronome · **li**: pronome |
+| **là, lì**: avverbi | **la**: articolo, pronome; **li**: pronome |
 | **sì**: affermazione | **si**: pronome |
 | **né**: congiunzione negativa | **ne**: pronome |
 | **sé**: pronome tonico | **se**: congiunzione |

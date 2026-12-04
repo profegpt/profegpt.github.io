@@ -75,17 +75,17 @@ export const SHAPE = {
 
 /** Display labels for every value `flags.stemChange` can take. */
 export const STEM_CHANGE_LABELS = {
-  'e→i': 'e → i',
-  'o→u': 'o → u',
-  'u→o': 'u → o',
-  'e→i:todas': 'e → i (agrido, agrides)',
-  'o→u:todas': 'o → u (pulo, pules)',
-  'e→ei': 'e → ei',
-  'i→ei': 'i → ei',
-  'i→í': 'i → í',
-  'u→ú': 'u → ú',
-  'u→ó': 'u → ó',
-  'a→ai': 'a → ai',
+  'e→i': 'e/i',
+  'o→u': 'o/u',
+  'u→o': 'u/o',
+  'e→i:todas': 'e/i (agrido, agrides)',
+  'o→u:todas': 'o/u (pulo, pules)',
+  'e→ei': 'e/ei',
+  'i→ei': 'i/ei',
+  'i→í': 'i/í',
+  'u→ú': 'u/ú',
+  'u→ó': 'u/ó',
+  'a→ai': 'a/ai',
 };
 
 /**
@@ -473,8 +473,8 @@ class PortugueseVerb {
 
   /** Shown on the card after the word "spelling". */
   spelling() {
-    if (this.ortho) return `${this.ortho.from} → ${this.ortho.to}`;
-    return this.hiatus ? 'i → í' : null;
+    if (this.ortho) return `${this.ortho.from}/${this.ortho.to}`;
+    return this.hiatus ? 'i/í' : null;
   }
 }
 

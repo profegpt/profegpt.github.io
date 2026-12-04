@@ -177,11 +177,18 @@ ok('"to be in spanish" gives ser vs estar, not one verb',
 // rephrasings built from the reader's own words, each one askable as it stands.
 const suggestionsOf = (result) => result.blocks.find((block) => block.type === 'suggestions')?.items ?? [];
 
+// "Tell me about X" for a verb X is answered (its table), not met with rephrasings.
+for (const [question, study, language, verb] of [
+  ['tell me about mangiare', 'it', 'en', 'mangiare'],
+  ['parle-moi de flâner', 'fr', 'fr', 'flâner'],
+]) {
+  const result = await answer(question, { study, language, force: true });
+  ok(`"${question}" is answered`, result.confident !== false && JSON.stringify(result.blocks).includes(verb), JSON.stringify(result.blocks).slice(0, 160));
+}
+
 for (const [question, study, language, expected] of [
   ['is magari a nice word', 'it', 'en', 'what does magari mean'],
-  ['tell me about mangiare', 'it', 'en', 'conjugate mangiare'],
   ['dime algo sobre cervantes', 'es', 'es', 'qué significa cervantes'],
-  ['parle-moi de flâner', 'fr', 'fr', 'que veut dire flâner'],
 ]) {
   const result = await answer(question, { study, language, force: true });
   const items = suggestionsOf(result);

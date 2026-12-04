@@ -97,8 +97,8 @@ expect('knien', 'formen.partizip2', 'gekniet');
 expect('entschuldigen', 'imperativ.affirmativ.du', 'entschuldige');
 expect('zeigen', 'imperativ.affirmativ.du', 'zeig');
 check('arbeiten reports e-Einschub', conjugate('arbeiten').flags.ortho === 'e-Einschub');
-check('reisen reports the merged -st', conjugate('reisen').flags.ortho === '-st → -t');
-check('sammeln reports the dropped e', conjugate('sammeln').flags.ortho === '-ele → -le');
+check('reisen reports the merged -st', conjugate('reisen').flags.ortho === '-st/-t');
+check('sammeln reports the dropped e', conjugate('sammeln').flags.ortho === '-ele/-le');
 check('machen reports no spelling change', conjugate('machen').flags.ortho === null);
 
 // --- the strong model, and every ablaut class ---------------------------------------

@@ -1,6 +1,6 @@
 import { count } from '../lib/usage.js';
 import { inline } from '../lib/gallery.js';
-import { el, icon, ICONS, clear, debounce, fold, getJson } from '../lib/dom.js';
+import { el, icon, ICONS, clear, debounce, fold } from '../lib/dom.js';
 import * as spanish from '../lib/conjugator.js';
 import * as french from '../lib/conjugator-fr.js';
 import * as italian from '../lib/conjugator-it.js';
@@ -74,14 +74,14 @@ export const ENGINES = {
       ['conjugator.compoundGer', 'gerundioCompuesto'],
     ],
     stemChangeLabels: {
-      'e:ie': 'e → ie',
-      'o:ue': 'o → ue',
-      'e:i': 'e → i',
-      'u:ue': 'u → ue',
-      'i:ie': 'i → ie',
-      'o:hue': 'o → hue',
-      'i:í': 'i → í',
-      'u:ú': 'u → ú',
+      'e:ie': 'e/ie',
+      'o:ue': 'o/ue',
+      'e:i': 'e/i',
+      'u:ue': 'u/ue',
+      'i:ie': 'i/ie',
+      'o:hue': 'o/hue',
+      'i:í': 'i/í',
+      'u:ú': 'u/ú',
       uir: 'inserta y',
     },
     // The RAE publishes its own tables; the local ones are merged under them.
@@ -123,9 +123,9 @@ export const ENGINES = {
       ['conjugator.compoundGer', 'participeCompose'],
     ],
     stemChangeLabels: {
-      'e→è': 'e → è',
-      'é→è': 'é → è',
-      'y→i': 'y → i',
+      'e→è': 'e/è',
+      'é→è': 'é/è',
+      'y→i': 'y/i',
       double: 'consonne doublée',
     },
     // There is no French authority with an API to merge in — see
@@ -170,7 +170,7 @@ export const ENGINES = {
       ['conjugator.compoundGer', 'gerundioPassato'],
     ],
     // The only stem change Italian has is the -isc- infix; spelling changes
-    // (c → ch, gi → g) come from the engine already worded for display.
+    // (c/ch, gi/g) come from the engine already worded for display.
     stemChangeLabels: { isc: '-isc-' },
     // As for French, there is no authority with an API, so the engine is the table.
     authoritative: false,
@@ -442,30 +442,9 @@ export function renderConjugator(main) {
     url.searchParams.set('v', result.verb);
     history.replaceState({}, '', url.pathname + url.search);
 
-    // Drawn once. Where the RAE has its own table (Spanish), wait a moment for it, so the definition and the
-    // voseo form are there from the start instead of appearing a second later; if it is slow, the local table
-    // is drawn and nothing changes after.
-    const ticket = (state.request += 1);
-    if (!engine().authoritative) { paint(result); return; }
-    clear(results);
-    results.appendChild(el('div', { class: 'empty' }, el('span', { class: 'spinner' })));
-    let rae = null;
-    try {
-      rae = await Promise.race([
-        getJson(`/api/verbs/conjugations?verb=${encodeURIComponent(result.verb)}`),
-        new Promise((resolve) => { setTimeout(() => resolve(null), 2500); }),
-      ]);
-    } catch {
-      /* offline, rate-limited, or not in the DLE: the local table stands. */
-    }
-    if (ticket !== state.request) return;
-    paint(rae?.table ? {
-      ...result,
-      table: merge(result.table, rae.table, PERSONS),
-      source: 'rae',
-      definition: rae.definition,
-      voseo: rae.table.indicativo.presente?.voseo,
-    } : result);
+    // Drawn at once from the site's own conjugator: no waiting on any server.
+    state.request += 1;
+    paint(result);
   }
 
   function paint(result) {
@@ -492,46 +471,6 @@ export function renderConjugator(main) {
 
 // ---------------------------------------------------------------------------
 
-/**
- * RAE forms win cell by cell. RAE gives no nosotros imperative and no negative
- * imperative, so both are rebuilt from the merged present subjunctive.
- *
- * Spanish only: the French side has no authority to merge, because no French
- * française publishes no API.
- */
-function merge(local, rae, PERSONS) {
-  const out = structuredClone(local);
-
-  for (const mood of ['indicativo', 'subjuntivo']) {
-    for (const [tense, forms] of Object.entries(rae[mood] ?? {})) {
-      if (!out[mood][tense]) continue;
-      for (const person of PERSONS) {
-        if (forms[person]) out[mood][tense][person] = forms[person];
-      }
-    }
-  }
-
-  for (const [person, form] of Object.entries(rae.imperativo?.afirmativo ?? {})) {
-    if (form && person in out.imperativo.afirmativo) out.imperativo.afirmativo[person] = form;
-  }
-
-  for (const [name, form] of Object.entries(rae.formas ?? {})) {
-    if (form && name in out.formas) out.formas[name] = form;
-  }
-
-  const subjunctive = out.subjuntivo.presente;
-  if (out.imperativo.afirmativo.nosotros) out.imperativo.afirmativo.nosotros = subjunctive.nosotros;
-  out.imperativo.negativo = {
-    tu: `no ${subjunctive.tu}`,
-    usted: `no ${subjunctive.el}`,
-    nosotros: `no ${subjunctive.nosotros}`,
-    vosotros: `no ${subjunctive.vosotros}`,
-    ustedes: `no ${subjunctive.ellos}`,
-  };
-
-  return out;
-}
-
 function verbCard(result, glosses) {
   const { moods, nonFinite, stemChangeLabels } = engine();
   const gloss = glosses.get(result.verb);
@@ -548,7 +487,6 @@ function verbCard(result, glosses) {
   // A German or Dutch prefix that comes off and goes to the end of the clause.
   if (result.flags.separable) tags.push(el('span', { class: 'chip' }, t('conjugator.separable', { prefix: result.flags.separable })));
   if (result.pronominal) tags.push(el('span', { class: 'chip' }, t('conjugator.pronominal')));
-  if (result.voseo) tags.push(el('span', { class: 'chip' }, t('conjugator.voseo', { form: result.voseo.tu })));
   // Which auxiliary a French or Italian verb takes is half of learning its compound
   // tenses, so it earns a chip of its own.
   if (result.auxiliary) tags.push(el('span', { class: 'chip chip--es' }, t('conjugator.auxiliary', { aux: result.auxiliary })));

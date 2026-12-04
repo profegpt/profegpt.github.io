@@ -1,7 +1,9 @@
 import { count } from '../lib/usage.js';
+import { freshExamples } from '../lib/tutor.js';
 import { el, icon, ICONS, clear } from '../lib/dom.js';
 import { renderMarkdown } from '../lib/markdown.js';
-import { t } from '../lib/i18n.js';
+import { studyLang } from '../lib/study.js';
+import { lang, t } from '../lib/i18n.js';
 import { ask, getState, isBusy, subscribe } from '../lib/chat-session.js';
 
 /**
@@ -71,7 +73,7 @@ export function renderChat(main) {
     body.append(
       el('p', {}, t('chat.welcome')),
       el('div', { class: 'suggestions' },
-        ...t('chat.starters').split('|').map((starter) => el('button', {
+        ...freshExamples(studyLang(), lang()).map((starter) => el('button', {
           class: 'suggestions__item',
           type: 'button',
           onclick: () => { input.value = starter; resize(); submit(); },

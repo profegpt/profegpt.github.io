@@ -370,21 +370,31 @@ function play(root, { answers, lex }) {
 
   // --- put together ----------------------------------------------------------
 
-  // The rules: a question mark in a circle, beside the menu button.
+  // Drawn buttons beside the menu button: the rules (a question mark) and the numbers (a podium). Every drawn icon is a
+  // 2px line on a 24px grid, the same as the menu button's.
+  const drawn = (d) => icon(d, { size: 20 });
   const help = el('button', {
-    class: 'tilde__help', type: 'button', 'aria-label': t('tilde.colours'), title: t('tilde.colours'),
+    class: 'tilde__tool tilde__help', type: 'button', 'aria-label': t('tilde.colours'), title: t('tilde.colours'),
     onclick: () => info.showModal(),
-  }, '?');
+  }, drawn('M8 8.5a4 4 0 1 1 5.7 3.6c-1.1.5-1.7 1.4-1.7 2.6v.8M12 19.5v.1'));
+  const closeStats = el('button', { class: 'tilde__info-close', type: 'button', 'aria-label': t('tilde.close') }, '×');
+  const statsDialog = el('dialog', { class: 'tilde__info tilde__statsdlg', 'aria-label': t('tilde.stats') }, closeStats, statsBox);
+  closeStats.addEventListener('click', () => statsDialog.close());
+  statsDialog.addEventListener('click', (event) => { if (event.target === statsDialog) statsDialog.close(); });
+  const statsButton = el('button', {
+    class: 'tilde__tool tilde__statsbtn', type: 'button', 'aria-label': t('tilde.stats'), title: t('tilde.stats'),
+    onclick: () => statsDialog.showModal(),
+  }, drawn('M3 21h18M4 21v-7h5v7M9.5 21V7h5v14M15 21V11h5v10'));
   // The game in the middle, as large as the window allows; what belongs to Tilde on either side.
   const left = el('aside', { class: 'tilde__side' },
     el('h2', { class: 'tilde__name' }, 'tilde'),
     el('p', { class: 'tilde__meta' }, t('tilde.number', { n: number })),
     reopen);
-  const right = el('aside', { class: 'tilde__side' }, statsBox);
+  const right = el('aside', { class: 'tilde__side', 'aria-hidden': 'true' });
 
   root.append(
     el('div', { class: 'tilde__layout' }, left, el('div', { class: 'tilde__play' }, board, message, keyboard), right),
-    info, ending, help);
+    info, ending, statsDialog, help, statsButton);
 
   state.guesses.forEach((guess, r) => paintRow(r, guess));
   paintTyping();

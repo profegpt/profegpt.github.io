@@ -28,9 +28,9 @@ export const TOPICS = [
 - *La sopa está fría.* (The soup is cold (right now))
 
 The same adjective can take either, and the meaning shifts:
-- *Es aburrido* = he's boring · *Está aburrido* = he's bored
-- *Es listo* = he's clever · *Está listo* = he's ready
-- *Es rico* = he's rich · *Está rico* = it tastes good
+- *Es aburrido* = he's boring; *Está aburrido* = he's bored
+- *Es listo* = he's clever; *Está listo* = he's ready
+- *Es rico* = he's rich; *Está rico* = it tastes good
 
 Location is the classic trap: **events** use *ser*, everything else uses *estar*. *La fiesta es en mi casa*, but *mi casa está en la esquina*.`,
       es: `Los dos significan *to be*. La división es, a grandes rasgos, **qué es algo** frente a **cómo o dónde está ahora**.
@@ -46,9 +46,9 @@ Location is the classic trap: **events** use *ser*, everything else uses *estar*
 - *La sopa está fría.*
 
 Un mismo adjetivo admite los dos y cambia de sentido:
-- *Es aburrido* (aburre) · *Está aburrido* (se aburre)
-- *Es listo* (inteligente) · *Está listo* (preparado)
-- *Es rico* (tiene dinero) · *Está rico* (sabe bien)
+- *Es aburrido* (aburre); *Está aburrido* (se aburre)
+- *Es listo* (inteligente); *Está listo* (preparado)
+- *Es rico* (tiene dinero); *Está rico* (sabe bien)
 
 La ubicación es la trampa clásica: los **eventos** llevan *ser* y todo lo demás *estar*. *La fiesta es en mi casa*, pero *mi casa está en la esquina*.`,
     },
@@ -204,7 +204,7 @@ The pronoun changes for who: *me, te, le, nos, os, les*.
 
 An infinitive counts as singular, even several of them: *Me gusta leer y escribir.*
 
-For emphasis or to clear up *le*, add **a + person**: *A María le gusta el café.* · *A mí me gusta más el té.*
+For emphasis or to clear up *le*, add **a + person**: *A María le gusta el café.*; *A mí me gusta más el té.*
 
 Same pattern: **encantar** (to love), **interesar**, **importar**, **molestar**, **doler** (*me duele la cabeza*), **faltar**, **quedar**, **parecer**.`,
       es: `*Gustar* no significa *to like*: significa **resultar agradable a alguien**. Lo que te gusta es el sujeto y tú eres el complemento indirecto. Por eso se dice *me gusta* y nunca *yo gusto*.
@@ -221,7 +221,7 @@ El pronombre marca quién: *me, te, le, nos, os, les*.
 
 Un infinitivo cuenta como singular, aunque haya varios: *Me gusta leer y escribir.*
 
-Para enfatizar o aclarar *le*, se añade **a + persona**: *A María le gusta el café.* · *A mí me gusta más el té.*
+Para enfatizar o aclarar *le*, se añade **a + persona**: *A María le gusta el café.*; *A mí me gusta más el té.*
 
 Siguen el mismo patrón: **encantar**, **interesar**, **importar**, **molestar**, **doler** (*me duele la cabeza*), **faltar**, **quedar**, **parecer**.`,
     },
@@ -378,9 +378,9 @@ Write the accent when a word breaks its rule:
 **Hiatus.** A weak vowel (*i, u*) that carries the stress next to a strong one (*a, e, o*) always takes an accent, whatever the rule says: *dí-a*, *pa-ís*, *rí-o*, *ba-úl*.
 
 **Telling words apart.** Some one-syllable words take an accent purely to distinguish them:
-*el* / *él* · *tu* / *tú* · *mi* / *mí* · *si* / *sí* · *se* / *sé* · *mas* / *más* · *te* / *té* · *de* / *dé*
+*el* / *él*; *tu* / *tú*; *mi* / *mí*; *si* / *sí*; *se* / *sé*; *mas* / *más*; *te* / *té*; *de* / *dé*
 
-Question words carry one in questions **and** in indirect questions: *¿Qué quieres?* · *No sé qué quieres.*`,
+Question words carry one in questions **and** in indirect questions: *¿Qué quieres?*; *No sé qué quieres.*`,
       es: `Toda palabra española tiene una sílaba tónica. La tilde solo aparece cuando el acento **rompe** la regla por defecto.
 
 **Por defecto:**
@@ -395,9 +395,9 @@ Se escribe tilde cuando la palabra rompe su regla:
 **Hiato.** Una vocal débil (*i, u*) tónica junto a una fuerte (*a, e, o*) lleva tilde siempre: *dí-a*, *pa-ís*, *rí-o*, *ba-úl*.
 
 **Tilde diacrítica.** Algunos monosílabos la llevan solo para distinguirse:
-*el* / *él* · *tu* / *tú* · *mi* / *mí* · *si* / *sí* · *se* / *sé* · *mas* / *más* · *te* / *té* · *de* / *dé*
+*el* / *él*; *tu* / *tú*; *mi* / *mí*; *si* / *sí*; *se* / *sé*; *mas* / *más*; *te* / *té*; *de* / *dé*
 
-Los interrogativos la llevan en preguntas directas **e** indirectas: *¿Qué quieres?* · *No sé qué quieres.*`,
+Los interrogativos la llevan en preguntas directas **e** indirectas: *¿Qué quieres?*; *No sé qué quieres.*`,
     },
   },
 
@@ -515,7 +515,7 @@ Regla práctica: *tú* con la gente de tu edad y con quien te tutee; *usted* con
     title: { es: 'Los adjetivos', en: 'Adjectives: agreement and position' },
     body: {
       en: `**Agreement.** An adjective copies the gender and number of its noun.
-- *un libro roj**o*** · *una casa roj**a*** · *unos libros roj**os*** · *unas casas roj**as***
+- *un libro roj**o***; *una casa roj**a***; *unos libros roj**os***; *unas casas roj**as***
 
 Adjectives ending in **-e** or a consonant don't change for gender, only number: *un coche verde / una casa verde / unos coches verdes*. Ones ending in **-ista** are the same for both: *un chico realista, una chica realista*.
 
@@ -524,14 +524,14 @@ Nationalities are the exception: they do take a feminine even after a consonant:
 **Position.** Default is **after** the noun, which is the neutral, descriptive slot: *una casa grande*.
 
 Put it **before** and it becomes subjective or emphatic, and a few adjectives change meaning outright:
-- *un hombre **grande*** = a big man · *un **gran** hombre* = a great man
-- *un amigo **viejo*** = an elderly friend · *un **viejo** amigo* = a long-standing friend
-- *un coche **nuevo*** = a brand-new car · *un **nuevo** coche* = another car
-- *un traje **pobre*** = a shabby suit · *un **pobre** hombre* = a poor wretch
+- *un hombre **grande*** = a big man; *un **gran** hombre* = a great man
+- *un amigo **viejo*** = an elderly friend; *un **viejo** amigo* = a long-standing friend
+- *un coche **nuevo*** = a brand-new car; *un **nuevo** coche* = another car
+- *un traje **pobre*** = a shabby suit; *un **pobre** hombre* = a poor wretch
 
 *Grande* shortens to *gran* before any singular noun; *bueno* and *malo* shorten to *buen* and *mal* before a masculine singular: *un buen libro*.`,
       es: `**Concordancia.** El adjetivo copia el género y el número del sustantivo.
-- *un libro roj**o*** · *una casa roj**a*** · *unos libros roj**os*** · *unas casas roj**as***
+- *un libro roj**o***; *una casa roj**a***; *unos libros roj**os***; *unas casas roj**as***
 
 Los acabados en **-e** o en consonante no cambian de género, solo de número: *un coche verde / una casa verde / unos coches verdes*. Los acabados en **-ista** valen para los dos: *un chico realista, una chica realista*.
 
@@ -690,8 +690,8 @@ La regla que a todos se les escapa: **detrás de *si* no van ni el condicional n
 - *habla* (speak), *come* (eat), *escribe* (write)
 
 **Eight irregulars**, and they are all short. Learn them as a list: *ven, di, sal, haz, ten, ve, pon, sé*:
-- venir → **ven** · decir → **di** · salir → **sal** · hacer → **haz**
-- tener → **ten** · ir → **ve** · poner → **pon** · ser → **sé**
+- venir → **ven**; decir → **di**; salir → **sal**; hacer → **haz**
+- tener → **ten**; ir → **ve**; poner → **pon**; ser → **sé**
 
 **Everything else is the subjunctive.** That is the whole trick:
 
@@ -706,7 +706,7 @@ La regla que a todos se les escapa: **detrás de *si* no van ni el condicional n
 So *habla* becomes *no hables*: the negative tú command is not the negative of the affirmative one, it is the subjunctive. *No ven* is wrong; *no vengas* is right.
 
 **Pronouns attach to an affirmative command and precede a negative one:**
-- *dímelo* (tell me it · *no me lo digas*: don't tell me it)
+- *dímelo* (tell me it; *no me lo digas*: don't tell me it)
 - Attaching one often needs a written accent to keep the stress: *dime*, *dímelo*.`,
       es: `El español cambia de forma según **a quién** se manda y **si la orden es negativa**. Lo segundo es lo que más se olvida.
 
@@ -714,8 +714,8 @@ So *habla* becomes *no hables*: the negative tú command is not the negative of 
 - *habla*, *come*, *escribe*
 
 **Ocho irregulares**, todos cortos: *ven, di, sal, haz, ten, ve, pon, sé*:
-- venir → **ven** · decir → **di** · salir → **sal** · hacer → **haz**
-- tener → **ten** · ir → **ve** · poner → **pon** · ser → **sé**
+- venir → **ven**; decir → **di**; salir → **sal**; hacer → **haz**
+- tener → **ten**; ir → **ve**; poner → **pon**; ser → **sé**
 
 **Todo lo demás es el subjuntivo.** Ese es el truco entero:
 
@@ -730,7 +730,7 @@ So *habla* becomes *no hables*: the negative tú command is not the negative of 
 *Habla* pasa a *no hables*: el negativo de tú no es la negación del afirmativo, es el subjuntivo. *No ven* es incorrecto; *no vengas* es lo correcto.
 
 **Los pronombres se pegan al afirmativo y van delante del negativo:**
-- *dímelo* · *no me lo digas*
+- *dímelo*; *no me lo digas*
 - Al pegarlos suele hacer falta una tilde para mantener el acento: *dime*, *dímelo*.`,
     },
   },
@@ -742,7 +742,7 @@ So *habla* becomes *no hables*: the negative tú command is not the negative of 
     title: { es: 'El gerundio y el progresivo', en: 'The gerund and the progressive' },
     body: {
       en: `**Form:** -ar verbs take **-ando**, -er and -ir verbs take **-iendo**.
-*hablar → hablando* · *comer → comiendo* · *vivir → viviendo*
+*hablar → hablando*; *comer → comiendo*; *vivir → viviendo*
 
 Spelling and stem changes:
 - a vowel before the ending turns *-iendo* into **-yendo**: *leer → leyendo*, *oír → oyendo*, *construir → construyendo*
@@ -760,7 +760,7 @@ The plain present already covers habits and general truths, so *hablo español* 
 
 **Other verbs take it too**, and each shades the meaning: *sigue lloviendo* (it's still raining), *va mejorando* (it's gradually improving), *lleva dos horas esperando* (he's been waiting two hours).`,
       es: `**Formación:** los verbos en -ar toman **-ando**; los de -er e -ir toman **-iendo**.
-*hablar → hablando* · *comer → comiendo* · *vivir → viviendo*
+*hablar → hablando*; *comer → comiendo*; *vivir → viviendo*
 
 Cambios ortográficos y de raíz:
 - una vocal antes de la terminación convierte *-iendo* en **-yendo**: *leer → leyendo*, *oír → oyendo*, *construir → construyendo*
@@ -826,7 +826,7 @@ Es la de los carteles y las instrucciones, y en lo que suele convertirse una pas
 - *Me robaron la bicicleta.*
 
 **Estar + participio no es una pasiva.** Describe un estado resultante, no una acción:
-- *La puerta fue cerrada* (alguien la cerró) · *La puerta estaba cerrada* (estaba así)`,
+- *La puerta fue cerrada* (alguien la cerró); *La puerta estaba cerrada* (estaba así)`,
     },
   },
 
@@ -950,7 +950,7 @@ El español usa el artículo donde el inglés no pone nada: con sustantivos gene
     body: {
       en: `A verb carried with a pronoun matching its subject: **me, te, se, nos, os, se**. The infinitive is quoted with *-se* on the end: *levantarse*.
 
-*me levanto · te levantas · se levanta · nos levantamos · os levantáis · se levantan*
+*me levanto; te levantas; se levanta; nos levantamos; os levantáis; se levantan*
 
 **Three kinds:**
 - **reflexive**: the action comes back on the subject: *me lavo* (I wash myself)
@@ -958,8 +958,8 @@ El español usa el artículo donde el inglés no pone nada: con sustantivos gene
 - **idiomatic**: the pronoun is simply part of the verb: *acordarse de* (remember), *quejarse* (complain), *atreverse* (dare)
 
 **Many change meaning with the pronoun**, and this is where the marks are:
-- *ir* (to go) → *irse* (to leave) · *dormir* (to sleep) → *dormirse* (to fall asleep)
-- *poner* (to put) → *ponerse* (to put on, to become) · *llevar* (to carry) → *llevarse* (to take away)
+- *ir* (to go) → *irse* (to leave); *dormir* (to sleep) → *dormirse* (to fall asleep)
+- *poner* (to put) → *ponerse* (to put on, to become); *llevar* (to carry) → *llevarse* (to take away)
 - *acordar* (to agree) → *acordarse* (to remember)
 
 **Where the pronoun goes**: the same rule as any object pronoun:
@@ -970,7 +970,7 @@ El español usa el artículo donde el inglés no pone nada: con sustantivos gene
 **With body parts and clothes, Spanish uses the definite article**, not a possessive, because the pronoun already says whose: *me lavo **las** manos* (I wash **my** hands)`,
       es: `Un verbo acompañado de un pronombre que reproduce el sujeto: **me, te, se, nos, os, se**. El infinitivo se cita con *-se*: *levantarse*.
 
-*me levanto · te levantas · se levanta · nos levantamos · os levantáis · se levantan*
+*me levanto; te levantas; se levanta; nos levantamos; os levantáis; se levantan*
 
 **Tres tipos:**
 - **reflexivo**: la acción recae en el sujeto: *me lavo*
@@ -978,8 +978,8 @@ El español usa el artículo donde el inglés no pone nada: con sustantivos gene
 - **idiomático**: el pronombre forma parte del verbo: *acordarse de*, *quejarse*, *atreverse*
 
 **Muchos cambian de sentido con el pronombre:**
-- *ir* → *irse* · *dormir* → *dormirse*
-- *poner* → *ponerse* · *llevar* → *llevarse*
+- *ir* → *irse*; *dormir* → *dormirse*
+- *poner* → *ponerse*; *llevar* → *llevarse*
 - *acordar* → *acordarse*
 
 **Dónde va el pronombre**: la regla de cualquier pronombre átono:

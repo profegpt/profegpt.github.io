@@ -238,7 +238,7 @@ results.push(de('conjugate aufstehen').then((result) => {
   ok('aufstehen names its particle and base', /separable: auf, conjugated like \*stehen\*, takes \*sein\*/.test(body), body.slice(0, 200));
 }));
 results.push(de('konjugiere fahren').then((result) => {
-  ok('fahren names its vowel change', /mit Vokalwechsel a → ä/.test(text(result.blocks)), text(result.blocks).slice(0, 160));
+  ok('fahren names its vowel change', /mit Vokalwechsel a\/ä/.test(text(result.blocks)), text(result.blocks).slice(0, 160));
 }));
 results.push(de('konjugiere arbeiten').then((result) => {
   ok('arbeiten names its e-Einschub', /Schreibung e-Einschub/.test(text(result.blocks)), text(result.blocks).slice(0, 160));

@@ -14,13 +14,15 @@ Two families: `--display` (Fredoka) for headings and the wordmark, `--sans`
 | `--t-title` | 32 to 48px | page titles, section titles, headwords |
 
 The wordmark in the header is the logo and keeps its own size. Text is never
-shrunk to fit. Headings are lowercase (words being taught keep their own
-case); there is no letter-spacing on labels.
+shrunk to fit. Headings and button labels are lowercase (words being taught
+keep their own case); there is no letter-spacing on labels.
 
 ## Buttons and boxes
 Two kinds of button: secondary (2px outline, white) and primary (filled with
 the brand colour). Every chip, key, tab and icon button is one of the two.
-One box thickness: every border is 2px.
+One box thickness: every border is 2px. Every drawn icon (menu, rules,
+numbers, backspace, send) is a 2px line on a 24px grid, drawn by `icon()` in
+`public/js/lib/dom.js`.
 
 ## Spacing
 A 4px scale, and every margin, padding and gap is one of these:
@@ -38,7 +40,8 @@ fill. Nothing is wrapped in a card for the sake of it.
 
 ## Pictures
 Photographs of each country (landmarks, cities, landscapes, food, festivals),
-painted in oil with a Kuwahara filter (`scripts/paint-photos.py`), credited on
+painted in oil with an anisotropic Kuwahara filter whose strokes follow the
+edges, painted at each display size (`scripts/paint-photos.py`), credited on
 the Credits page, no captions. They are spread over the site
 (`PLAN` in `public/js/data/photos.js`): behind half of the translator, under
 "find a word", beside the word of the day, and one themed section per page in

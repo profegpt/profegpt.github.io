@@ -279,7 +279,8 @@ function buildTranslator(root) {
     const request = requestBody(text, direction(), study);
 
     clear(status);
-    status.append(el('span', { class: 'spinner' }), ` ${t('translator.working')}`);
+    // Translating: the word and three dots that light up in turn.
+    status.append(t('translator.working'), el('span', { class: 'dots', 'aria-hidden': 'true' }, el('span', {}, '.'), el('span', {}, '.'), el('span', {}, '.')));
 
     try {
       const data = await postJson('/api/translate', request, { signal: controller.signal });
@@ -290,7 +291,8 @@ function buildTranslator(root) {
       if (data.translation) count('t');
       state.shown = data.translation ? { text, from: request.from, to: request.to } : null;
       paintNotes(data.notes);
-      engine.textContent = data.engine ? t('translator.engine', { engine: data.engine }) : '';
+      // Sources are named on the Credits page only.
+      engine.textContent = '';
       status.textContent = force ? t('translator.done') : t('translator.ready');
     } catch (error) {
       if (controller.signal.aborted || error.name === 'AbortError') return;

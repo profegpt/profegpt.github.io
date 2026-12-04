@@ -166,7 +166,7 @@ function findIrregular(verb) {
  */
 function prefixImperative(form, prefix, base) {
   if (!prefix) return form;
-  if (base === 'decir') return null; // predecir → predice, not "predí"
+  if (base === 'decir') return null; // predecir/predice, not "predí"
   if (syllableCount(form) === 1 && /[ns]$|[aeiou]$/.test(form)) return prefix + accentLastVowel(form);
   return prefix + form;
 }
@@ -490,7 +490,7 @@ export function conjugate(input, options = {}) {
     flags: {
       irregular: Boolean(verb.base),
       stemChange: verb.stemChange,
-      ortho: verb.ortho ? `${verb.ortho.from} → ${verb.ortho.to}` : null,
+      ortho: verb.ortho ? `${verb.ortho.from}/${verb.ortho.to}` : null,
       derivedFrom: verb.prefix ? verb.base : null,
     },
     table,

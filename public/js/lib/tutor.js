@@ -19,6 +19,7 @@
  *   { type: 'links', label, items: [{ label, href }] }
  */
 
+import { WORDS } from '../data/words.js';
 import { PACK as ES } from './tutor-es.js';
 import { PACK as FR } from './tutor-fr.js';
 import { PACK as IT } from './tutor-it.js';
@@ -42,12 +43,10 @@ function activePack(override = null) {
  * find, tutting at a miss — and rationed, because a catchphrase on every single
  * message stops being a catchphrase.
  */
-const EXCLAIM_ODDS = { good: 0.4, bad: 1, wow: 1 };
 
-function exclaim(pack, kind) {
-  const options = pack.EXCLAMATIONS[kind];
-  if (!options || Math.random() > (EXCLAIM_ODDS[kind] ?? 1)) return '';
-  return `${options[Math.floor(Math.random() * options.length)]} `;
+// The interjections are retired (the owner found them theatrical): answers open on the answer.
+function exclaim() {
+  return '';
 }
 
 /** The first known verb named anywhere in the question. */
@@ -410,7 +409,7 @@ async function translationAnswer(pack, text, from, language) {
     { type: 'md', text: `**${data.translation}**` },
     {
       type: 'md',
-      text: `_«${text}», ${pack.labels.translatedWith[language]} ${data.engine}._`,
+      text: `_«${text}»_`,
     },
   ];
   // The array is what every caller wants; the translation rides along for the
@@ -468,6 +467,50 @@ function topicAnswer(topic, language) {
 
 // ---------------------------------------------------------------------------
 // intent matching
+
+/**
+ * The many ways of asking, rewritten into the few the language packs already read. A question is tried against these
+ * in order; the first that matches is rewritten, and only once. Each target is captured whole.
+ *   - meaning: becomes "what does X mean"; "tell me about X" and the like become "help me understand X" (a single
+ *     word only: a phrase such as "tell me about the present tense" is left for the grammar topics)
+ *   - saying: becomes "how do you say X" (with the language kept when one was named)
+ *   - how a word works: becomes the word alone, so a grammar topic answers it
+ */
+const LANGS = '(spanish|french|italian|portuguese|german|dutch|english|espa[nñ]ol|franc[eé]s|italiano|portugu[eé]s|alem[aá]n|holand[eé]s|ingl[eé]s)';
+const REWRITES = [
+  // saying
+  [new RegExp(`^(?:what is|what's|whats|say) ["«“]?(.+?)["»”]? (?:in|into) ${LANGS}$`, 'i'), (m) => `how do you say "${m[1]}" in ${m[2]}`],
+  [/^(?:traducci[oó]n de|c[oó]mo digo|comment dire|comment on dit|come si dice|come dico|como se diz|como digo|wie sagt man|wie sage ich|hoe zeg je|hoe zeg ik|traduis|traduci|traduza|übersetze|vertaal) (.+)$/i, (m) => `how do you say ${m[1]}`],
+  // how a word works
+  [/^(?:c[oó]mo funciona|how does|comment fonctionne|come funziona|como funciona|wie funktioniert|hoe werkt) ["«“]?([^"»”]+?)["»”]?(?: work| works)?$/i, (m) => m[1]],
+  // meaning
+  [/^(?:what's|whats|wats) (.+)$/i, (m) => `what is ${m[1]}`],
+  [/^(?:(?:qu[eé]|que) quiere decir|que veut dire|qu'est-ce que veut dire|que signifie|cosa vuol dire|che cosa vuol dire|o que quer dizer|was hei(?:ß|ss)t|wat wil zeggen) ["«“]?([^"»”]+?)["»”]?$/i, (m) => `what does ${m[1]} mean`],
+  [/^(?:qu[eé]|que) es (?:un|una|el|la|los|las|lo) (.+)$/i, (m) => `what does ${m[1]} mean`],
+  [/^(?:expl[ií]ca(?:me)?|expl[ií]came|h[aá]blame de|h[aá]blame sobre|no entiendo|no comprendo|b[uú]sca(?:me)?|buscar|explique(?:-moi| moi)?|parle(?:-moi| moi) de|je ne comprends pas|cherche|spiegami|parlami di|non capisco|cerca|explica(?:-me| me)?|fala(?:-me| me) de|n[aã]o entendo|procura|erkl[aä]r(?:e)? mir|erz[aä]hl(?:e)? mir von|ich verstehe nicht|such(?:e)?|leg uit|vertel me over|ik begrijp niet|zoek|definition of|explain|tell me about|i don'?t understand|i do not understand|look up|look) ["«“]?([^"»”]+?)["»”]?(?: en el diccionario| in the dictionary| dans le dictionnaire| nel dizionario| no dicion[aá]rio| im w[oö]rterbuch| in het woordenboek)?$/i, (m) => (/\s/.test(m[1].trim()) ? null : `help me understand ${m[1]}`)],
+  [/^(.+?) (?:significado|meaning|signification|significato|significado|bedeutung|betekenis)$/i, (m) => `what does ${m[1]} mean`],
+];
+
+function rewrite(question) {
+  const bare = question.replace(/^[¿¡\s]+|[?!.\s]+$/g, '');
+  for (const [pattern, make] of REWRITES) {
+    const m = pattern.exec(bare);
+    // A rule may decline (a phrase rather than a word is a grammar topic, not a lookup): try the next.
+    const made = m && make(m);
+    if (made) return made;
+  }
+  return question;
+}
+
+/** "Help me understand / learn / with X" in each language the site teaches, and English; X is captured. */
+const HELP_WITH = new RegExp('^(?:'
+  + 'ayudame (?:a )?(?:comprender|entender|aprender|con)'
+  + '|aide moi (?:a )?(?:comprendre|apprendre|avec)|aidez moi (?:a )?(?:comprendre|apprendre|avec)'
+  + '|aiutami (?:a )?(?:capire|imparare|con)'
+  + '|(?:me )?ajuda(?: me)? (?:a )?(?:compreender|entender|aprender|com)'
+  + '|hilf mir (?:zu verstehen|beim lernen|mit|bei)'
+  + '|help me (?:met|begrijpen|leren|understand|with|learn)'
+  + ')(?: (?:el|la|lo|le|il|o|a|das|den|de|het|the|verbo|verb|werkwoord|palabra|mot|parola|palavra|wort|woord|word))* (.+)$');
 // ---------------------------------------------------------------------------
 
 function findHint(text, table) {
@@ -509,12 +552,27 @@ export async function answer(question, { language = null, force = false, study =
   const pack = activePack(study);
   const { INTENTS } = pack;
 
-  const text = String(question || '').trim();
+  const text = rewrite(String(question || '').trim());
   const lang = force && language ? language : detectLanguage(text, language, pack.code);
   const folded = fold(text).replace(/[¿?¡!.,;:«»"“”]/g, ' ').replace(/\s+/g, ' ').trim();
   const accented = text.toLowerCase().replace(/[¿?¡!.,;:«»"]/g, ' ').replace(/\s+/g, ' ').trim();
 
   const respond = (blocks, next = blocks.context ?? null) => ({ blocks, confident: true, language: lang, context: next });
+
+  // 2a. "help me understand X": the question is about X, the word after the request, not about the verb used to ask
+  //     (in "ayúdame a comprender hablar" the word is hablar, not comprender). Its meaning, and its conjugation if it
+  //     is a verb.
+  const helpWith = HELP_WITH.exec(folded);
+  if (helpWith) {
+    // The word as it was typed, accents and all (flâner, not flaner): the last word of the question.
+    const target = accented.split(' ').filter(Boolean).pop();
+    if (target) {
+      const meaning = await dictionaryAnswer(pack, target, lang).catch(() => null);
+      const forms = pack.KNOWN_VERBS.has(target) ? conjugationAnswer(pack, target, lang) : null;
+      const blocks = [...(meaning || []), ...(forms || [])];
+      if (blocks.length) return respond(blocks);
+    }
+  }
 
   // 1. greetings and thanks
   for (const item of pack.SMALL_TALK) {
@@ -631,6 +689,9 @@ export async function answer(question, { language = null, force = false, study =
   if (formMatch) {
     const blocks = formLookupAnswer(pack, formMatch[1], lang);
     if (blocks) return respond(blocks);
+    // "qué es sobremesa": not a verb form, so the word itself is the question
+    const meaning = await dictionaryAnswer(pack, formMatch[1], lang).catch(() => null);
+    if (meaning) return respond(meaning);
   }
 
   const words = folded.split(' ').filter(Boolean);
@@ -813,18 +874,54 @@ function suggestRephrasings(pack, text, folded, lang) {
   if (verb) items.push(shapes.conjugate(verb.toLowerCase()));
 
   // The longest word left is the likeliest one being asked about.
-  const word = [...words].sort((a, b) => b.length - a.length)[0];
+  // (A word joined to a pronoun by a hyphen, parle-moi or dis-moi, is the request, not the word being asked about.)
+  const word = [...words].filter((w) => !/[-’']/.test(w)).sort((a, b) => b.length - a.length)[0];
   if (word && word.toLowerCase() !== verb?.toLowerCase()) items.push(shapes.define(word.toLowerCase()));
 
   // A short question may simply have been a phrase to translate.
   const phrase = text.replace(/[¿?¡!.]+/g, '').trim();
   if (phrase && phrase.split(/\s+/).length <= 6) items.push(shapes.translate(phrase));
 
-  for (const example of shapes.examples) {
+  for (const example of freshExamples(pack.code, lang, 6)) {
     if (items.length >= 4) break;
     if (!items.includes(example)) items.push(example);
   }
   return items;
+}
+
+// fresh examples
+// ---------------------------------------------------------------------------
+
+/** Short English phrases to offer as translations, so the example is not the same phrase every time. */
+const PHRASES = ['I am tired', 'see you tomorrow', 'where is the station', 'it is raining', 'I am hungry', 'what time is it',
+  'I would like a coffee', 'how much does it cost', 'I do not understand', 'have a good weekend', 'I lost my keys',
+  'can you help me', 'I am learning slowly', 'the train is late', 'it was a long day'];
+
+const pickOne = (list) => list[Math.floor(Math.random() * list.length)];
+
+/**
+ * A handful of example questions drawn afresh each time from the language's own verbs, its words of the day and its
+ * grammar topics, so the same few words (madrugar, salir) are not offered every time.
+ */
+export function freshExamples(study, language, count = 4) {
+  const pack = activePack(study);
+  const shapes = pack.REPHRASE?.[language] ?? pack.REPHRASE?.en;
+  if (!shapes) return [];
+  const verbs = [...pack.KNOWN_VERBS];
+  const words = (WORDS[pack.code] || []).map((entry) => entry.word).filter(Boolean);
+  const topics = (pack.TOPICS || []).map((topic) => topic.title?.[language] ?? topic.title?.en).filter(Boolean);
+  const out = new Set();
+  const makers = [
+    () => verbs.length && shapes.conjugate(pickOne(verbs)),
+    () => words.length && shapes.define(pickOne(words)),
+    () => shapes.translate(pickOne(PHRASES)),
+    () => topics.length && pickOne(topics).toLowerCase(),
+  ];
+  for (let tries = 0; out.size < count && tries < 40; tries += 1) {
+    const made = makers[out.size % makers.length]();
+    if (made) out.add(made);
+  }
+  return [...out];
 }
 
 /** Exposed for the tests. */

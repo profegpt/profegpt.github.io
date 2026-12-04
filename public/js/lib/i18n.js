@@ -125,7 +125,7 @@ const SPANISH = {
     copied: two('Copiado', 'Copied'),
     copyFailed: two('No se pudo', 'Could not copy'),
     ready: two('Listo', 'Ready'),
-    working: two('traduciendo…', 'translating…'),
+    working: two('traduciendo', 'translating'),
     done: two('Traducido', 'Translated'),
     sourceLabel: two('Texto original', 'Source text'),
     swap: two('Intercambia el español y el inglés', 'Swap Spanish and English'),
@@ -268,9 +268,9 @@ const SPANISH = {
 
   word: {
     title: two('Palabra del día', 'Word of the day'),
-    look: two('Ver en el diccionario', 'See it in the dictionary'),
-    story: two('La historia', 'The story'),
-    hide: two('Ocultar la historia', 'Hide the story'),
+    look: two('diccionario', 'dictionary'),
+    story: two('historia', 'story'),
+    hide: two('ocultar', 'hide'),
   },
 
   // The daily word game, on the Spanish side only (views/tilde.js).
@@ -279,14 +279,14 @@ const SPANISH = {
     lead: two(
       'Una palabra al día, de cinco, seis o siete letras, en seis intentos. Valen las formas de los verbos, y las tildes cuentan.',
       'One word a day, five, six or seven letters long, in six guesses. Verb forms count as words, and so do the accents.'),
-    number: two('N.º {n}', 'No. {n}'),
+    number: two('nº {n}', 'no. {n}'),
     letters: two('{n} letras', '{n} letters'),
     loading: two('Cargando las palabras…', 'Loading the words…'),
     loadFailed: two('No se han podido cargar las palabras. Recarga la página.', 'The words could not be loaded. Reload the page.'),
     board: two('Tablero', 'Board'),
     row: two('Intento {n}', 'Guess {n}'),
     keyboard: two('Teclado', 'Keyboard'),
-    enter: two('Envía', 'Enter'),
+    enter: two('envía', 'enter'),
     delete: two('Borra', 'Delete'),
     tooShort: two('A la palabra le faltan letras.', 'The word needs more letters.'),
     unknown: two('«{word}» no está en la lista de palabras.', '“{word}” is not in the word list.'),
@@ -299,7 +299,7 @@ const SPANISH = {
     lost: two('La palabra se te escapó esta vez.', 'The word got away from you this time.'),
     was: two('La palabra era', 'The word was'),
     meaning: two('en inglés', 'in English'),
-    lookUp: two('Ver en el diccionario', 'See it in the dictionary'),
+    lookUp: two('diccionario', 'dictionary'),
     conjugate: two('Conjuga {verb}', 'Conjugate {verb}'),
     share: two('Comparte', 'Share'),
     result: two('Ver el resultado', 'See the result'),
@@ -437,7 +437,7 @@ const FRENCH = {
     copied: deux('Copié', 'Copied'),
     copyFailed: deux('Échec', 'Could not copy'),
     ready: deux('Prêt', 'Ready'),
-    working: deux('traduction…', 'translating…'),
+    working: deux('traduction', 'translating'),
     done: deux('Traduit', 'Translated'),
     sourceLabel: deux('Texte d’origine', 'Source text'),
     swap: deux('Intervertissez le français et l’anglais', 'Swap French and English'),
@@ -578,9 +578,9 @@ const FRENCH = {
 
   word: {
     title: deux('Mot du jour', 'Word of the day'),
-    look: deux('Voir dans le dictionnaire', 'See it in the dictionary'),
-    story: deux('L’histoire', 'The story'),
-    hide: deux('Masquer l’histoire', 'Hide the story'),
+    look: deux('dictionnaire', 'dictionary'),
+    story: deux('histoire', 'story'),
+    hide: deux('masquer', 'hide'),
   },
 
   credits: {
@@ -649,7 +649,7 @@ const ITALIAN = {
     copied: due('Copiato', 'Copied'),
     copyFailed: due('Non riuscito', 'Could not copy'),
     ready: due('Pronto', 'Ready'),
-    working: due('traduzione in corso…', 'translating…'),
+    working: due('traduzione in corso', 'translating'),
     done: due('Tradotto', 'Translated'),
     sourceLabel: due('Testo originale', 'Source text'),
     swap: due('Inverti italiano e inglese', 'Swap Italian and English'),
@@ -790,9 +790,9 @@ const ITALIAN = {
 
   word: {
     title: due('Parola del giorno', 'Word of the day'),
-    look: due('Vedi nel dizionario', 'See it in the dictionary'),
-    story: due('La storia', 'The story'),
-    hide: due('Nascondi la storia', 'Hide the story'),
+    look: due('dizionario', 'dictionary'),
+    story: due('storia', 'story'),
+    hide: due('nascondi', 'hide'),
   },
 
   credits: {
@@ -863,7 +863,7 @@ const PORTUGUESE = {
     copied: dois('Copiado', 'Copied'),
     copyFailed: dois('Não deu para copiar', 'Could not copy'),
     ready: dois('Pronto', 'Ready'),
-    working: dois('a traduzir…', 'translating…'),
+    working: dois('a traduzir', 'translating'),
     done: dois('Traduzido', 'Translated'),
     sourceLabel: dois('Texto original', 'Source text'),
     swap: dois('Trocar português e inglês', 'Swap Portuguese and English'),
@@ -1003,9 +1003,9 @@ const PORTUGUESE = {
 
   word: {
     title: dois('Palavra do dia', 'Word of the day'),
-    look: dois('Ver no dicionário', 'See it in the dictionary'),
-    story: dois('A história', 'The story'),
-    hide: dois('Esconder a história', 'Hide the story'),
+    look: dois('dicionário', 'dictionary'),
+    story: dois('história', 'story'),
+    hide: dois('ocultar', 'hide'),
   },
 
   credits: {
@@ -1076,7 +1076,7 @@ const GERMAN = {
     copied: zwei('Kopiert', 'Copied'),
     copyFailed: zwei('Hat nicht geklappt', 'Could not copy'),
     ready: zwei('Bereit', 'Ready'),
-    working: zwei('wird übersetzt…', 'translating…'),
+    working: zwei('wird übersetzt', 'translating'),
     done: zwei('Übersetzt', 'Translated'),
     sourceLabel: zwei('Ausgangstext', 'Source text'),
     swap: zwei('Deutsch und Englisch tauschen', 'Swap German and English'),
@@ -1216,9 +1216,9 @@ const GERMAN = {
 
   word: {
     title: zwei('Wort des Tages', 'Word of the day'),
-    look: zwei('Im Wörterbuch nachschlagen', 'See it in the dictionary'),
-    story: zwei('Die Geschichte', 'The story'),
-    hide: zwei('Geschichte ausblenden', 'Hide the story'),
+    look: zwei('wörterbuch', 'dictionary'),
+    story: zwei('geschichte', 'story'),
+    hide: zwei('ausblenden', 'hide'),
   },
 
   credits: {
@@ -1289,7 +1289,7 @@ const DUTCH = {
     copied: twee('Gekopieerd', 'Copied'),
     copyFailed: twee('Niet gelukt', 'Could not copy'),
     ready: twee('Klaar', 'Ready'),
-    working: twee('bezig met vertalen…', 'translating…'),
+    working: twee('bezig met vertalen', 'translating'),
     done: twee('Vertaald', 'Translated'),
     sourceLabel: twee('Brontekst', 'Source text'),
     swap: twee('Wissel Nederlands en Engels om', 'Swap Dutch and English'),
@@ -1429,9 +1429,9 @@ const DUTCH = {
 
   word: {
     title: twee('Woord van de dag', 'Word of the day'),
-    look: twee('Bekijk in het woordenboek', 'See it in the dictionary'),
-    story: twee('Het verhaal', 'The story'),
-    hide: twee('Verhaal verbergen', 'Hide the story'),
+    look: twee('woordenboek', 'dictionary'),
+    story: twee('verhaal', 'story'),
+    hide: twee('verbergen', 'hide'),
   },
 
   credits: {

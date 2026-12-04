@@ -468,7 +468,7 @@ function renderSense(sense, example, exampleSource, search) {
   }
 
   return el('div', { class: 'sense' },
-    el('div', { class: 'sense__num' }, String(sense.number ?? '·')),
+    el('div', { class: 'sense__num' }, String(sense.number ?? '')),
     body);
 }
 

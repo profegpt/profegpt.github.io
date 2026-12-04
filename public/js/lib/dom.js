@@ -40,7 +40,8 @@ const SVG_NS = 'http:' + '/' + '/www.w3.org/2000/svg';
  * may be filled or stroked at its own weight — filled bodies read far better
  * than outlines at 16px, which is the size these run at in the header.
  */
-export function icon(shape, { size = 18, fill = false, width = 2.2 } = {}) {
+// Every drawn icon on the site is a 2px line on a 24px grid (DESIGN.md).
+export function icon(shape, { size = 18, fill = false, width = 2 } = {}) {
   const svg = document.createElementNS(SVG_NS, 'svg');
   svg.setAttribute('viewBox', '0 0 24 24');
   svg.setAttribute('width', size);
@@ -98,7 +99,7 @@ export const ICONS = {
     { d: 'M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19Zm-1.25 4.6h2.5v2.5h-2.5Zm0 4.1h2.5v6.7h-2.5Z', fill: true, evenodd: true },
   ],
   // Tilde's delete key: a tag pointing left, with a cross in it.
-  backspace: 'M9 5h10.5A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5H9l-6.2-7L9 5Zm3.2 4.4 5.2 5.2m0-5.2-5.2 5.2',
+  backspace: 'M9 6h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-4-6 4-6Zm3.5 3.5 5 5m0-5-5 5',
 
   // Solid bodies with a stroked shackle: an all-outline padlock turns to mush
   // at 16px, which is the size these run at in the header. The keyhole is cut

@@ -201,7 +201,7 @@ results.push(nl('vervoeg werken').then((result) => {
   ok('and the perfect is there', /heb gewerkt/.test(body), body.slice(0, 600));
 }));
 results.push(nl('conjugate spelen').then((result) => {
-  ok('spelen is a weak verb in -de, with its spelling', /A weak verb \(-de\), spelling e → ee/.test(text(result.blocks)), text(result.blocks).slice(0, 160));
+  ok('spelen is a weak verb in -de, with its spelling', /A weak verb \(-de\), spelling e\/ee/.test(text(result.blocks)), text(result.blocks).slice(0, 160));
 }));
 results.push(nl('conjugate kijken').then((result) => {
   ok('kijken is a strong verb', /A strong verb\./.test(text(result.blocks)), text(result.blocks).slice(0, 160));
@@ -225,7 +225,7 @@ results.push(nl('conjugate brengen').then((result) => {
   ok('brengen is a mixed verb, irregular', /A mixed verb, irregular/.test(text(result.blocks)), text(result.blocks).slice(0, 160));
 }));
 results.push(nl('vervoeg leven').then((result) => {
-  ok('leven names its spelling', /spelling e → ee, v → f/.test(text(result.blocks)), text(result.blocks).slice(0, 160));
+  ok('leven names its spelling', /spelling e\/ee, v\/f/.test(text(result.blocks)), text(result.blocks).slice(0, 160));
 }));
 ok('zijn, gaan and komen are hairy', PACK.isHairy(conjugate('zijn')) && PACK.isHairy(conjugate('gaan')) && PACK.isHairy(conjugate('komen')));
 ok('hebben, werken and aankomen are not', !PACK.isHairy(conjugate('hebben')) && !PACK.isHairy(conjugate('werken')) && !PACK.isHairy(conjugate('aankomen')));

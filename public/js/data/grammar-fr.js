@@ -65,7 +65,7 @@ Voir *le passé composé*.`,
 2. Every **pronominal** verb: *je me suis levé, elle s'est lavée.*
 
 **Agreement.** With *être*, the participle agrees with the **subject**:
-- *Il est allé* · *Elle est allée* · *Ils sont allés* · *Elles sont allées*
+- *Il est allé*; *Elle est allée*; *Ils sont allés*; *Elles sont allées*
 
 With *avoir*, there is no agreement with the subject, but the participle agrees with a **direct object that comes before the verb**:
 - *J'ai vu **les filles**.* (no agreement, the object follows)
@@ -84,15 +84,15 @@ With *avoir*, there is no agreement with the subject, but the participle agrees 
 2. Tous les verbes **pronominaux** : *je me suis levé, elle s'est lavée.*
 
 **L'accord.** Avec *être*, le participe s'accorde avec le **sujet** :
-- *Il est allé* · *Elle est allée* · *Ils sont allés* · *Elles sont allées*
+- *Il est allé*; *Elle est allée*; *Ils sont allés*; *Elles sont allées*
 
 Avec *avoir*, pas d'accord avec le sujet, mais le participe s'accorde avec le **complément d'objet direct placé avant** le verbe :
 - *J'ai vu **les filles**.* (pas d'accord, l'objet suit)
 - *Les filles que j'ai **vues**.* (accord, l'objet précède)
 
 **Un piège utile :** plusieurs verbes de la liste prennent *avoir* dès qu'ils ont un complément d'objet direct, et le sens change avec l'auxiliaire.
-- *Je suis sorti.* · *J'ai sorti la poubelle.*
-- *Elle est montée.* · *Elle a monté les valises.*`,
+- *Je suis sorti.*; *J'ai sorti la poubelle.*
+- *Elle est montée.*; *Elle a monté les valises.*`,
     },
   },
 
@@ -117,9 +117,9 @@ The classic pairing is one interrupting the other:
 - *Je **dormais** quand le téléphone **a sonné**.* (I was sleeping (background) when the phone rang (event))
 
 Some verbs shift meaning between the two:
-- *Je savais* = I knew · *J'ai su* = I found out
-- *Je voulais* = I wanted · *J'ai voulu* = I tried / decided to
-- *Je connaissais* = I knew (someone) · *J'ai connu* = I met
+- *Je savais* = I knew; *J'ai su* = I found out
+- *Je voulais* = I wanted; *J'ai voulu* = I tried / decided to
+- *Je connaissais* = I knew (someone); *J'ai connu* = I met
 
 The tense is a choice about how you are telling it, not a fact about the clock. The same afternoon can be *il pleuvait* or *il a plu*, depending on whether it is the scenery or the news.`,
       fr: `Les deux sont du passé. La distinction porte sur **ce qui est arrivé** face à **ce qui se passait**.
@@ -314,7 +314,7 @@ The two only differ in the third person, and *lui* covers both genders: *je lui 
 
 > me / te / se / nous / vous → le / la / les → lui / leur → y → en
 
-*Il **me le** donne.* · *Je **les lui** ai envoyés.* · *Il y **en** a trois.*
+*Il **me le** donne.*; *Je **les lui** ai envoyés.*; *Il y **en** a trois.*
 
 Remember that a pronoun before the verb turns the object into a preceding one, so the participle agrees: *je les ai **vues***.`,
       fr: `Ils se placent **avant le verbe**, et non après : l'inverse de l'anglais.
@@ -338,7 +338,7 @@ Les deux séries ne diffèrent qu'à la troisième personne, et *lui* vaut pour 
 
 > me / te / se / nous / vous → le / la / les → lui / leur → y → en
 
-*Il **me le** donne.* · *Je **les lui** ai envoyés.* · *Il y **en** a trois.*
+*Il **me le** donne.*; *Je **les lui** ai envoyés.*; *Il y **en** a trois.*
 
 Attention : un pronom devant le verbe fait de l'objet un complément placé avant, donc le participe s'accorde : *je les ai **vues***.`,
     },
@@ -413,7 +413,7 @@ L'habitude à prendre est de repérer la préposition qu'appelle le verbe. *Pens
 - Passé composé: around the **auxiliary**: *je n'ai **pas** mangé.*
 - With an infinitive: both parts together before it, as in *je préfère **ne pas** y aller.*
 
-*Personne* and *que* are the exceptions: they follow the participle. *Je n'ai vu **personne**.* · *Je n'ai mangé **que** du pain.*
+*Personne* and *que* are the exceptions: they follow the participle. *Je n'ai vu **personne**.*; *Je n'ai mangé **que** du pain.*
 
 **After a negative, the article collapses to *de*:** *je n'ai **pas de** voiture* (see *l'article partitif*)
 
@@ -438,7 +438,7 @@ In speech the *ne* is very often dropped: *je sais pas*, *j'ai rien vu*. Recogni
 - Passé composé : autour de l'**auxiliaire**: *je n'ai **pas** mangé.*
 - Avec un infinitif : les deux ensemble devant lui, comme dans *je préfère **ne pas** y aller.*
 
-*Personne* et *que* font exception : ils suivent le participe. *Je n'ai vu **personne**.* · *Je n'ai mangé **que** du pain.*
+*Personne* et *que* font exception : ils suivent le participe. *Je n'ai vu **personne**.*; *Je n'ai mangé **que** du pain.*
 
 **Après une négation, l'article se réduit à *de*** : *je n'ai **pas de** voiture* (voir *l'article partitif*)
 
@@ -453,7 +453,7 @@ In speech the *ne* is very often dropped: *je sais pas*, *j'ai rien vu*. Recogni
     title: { fr: 'Les adjectifs', en: 'Adjectives' },
     body: {
       en: `**They agree** with the noun in gender and number. The default is add *-e* for feminine, *-s* for plural:
-*un petit chat · une petite chatte · des petits chats · des petites chattes*
+*un petit chat; une petite chatte; des petits chats; des petites chattes*
 
 Some endings change shape:
 - -eux → -euse (*heureux / heureuse*)
@@ -465,18 +465,18 @@ Some endings change shape:
 **They usually follow the noun**: the opposite of English. *une voiture **rouge***, *un livre **intéressant***.
 
 A short list goes **before**, and it is worth memorising because it is closed. The mnemonic is **BAGS**: Beauty, Age, Goodness, Size.
-*beau, joli · jeune, vieux, nouveau · bon, mauvais · grand, petit, gros, long*
+*beau, joli; jeune, vieux, nouveau; bon, mauvais; grand, petit, gros, long*
 → *un **beau** jardin, une **vieille** maison, un **bon** repas.*
 
 **Five change form before a vowel:** beau → **bel**, nouveau → **nouvel**, vieux → **vieil**, fou → **fol**, mou → **mol**.
 *un **bel** homme, un **nouvel** ami, un **vieil** arbre.*
 
 **A few change meaning with position:**
-- *un **ancien** professeur* = a former teacher · *un professeur **ancien*** = an aged one
-- *ma **propre** chambre* = my own room · *ma chambre **propre*** = my clean room
-- *un **grand** homme* = a great man · *un homme **grand*** = a tall man`,
+- *un **ancien** professeur* = a former teacher; *un professeur **ancien*** = an aged one
+- *ma **propre** chambre* = my own room; *ma chambre **propre*** = my clean room
+- *un **grand** homme* = a great man; *un homme **grand*** = a tall man`,
       fr: `**Ils s'accordent** avec le nom en genre et en nombre. Par défaut, *-e* au féminin et *-s* au pluriel :
-*un petit chat · une petite chatte · des petits chats · des petites chattes*
+*un petit chat; une petite chatte; des petits chats; des petites chattes*
 
 Certaines terminaisons changent de forme :
 - -eux → -euse (*heureux / heureuse*)
@@ -487,16 +487,16 @@ Certaines terminaisons changent de forme :
 
 **Ils suivent généralement le nom**, contrairement à l'anglais : *une voiture **rouge***, *un livre **intéressant***.
 
-Une courte liste se place **avant**, et il vaut la peine de l'apprendre parce qu'elle est fermée : *beau, joli · jeune, vieux, nouveau · bon, mauvais · grand, petit, gros, long*
+Une courte liste se place **avant**, et il vaut la peine de l'apprendre parce qu'elle est fermée : *beau, joli; jeune, vieux, nouveau; bon, mauvais; grand, petit, gros, long*
 → *un **beau** jardin, une **vieille** maison, un **bon** repas.*
 
 **Cinq changent de forme devant une voyelle :** beau → **bel**, nouveau → **nouvel**, vieux → **vieil**, fou → **fol**, mou → **mol**.
 *un **bel** homme, un **nouvel** ami, un **vieil** arbre.*
 
 **Quelques-uns changent de sens selon la place :**
-- *un **ancien** professeur* (qui ne l'est plus) · *un professeur **ancien*** (âgé)
-- *ma **propre** chambre* (la mienne) · *ma chambre **propre*** (nettoyée)
-- *un **grand** homme* (illustre) · *un homme **grand*** (de haute taille)`,
+- *un **ancien** professeur* (qui ne l'est plus); *un professeur **ancien*** (âgé)
+- *ma **propre** chambre* (la mienne); *ma chambre **propre*** (nettoyée)
+- *un **grand** homme* (illustre); *un homme **grand*** (de haute taille)`,
     },
   },
 
@@ -515,7 +515,7 @@ Une courte liste se place **avant**, et il vaut la peine de l'apprendre parce qu
 - *je parler**ai**, tu finir**as**, il vendr**a***
 
 The stem is the infinitive itself, which makes the irregulars easy to spot: they are irregular precisely because the stem is not:
-*être → **ser**ai · avoir → **aur**ai · aller → **ir**ai · faire → **fer**ai · venir → **viendr**ai · voir → **verr**ai · pouvoir → **pourr**ai · vouloir → **voudr**ai · devoir → **devr**ai · savoir → **saur**ai · falloir → il **faudr**a*
+*être → **ser**ai; avoir → **aur**ai; aller → **ir**ai; faire → **fer**ai; venir → **viendr**ai; voir → **verr**ai; pouvoir → **pourr**ai; vouloir → **voudr**ai; devoir → **devr**ai; savoir → **saur**ai; falloir → il **faudr**a*
 
 That same stem builds the **conditional**, with imperfect endings: *je ferais, tu serais, il viendrait.*
 
@@ -533,7 +533,7 @@ One rule with no English counterpart: after **quand**, **lorsque**, **dès que**
 - *je parler**ai**, tu finir**as**, il vendr**a***
 
 Le radical est l'infinitif lui-même, ce qui rend les irréguliers faciles à repérer : ils le sont justement parce que le radical ne l'est pas :
-*être → **ser**ai · avoir → **aur**ai · aller → **ir**ai · faire → **fer**ai · venir → **viendr**ai · voir → **verr**ai · pouvoir → **pourr**ai · vouloir → **voudr**ai · devoir → **devr**ai · savoir → **saur**ai · falloir → il **faudr**a*
+*être → **ser**ai; avoir → **aur**ai; aller → **ir**ai; faire → **fer**ai; venir → **viendr**ai; voir → **verr**ai; pouvoir → **pourr**ai; vouloir → **voudr**ai; devoir → **devr**ai; savoir → **saur**ai; falloir → il **faudr**a*
 
 Ce même radical sert au **conditionnel**, avec les terminaisons de l'imparfait : *je ferais, tu serais, il viendrait.*
 
@@ -612,10 +612,10 @@ La faute la plus fréquente est *si je serais* ou *si j'aurais*. Jamais : après
 
 The test is simple: *connaître* is never followed by *que* or by an infinitive. If a clause comes next, it is *savoir*.
 
-- *Je **sais** son adresse* (I have the information) · *Je **connais** son quartier* (I am familiar with it)
+- *Je **sais** son adresse* (I have the information); *Je **connais** son quartier* (I am familiar with it)
 
 In the passé composé both shift meaning:
-- *J'ai **su*** = I found out · *J'ai **connu*** = I met, I became acquainted with`,
+- *J'ai **su*** = I found out; *J'ai **connu*** = I met, I became acquainted with`,
       fr: `L'anglais n'a qu'un *to know* ; le français en a deux, et ils ne sont pas interchangeables.
 
 **Savoir**: un fait, une information, ou une compétence. Il se construit avec une proposition ou un infinitif.
@@ -630,10 +630,10 @@ In the passé composé both shift meaning:
 
 Le test est simple : *connaître* n'est jamais suivi de *que* ni d'un infinitif. Si une proposition suit, c'est *savoir*.
 
-- *Je **sais** son adresse* (l'information) · *Je **connais** son quartier* (je le fréquente)
+- *Je **sais** son adresse* (l'information); *Je **connais** son quartier* (je le fréquente)
 
 Au passé composé, les deux changent de sens :
-- *J'ai **su*** = j'ai appris · *J'ai **connu*** = j'ai rencontré`,
+- *J'ai **su*** = j'ai appris; *J'ai **connu*** = j'ai rencontré`,
     },
   },
 
@@ -654,7 +654,7 @@ Au passé composé, les deux changent de sens :
 - *Elle est française. Il est grand.*
 
 The dividing line is the **article**. If a determiner appears in front of the noun, use *c'est*; if the noun stands bare, use *il est*.
-- *Il est médecin.* · *C'est **un** médecin.* · *C'est **un bon** médecin.*
+- *Il est médecin.*; *C'est **un** médecin.*; *C'est **un bon** médecin.*
 
 **For a comment on a situation**, *c'est* takes the masculine singular adjective:
 - *La grammaire ? **C'est difficile**.* (not *elle est difficile*, unless you really mean that one grammar book)
@@ -672,7 +672,7 @@ Set expressions: *c'est vrai, c'est dommage, c'est ça, il est tard, il est temp
 - *Elle est française. Il est grand.*
 
 La frontière est l'**article**. Si un déterminant précède le nom, c'est *c'est* ; si le nom est nu, c'est *il est*.
-- *Il est médecin.* · *C'est **un** médecin.* · *C'est **un bon** médecin.*
+- *Il est médecin.*; *C'est **un** médecin.*; *C'est **un bon** médecin.*
 
 **Pour commenter une situation**, *c'est* prend l'adjectif au masculin singulier :
 - *La grammaire ? **C'est difficile**.* (et non *elle est difficile*, sauf à parler d'une grammaire précise)
@@ -706,7 +706,7 @@ The test: look at what follows. Verb → *qui*. Subject → *que*. This is why *
 - *Le jour **où** il est parti.* (where English says *the day **when***)
 
 After a preposition other than *de*, a person takes *qui* and a thing takes *lequel / laquelle*:
-- *L'ami **avec qui** je travaille.* · *La table **sur laquelle** j'écris.*
+- *L'ami **avec qui** je travaille.*; *La table **sur laquelle** j'écris.*
 
 Unlike English, the relative pronoun can never be left out. *The book I read* must be *le livre **que** j'ai lu*.`,
       fr: `Quatre mots qui relient deux propositions. Le choix dépend de la **fonction du nom dans la seconde proposition**, et non de son caractère animé ou non.
@@ -728,7 +728,7 @@ Le test : regarder ce qui suit. Un verbe → *qui*. Un sujet → *que*. C'est po
 - *Le jour **où** il est parti.*
 
 Après une préposition autre que *de*, une personne appelle *qui* et une chose *lequel / laquelle* :
-- *L'ami **avec qui** je travaille.* · *La table **sur laquelle** j'écris.*
+- *L'ami **avec qui** je travaille.*; *La table **sur laquelle** j'écris.*
 
 Contrairement à l'anglais, le pronom relatif ne peut jamais être omis : *the book I read* se dit *le livre **que** j'ai lu*.`,
     },
@@ -745,7 +745,7 @@ Contrairement à l'anglais, le pronom relatif ne peut jamais être omis : *the b
 **é: accent aigu.** Only on e, and it fixes the sound: *é* as in *été, parlé, préférer*.
 
 **è: accent grave.** On e, it opens the vowel: *père, très, achète*. On *a* and *u* it does not change the sound at all. It only tells two words apart:
-- *a* (has) vs *à* (to) · *ou* (or) vs *où* (where) · *la* (the) vs *là* (there)
+- *a* (has) vs *à* (to); *ou* (or) vs *où* (where); *la* (the) vs *là* (there)
 
 **ê: accent circonflexe.** Often the ghost of a lost *s*, which is why the English cousin still has one: *forêt / forest, hôpital / hospital, île / island, château / castle*. It also separates *sur* (on) from *sûr* (sure), and marks the *nous* form of the passé simple: *nous fûmes*.
 
@@ -761,7 +761,7 @@ The keyboard is the real obstacle, not the rule. On a Mac: ⌥+e then the letter
 **é : accent aigu.** Seulement sur le e, dont il ferme le son : *été, parlé, préférer*.
 
 **è : accent grave.** Sur le e, il ouvre la voyelle : *père, très, achète*. Sur *a* et *u*, il ne change rien à la prononciation. Il distingue seulement deux mots :
-- *a* / *à* · *ou* / *où* · *la* / *là*
+- *a* / *à*; *ou* / *où*; *la* / *là*
 
 **ê : accent circonflexe.** Souvent la trace d'un *s* disparu, ce que l'anglais a gardé : *forêt / forest, hôpital / hospital, île / island, château / castle*. Il distingue aussi *sur* de *sûr*, et marque la forme *nous* du passé simple : *nous fûmes*.
 
@@ -814,7 +814,7 @@ Par rapport à l'espagnol, le français penche nettement plus vers la forme poli
     body: {
       en: `A verb carried with a pronoun that matches its subject: **me, te, se, nous, vous, se**.
 
-*je **me** lève · tu **te** lèves · il **se** lève · nous **nous** levons · vous **vous** levez · ils **se** lèvent*
+*je **me** lève; tu **te** lèves; il **se** lève; nous **nous** levons; vous **vous** levez; ils **se** lèvent*
 
 **Three kinds:**
 - **reflexive**: the action comes back on the subject: *je me lave*, *elle se regarde*.
@@ -831,7 +831,7 @@ The agreement is subtler than it looks. The participle agrees when the pronoun i
 **In the imperative**, the pronoun goes after in the affirmative and *te* becomes *toi*: *lève-**toi**!* (but *ne **te** lève pas.*)`,
       fr: `Un verbe accompagné d'un pronom qui reprend le sujet : **me, te, se, nous, vous, se**.
 
-*je **me** lève · tu **te** lèves · il **se** lève · nous **nous** levons · vous **vous** levez · ils **se** lèvent*
+*je **me** lève; tu **te** lèves; il **se** lève; nous **nous** levons; vous **vous** levez; ils **se** lèvent*
 
 **Trois types :**
 - **réfléchi**: l'action revient sur le sujet : *je me lave*, *elle se regarde*.
@@ -873,7 +873,7 @@ With a noun it is *plus **de*** : *j'ai **plus de** livres que toi.*
 - *bien* → **mieux** (adverb): *elle chante **mieux***
 
 English uses *better* for both, which is exactly why they get swapped. If it describes a noun, *meilleur*; if it describes a verb, *mieux*.
-- *C'est un **meilleur** livre.* · *Je vais **mieux**.*
+- *C'est un **meilleur** livre.*; *Je vais **mieux**.*
 
 *mauvais* → *pire* (or the regular *plus mauvais*); *petit* → *moindre* for abstract things, *plus petit* for size.`,
       fr: `**Le comparatif**: un seul schéma suffit, sans terminaison à apprendre.
@@ -894,7 +894,7 @@ Avec un nom, on emploie *plus **de*** : *j'ai **plus de** livres que toi.*
 - *bien* → **mieux** (adverbe) : *elle chante **mieux***
 
 L'anglais dit *better* pour les deux, d'où la confusion. Si le mot qualifie un nom, c'est *meilleur* ; s'il modifie un verbe, c'est *mieux*.
-- *C'est un **meilleur** livre.* · *Je vais **mieux**.*
+- *C'est un **meilleur** livre.*; *Je vais **mieux**.*
 
 *mauvais* → *pire* (ou *plus mauvais*) ; *petit* → *moindre* pour l'abstrait, *plus petit* pour la taille.`,
     },
@@ -963,14 +963,14 @@ Comparez : *j'habite ici depuis trois ans* (j'y suis encore) et *j'ai habité ic
 **The tu form of an -er verb loses its -s.** *Tu parles* but *parle !* (and the same for *aller* (*va !*) and the -frir/-vrir verbs (*ouvre !*). Other verbs keep it: *finis !*, *attends !*)
 
 **Four are irregular**, and they are the ones you need:
-- être → **sois, soyons, soyez** · avoir → **aie, ayons, ayez**
-- savoir → **sache, sachons, sachez** · vouloir → **veuillez** (the polite "please")
+- être → **sois, soyons, soyez**; avoir → **aie, ayons, ayez**
+- savoir → **sache, sachons, sachez**; vouloir → **veuillez** (the polite "please")
 
 **Negation wraps the verb**, as always: *ne parle pas*, *n'ouvre pas*.
 
 **Pronouns move.** After an affirmative command, joined by a hyphen, with *me* becoming *moi*; before a negative one:
-- *donne-**moi** le livre* · *ne **me** donne pas le livre*
-- *lève-**toi*** · *ne **te** lève pas*
+- *donne-**moi** le livre*; *ne **me** donne pas le livre*
+- *lève-**toi***; *ne **te** lève pas*
 - Two pronouns after an affirmative go direct then indirect, the opposite of the usual order: *donne-**le-moi***.
 
 **The -s comes back before y and en**, for sound: *vas-y*, *parles-en*.`,
@@ -985,14 +985,14 @@ Comparez : *j'habite ici depuis trois ans* (j'y suis encore) et *j'ai habité ic
 **La forme de tu perd son -s aux verbes en -er.** *Tu parles* mais *parle !* (de même pour *aller* (*va !*) et les verbes en -frir/-vrir (*ouvre !*). Les autres la gardent : *finis !*, *attends !*)
 
 **Quatre sont irréguliers**, et ce sont ceux dont on a besoin :
-- être → **sois, soyons, soyez** · avoir → **aie, ayons, ayez**
-- savoir → **sache, sachons, sachez** · vouloir → **veuillez**
+- être → **sois, soyons, soyez**; avoir → **aie, ayons, ayez**
+- savoir → **sache, sachons, sachez**; vouloir → **veuillez**
 
 **La négation entoure le verbe** : *ne parle pas*, *n'ouvre pas*.
 
 **Les pronoms se déplacent.** Après un impératif affirmatif, avec un trait d'union et *me* devenu *moi* ; devant un impératif négatif :
-- *donne-**moi** le livre* · *ne **me** donne pas le livre*
-- *lève-**toi*** · *ne **te** lève pas*
+- *donne-**moi** le livre*; *ne **me** donne pas le livre*
+- *lève-**toi***; *ne **te** lève pas*
 - Deux pronoms après un affirmatif vont direct puis indirect, à l'inverse de l'ordre habituel : *donne-**le-moi***.
 
 **Le -s revient devant y et en**, pour la liaison : *vas-y*, *parles-en*.`,
@@ -1006,7 +1006,7 @@ Comparez : *j'habite ici depuis trois ans* (j'y suis encore) et *j'ai habité ic
     title: { fr: 'Le participe présent et le passif', en: 'The present participle and the passive' },
     body: {
       en: `**The present participle** is the *nous* form of the present with **-ons** swapped for **-ant**:
-*nous parlons → parlant* · *nous finissons → finissant* · *nous buvons → buvant*
+*nous parlons → parlant*; *nous finissons → finissant*; *nous buvons → buvant*
 
 Three irregulars: *être → **étant***, *avoir → **ayant***, *savoir → **sachant***.
 
@@ -1024,12 +1024,12 @@ The two actions must have the **same subject**. That is the rule people break.
 - *avant de **partir*** (before leaving), *sans **rien dire*** (without saying anything)
 
 **The passive** is *être* + the past participle, and the participle **agrees with the subject**:
-- *La lettre **est écrite** par Marie.* · *Les lettres **sont écrites**.*
+- *La lettre **est écrite** par Marie.*; *Les lettres **sont écrites**.*
 - The tense sits on *être*: *fut écrite*, *sera écrite*, *a été écrite*.
 
 **French avoids it**, though, and prefers **on**: *on parle français ici* rather than *le français est parlé ici*. A reflexive does the same job for things: *ça **se** dit* (that is said)`,
       fr: `**Le participe présent** est la forme *nous* du présent, **-ons** remplacé par **-ant** :
-*nous parlons → parlant* · *nous finissons → finissant* · *nous buvons → buvant*
+*nous parlons → parlant*; *nous finissons → finissant*; *nous buvons → buvant*
 
 Trois irréguliers : *être → **étant***, *avoir → **ayant***, *savoir → **sachant***.
 
@@ -1044,10 +1044,10 @@ Les deux actions doivent avoir le **même sujet**. C'est la règle qu'on enfrein
 - *des enfants **criant** dans la rue* (verbal, invariable)
 
 **Après une préposition autre que *en*, le français prend l'infinitif**, là où l'anglais met *-ing* :
-- *avant de **partir*** · *sans **rien dire***
+- *avant de **partir***; *sans **rien dire***
 
 **Le passif** est *être* + participe passé, et le participe **s'accorde avec le sujet** :
-- *La lettre **est écrite** par Marie.* · *Les lettres **sont écrites**.*
+- *La lettre **est écrite** par Marie.*; *Les lettres **sont écrites**.*
 - Le temps se porte sur *être* : *fut écrite*, *sera écrite*, *a été écrite*.
 
 **Mais le français l'évite** et préfère **on** : *on parle français ici* plutôt que *le français est parlé ici*. Un pronominal fait le même travail pour les choses : *ça **se** dit*.`,
@@ -1073,7 +1073,7 @@ Les deux actions doivent avoir le **même sujet**. C'est la règle qu'on enfrein
 *et* appears only in 21, 31, 41, 51, 61 and 71: *vingt et un*, but *vingt-deux*.
 
 **The time** uses *il est* and the 24-hour clock in anything official:
-- *Il est trois heures.* · *Il est trois heures et quart / et demie / moins le quart.*
+- *Il est trois heures.*; *Il est trois heures et quart / et demie / moins le quart.*
 - *à quatorze heures trente* (at 14:30)
 
 **Dates** take the **cardinal** number, not the ordinal, with one exception:
@@ -1093,7 +1093,7 @@ Les deux actions doivent avoir le **même sujet**. C'est la règle qu'on enfrein
 *et* n'apparaît qu'à 21, 31, 41, 51, 61 et 71 : *vingt et un*, mais *vingt-deux*.
 
 **L'heure** se dit avec *il est*, et en chiffres de 0 à 24 dans tout usage officiel :
-- *Il est trois heures.* · *Il est trois heures et quart / et demie / moins le quart.*
+- *Il est trois heures.*; *Il est trois heures et quart / et demie / moins le quart.*
 - *à quatorze heures trente*
 
 **La date** prend le nombre **cardinal**, sauf une exception :

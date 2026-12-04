@@ -1065,7 +1065,7 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
 .tilde__what strong { color: var(--brand-dark); }
 :root[data-theme="dark"] .tilde__what strong { color: var(--brand-light); }
 .tilde__gloss { color: var(--text-dim); }
-.tilde__gloss::before { content: '· '; color: var(--text-faint); }
+.tilde__gloss::before { content: ''; }
 .tilde__example { margin-top: var(--sp-4); }
 .tilde__actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-4); }
 .tilde__next { margin-top: var(--sp-4); font-size: var(--t-small); color: var(--text-faint); }
@@ -1523,3 +1523,43 @@ html.is-tilde .nav__inner { padding-top: calc(var(--margin) + 44px + var(--sp-5)
 .tilde__play { --tile: min(clamp(40px, calc((100svh - 400px) / 6), 88px), calc((100vw - 2 * var(--margin) - (var(--size) - 1) * var(--sp-2)) / var(--size))); }
 .keys { width: min(clamp(320px, calc(var(--tile, 64px) * 7), 620px), calc(100vw - 2 * var(--margin))); }
 @media (max-width: 960px) { .tilde__play { --tile: min(clamp(36px, calc((100svh - 420px) / 6), 64px), calc((100vw - 2 * var(--margin) - (var(--size) - 1) * var(--sp-2)) / var(--size))); } }
+
+/* ---- Tilde's drawn buttons: menu, rules, numbers. Same square, same 2px line, in a row in the margin ---- */
+html.is-tilde .drawer-toggle, html.is-tilde .tilde__tool {
+  display: inline-grid; place-items: center; position: fixed; z-index: 60; top: var(--margin);
+  width: 44px; height: 44px; padding: 0; border: 2px solid var(--line); border-radius: var(--radius-sm);
+  background: var(--bg); color: var(--text); cursor: pointer;
+}
+html.is-tilde .drawer-toggle { z-index: 80; left: var(--margin); }
+html.is-tilde .tilde__help { left: calc(var(--margin) + 44px + var(--sp-2)); }
+html.is-tilde .tilde__statsbtn { left: calc(var(--margin) + 2 * (44px + var(--sp-2))); }
+html.is-tilde .drawer-toggle:hover, html.is-tilde .tilde__tool:hover { border-color: var(--brand); color: var(--brand); }
+.tilde__tool { display: none; }
+/* the popups: the × sits inside the inner square, level with the title, at the popup's own padding */
+.tilde__info, .tilde__end { padding: var(--sp-6); }
+.tilde__info-close { top: var(--sp-6); right: var(--sp-6); width: 32px; height: 32px; margin-top: -4px; }
+.tilde__info .tilde__card-title, .tilde__end > :nth-child(2) { padding-right: calc(32px + var(--sp-4)); }
+.tilde__statsdlg .tilde__card { padding: 0; border: 0; }
+
+/* Conjugation: a line between the persons and the forms */
+table.conj thead tr:last-child th { border-bottom: 2px solid var(--line); }
+
+/* Filmstrip: one row at one height, every picture whole and rounded at all four corners */
+.pics--strip .pics__grid { display: flex; overflow: visible; gap: var(--sp-4); }
+.pics--strip .pics__item { flex: 1 1 0; height: auto; min-width: 0; }
+.pics--strip .pics__item img { width: 100%; height: 420px; object-fit: cover; }
+@media (max-width: 760px) {
+  .pics--strip .pics__grid { flex-wrap: wrap; }
+  .pics--strip .pics__item { flex: 1 1 calc(50% - var(--sp-4)); }
+  .pics--strip .pics__item img { height: 240px; }
+}
+
+/* "traduciendo" with three dots lighting up in turn */
+.dots span { animation: dots 1.2s infinite both; }
+.dots span:nth-child(2) { animation-delay: 0.2s; }
+.dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes dots { 0%, 80%, 100% { opacity: 0.15; } 40% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .dots span { animation: none; } }
+
+/* Button labels are lowercase, like the header bar and the headings */
+.btn { text-transform: lowercase; }
