@@ -5,7 +5,7 @@ import { page } from '../lib/study.js';
 import { PERSON_LABELS } from '../lib/conjugator.js';
 import {
   MAX_GUESSES, answerFor, check, currentStreak, emptyStats, keyStates, letters, lexicon,
-  maskEnglish, nextMidnight, puzzleNumber, record, score, shareText,
+  nextMidnight, puzzleNumber, record, score, shareText,
 } from '../lib/tilde.js';
 
 /**
@@ -77,7 +77,7 @@ export function renderTilde(main) {
 
   main.append(el('div', { class: 'page shell' },
     el('div', { class: 'page__head' },
-      el('h1', {}, t('nav.tilde'))),
+      el('h1', { class: 'sr-only' }, t('nav.tilde'))),
     root));
 
   let game = null;
@@ -253,7 +253,6 @@ function play(root, { answers, lex }) {
     paintTyping();
     paintKeys();
     if (over()) {
-      hintButton.hidden = true;
       const wait = still() ? 0 : (size - 1) * FLIP_STEP + FLIP_TIME;
       timer = setTimeout(finish, wait);
     }
@@ -285,37 +284,26 @@ function play(root, { answers, lex }) {
   }
   document.addEventListener('keydown', onKey);
 
-  // --- the hint ------------------------------------------------------------
-
-  const hintBox = el('div', { class: 'tilde__hint', hidden: true });
-  const hintButton = el('button', {
-    class: 'btn btn--sm',
-    type: 'button',
-    title: t('tilde.hintLabel'),
-    onclick: () => { state.hint = true; persist(); showHint(); },
-  }, icon(ICONS.bulb, { size: 16 }), t('tilde.hint'));
-
-  function showHint() {
-    hintButton.hidden = true;
-    hintBox.hidden = false;
-    hintBox.replaceChildren(
-      el('p', { class: 'tilde__label' }, t('tilde.hintTitle')),
-      el('p', { class: 'tilde__sentence', lang: 'es' }, ...blanked(entry.hint.text, size)),
-      el('p', { class: 'tilde__english', lang: 'en' }, maskEnglish(entry.hint.en, entry.word)));
-  }
 
   // --- the end -------------------------------------------------------------
 
-  function finish() {
-    keyboard.replaceWith(result());
+  // The ending opens in a popup over the board; the button on the side opens it again.
+  const ending = el('dialog', { class: 'tilde__end', 'aria-label': t('tilde.title') });
+  ending.addEventListener('click', (event) => { if (event.target === ending) ending.close(); });
+  const reopen = el('button', { class: 'btn tilde__reopen', type: 'button', hidden: true, onclick: () => ending.showModal() }, t('tilde.result'));
+  function finish({ open = true } = {}) {
+    const close = el('button', { class: 'tilde__info-close', type: 'button', 'aria-label': t('tilde.close'), onclick: () => ending.close() }, '×');
+    ending.replaceChildren(close, result());
+    reopen.hidden = false;
     paintStats();
+    if (open && !ending.open) ending.showModal();
   }
 
   function result() {
     const verdict = won() ? t('tilde.won').split('|')[state.guesses.length - 1] : t('tilde.lost');
     const share = el('button', { class: 'btn btn--primary', type: 'button' }, icon(ICONS.copy, { size: 16 }), t('tilde.share'));
     share.addEventListener('click', async () => {
-      const done = await copy(shareText(number, state.guesses, answer, { hint: state.hint }));
+      const done = await copy(shareText(number, state.guesses, answer));
       share.lastChild.textContent = done ? t('tilde.copied') : t('tilde.copyFailed');
       setTimeout(() => { if (share.isConnected) share.lastChild.textContent = t('tilde.share'); }, 1600);
     });
@@ -385,25 +373,22 @@ function play(root, { answers, lex }) {
     class: 'btn btn--sm tilde__help', type: 'button', title: t('tilde.colours'),
     onclick: () => info.showModal(),
   }, icon(ICONS.info, { size: 16 }), t('tilde.info'));
-  const bar = el('div', { class: 'tilde__bar-top' },
-    el('p', { class: 'tilde__meta' },
-      el('span', {}, t('tilde.number', { n: number })),
-      el('span', {}, t('tilde.letters', { n: size }))),
-    el('div', { class: 'tilde__tools' }, hintButton, help));
+  // The game in the middle, as large as the window allows; what belongs to Tilde on either side.
+  const left = el('aside', { class: 'tilde__side' },
+    el('p', { class: 'tilde__meta' }, t('tilde.number', { n: number })),
+    el('p', { class: 'tilde__meta' }, t('tilde.letters', { n: size })),
+    help, reopen);
+  const right = el('aside', { class: 'tilde__side' }, statsBox);
 
   root.append(
-    el('div', { class: 'tilde__play' }, bar, hintBox, board, message, keyboard),
-    info);
+    el('div', { class: 'tilde__layout' }, left, el('div', { class: 'tilde__play' }, board, message, keyboard), right),
+    info, ending);
 
   state.guesses.forEach((guess, r) => paintRow(r, guess));
   paintTyping();
   paintKeys();
   paintStats();
-  if (state.hint) showHint();
-  if (over()) {
-    hintButton.hidden = true;
-    finish();
-  }
+  if (over()) finish({ open: false });
 
   return {
     stop() {
@@ -432,12 +417,6 @@ function describe(entry) {
       // The meaning once a verb, however many of its tenses the form is.
       glossed.has(form.lemma) ? null : (glossed.add(form.lemma), el('span', { class: 'tilde__gloss', lang: 'en' }, form.gloss)));
   });
-}
-
-/** The hint sentence with a gap as long as the word: "_ _ _ _ _ ayuda." */
-function blanked(text, size) {
-  const [before, after = ''] = text.split('____');
-  return [before, el('span', { class: 'tilde__blank', 'aria-label': t('tilde.blank') }, '_'.repeat(size)), after];
 }
 
 /** The same sentence with the word back in, capitalised where it opens it. */

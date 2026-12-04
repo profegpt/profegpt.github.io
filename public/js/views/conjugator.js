@@ -1,3 +1,4 @@
+import { inline } from '../lib/gallery.js';
 import { el, icon, ICONS, clear, debounce, fold, getJson } from '../lib/dom.js';
 import * as spanish from '../lib/conjugator.js';
 import * as french from '../lib/conjugator-fr.js';
@@ -344,11 +345,6 @@ export function renderConjugator(main) {
     return [mode, button];
   });
 
-  const highlightToggle = el('input', { type: 'checkbox', checked: true });
-  highlightToggle.addEventListener('change', () => {
-    state.highlight = highlightToggle.checked;
-    results.querySelector('.conj-tables')?.classList.toggle('mark-irregular', state.highlight);
-  });
 
   main.append(el('div', { class: 'page shell' },
     el('div', { class: 'page__head' },
@@ -357,8 +353,7 @@ export function renderConjugator(main) {
       tabs,
       el('div', { class: 'search' },
         el('div', { class: 'search__field' }, icon(ICONS.search, { size: 15 }), searchInput),
-        suggestions),
-      el('label', { class: 'switch' }, highlightToggle, t('conjugator.highlight'))),
+        suggestions)),
     results,
   ));
 
@@ -574,15 +569,19 @@ function tables(result, highlight, { irregularCells, PERSONS, PERSON_LABELS }) {
   const wrap = el('div', { class: `conj-tables${highlight ? ' mark-irregular' : ''}` });
   const columns = { PERSONS, PERSON_LABELS };
 
+  // Pictures of the country sit between the moods (PLAN.inline in public/js/data/photos.js).
+  const pictures = inline(studyLang(), '/conjugacion', 'inline-pic', '(max-width: 1200px) 100vw, 1100px');
   wrap.append(
     mood(t('conjugator.indicative'), [
       tenseTable(result.table[moods.indicative], indicativeSimple, moods.indicative, marks, t('conjugator.simple'), columns),
       tenseTable(result.table[moods.indicative], indicativeCompound, moods.indicative, marks, t('conjugator.compound'), columns),
     ]),
+    pictures[0] || '',
     mood(t('conjugator.subjunctive'), [
       tenseTable(result.table[moods.subjunctive], subjunctiveSimple, moods.subjunctive, marks, t('conjugator.simple'), columns),
       tenseTable(result.table[moods.subjunctive], subjunctiveCompound, moods.subjunctive, marks, t('conjugator.compound'), columns),
     ]),
+    pictures[1] || '',
     ...extraMoods.map((extra) => mood(t(extra.title), [
       tenseTable(result.table[extra.key], extra.rows, extra.key, marks, t('conjugator.simple'), columns),
     ])),

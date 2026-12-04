@@ -758,7 +758,7 @@ table.conj td.is-empty { color: var(--text-faint); }
   table.conj td { padding: var(--sp-2) var(--sp-3); gap: var(--sp-2); }
   table.conj td::before { font-size: var(--t-cap); }
 }
-.mark-irregular td.is-irregular { color: var(--red); font-weight: 900; }
+.mark-irregular td.is-irregular { color: var(--brand); font-weight: 900; }
 
 /* Tables inside a grammar note or a chat reply: lighter, no sticky column. */
 table.md-table { border-collapse: collapse; width: 100%; font-size: var(--t-small); }
@@ -834,7 +834,7 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
 
 /* --- chat ------------------------------------------------------------------------- */
 
-.chat { position: relative; display: flex; flex-direction: column; max-width: 820px; margin: 0 auto; min-height: calc(100svh - var(--nav-h) - 260px); }
+.chat { position: relative; display: flex; flex-direction: column; margin: 0; min-height: calc(100svh - var(--nav-h) - 260px); }
 .chat__log { flex: 1; padding: 0 0 var(--sp-5); }
 .chat__greeting h3 { font-family: var(--display); font-weight: 700; font-size: var(--t-h1); letter-spacing: -0.02em; color: var(--heading); }
 .chat__greeting .starters { justify-content: center; }
@@ -1336,3 +1336,134 @@ h1, h2, h3, .section__title, .mood__title { text-transform: lowercase; }
 /* The wordmark is the logo, drawn in type: the one size outside the three */
 .nav__wordmark { font-size: 30px; }
 @media (max-width: 760px) { .nav__wordmark { font-size: 24px; } }
+
+/* Internal links keep their address out of href (no URL on hover) */
+a[data-link] { cursor: pointer; }
+
+/* Footer: profe (brand colour) por yc (dim) on one side, the address and the credits on the other */
+.footer__brand { text-transform: lowercase; }
+.footer__by { color: var(--text-dim); font-family: var(--sans); font-size: var(--t-small); font-weight: 700; }
+.footer__site { color: var(--text-dim); }
+.footer__credits { color: var(--text); }
+
+/* ---- Three text colours: --text, --muted, --brand (white only on filled buttons and Tilde's tiles) ---- */
+:root { --muted: #8c8c8c; }
+:root[data-theme="dark"] { --muted: #8ea2ac; }
+:root, :root[data-theme="dark"] { --text-dim: var(--muted); --text-faint: var(--muted); --heading: var(--brand); }
+
+/* The header bar is lowercase */
+.nav__links a, .nav__switch { text-transform: lowercase; }
+
+/* One space between the sections of a page */
+:root { --section: var(--sp-7); }
+.translator, .finder, .wotd-row, .pics, .page { padding-top: var(--section); padding-bottom: var(--section); }
+.translator { padding-bottom: 0; }
+
+/* No coloured boxes: notes, tags, examples, summaries and table heads are plain, on the page, with the one border */
+.idioms__item, .translator__down, .notice, .sense__example, .verbcard__forms > div {
+  border: 2px solid var(--line); background: var(--bg); color: var(--text);
+}
+.chip, a.chip, .chip--es, .chip--warn { border: 2px solid var(--line); background: var(--bg); color: var(--muted); }
+a.chip { color: var(--brand); }
+.sense__num { background: var(--bg); border: 2px solid var(--line); color: var(--brand); }
+table.conj thead th, table.conj tbody th, table.md-table thead th { background: var(--bg); }
+table.conj tbody tr:hover td { background: var(--bg); }
+.msg--user .msg__who, .msg--bot .msg__who { border: 2px solid var(--line); background: var(--bg); color: var(--brand); }
+.msg--user .msg__body { border-color: var(--line); background: var(--bg); }
+.msg__body code, .msg__body pre { background: var(--bg); border: 2px solid var(--line); }
+.finder__form input, .search__field, .composer { background: var(--bg); }
+
+/* The verb being conjugated is blue */
+.verbcard h2 { color: var(--brand); }
+
+/* Sections coloured by their picture (the search by its panorama, the word of the day by its picture) */
+.tinted { background: color-mix(in srgb, var(--tint, var(--bg)) 16%, var(--bg)); }
+.pics__title { color: var(--brand); }
+
+/* Pictures set into the content: between the conjugation tables, beside a dictionary entry */
+.inline-pic { display: block; width: 100%; height: auto; aspect-ratio: 21 / 7; object-fit: cover; margin: 0 0 var(--section); border-radius: var(--radius); }
+.with-aside { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--sp-6); align-items: start; }
+.aside-pics { display: grid; gap: var(--sp-4); position: sticky; top: calc(var(--nav-h) + var(--sp-5)); }
+.aside-pics:empty { display: none; }
+.aside-pics__img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); }
+.dict__results { margin-top: var(--sp-6); }
+.with-aside:has(.aside-pics:empty) { grid-template-columns: 1fr; }
+/* staggered rows hold as many pictures as the section has */
+.pics--stagger .pics__grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; }
+@media (max-width: 760px) {
+  .with-aside { grid-template-columns: 1fr; }
+  .aside-pics { position: static; grid-template-columns: 1fr 1fr; }
+  .aside-pics__img { aspect-ratio: 1 / 1; }
+  .inline-pic { aspect-ratio: 16 / 9; }
+  .pics--stagger .pics__grid { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+}
+
+/* ---- Tilde: the whole window for the game ---------------------------------------------------------- */
+/* The header becomes a sidebar, opened by the menu button (a second press closes it) */
+.drawer-toggle, .nav__suffix { display: none; }
+html.is-tilde .drawer-toggle {
+  display: inline-grid; place-items: center; position: fixed; z-index: 60; top: var(--sp-4); left: var(--margin);
+  width: 44px; height: 44px; border: 2px solid var(--line); border-radius: var(--radius-sm); background: var(--bg); color: var(--text); cursor: pointer;
+}
+html.is-tilde .drawer-toggle:hover { border-color: var(--brand); color: var(--brand); }
+html.is-tilde .nav {
+  position: fixed; z-index: 70; top: 0; bottom: 0; left: 0; width: min(300px, 86vw); overflow-y: auto;
+  border-bottom: 0; border-right: 2px solid var(--line); transform: translateX(-102%); transition: transform 0.2s ease;
+}
+html.is-tilde.menu-open .nav { transform: none; }
+html.is-tilde .nav__inner { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: var(--sp-6); max-width: none; min-height: 100%; padding: var(--sp-6) var(--sp-5); }
+html.is-tilde .nav__suffix { display: inline; font-family: var(--display); font-weight: 700; font-size: 30px; color: var(--muted); }
+html.is-tilde .nav__right { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-5); width: 100%; }
+html.is-tilde .nav__links { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-4); padding: 0; overflow: visible; }
+html.is-tilde .nav__links a { font-size: var(--t-body); }
+html.is-tilde .nav__switch, html.is-tilde .nav__end { order: 0; margin: 0; }
+@media (prefers-reduced-motion: reduce) { html.is-tilde .nav { transition: none; } }
+
+/* The game in the middle at the largest size the window allows; Tilde's own things on either side */
+main[data-page="tilde"] .page { padding-top: var(--sp-5); padding-bottom: var(--sp-5); }
+main[data-page="tilde"] .tilde { max-width: none; }
+.tilde__layout { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--sp-6); align-items: start; }
+.tilde__side { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-3); padding-top: var(--sp-7); }
+.tilde__side:last-child { align-items: stretch; }
+.tilde__meta { margin: 0; font-size: var(--t-small); font-weight: 800; color: var(--muted); }
+.tilde__play { --tile: clamp(40px, calc((100svh - 400px) / 6), 88px); }
+.tilde__board { max-width: none; width: calc(var(--size) * var(--tile) + (var(--size) - 1) * var(--sp-2)); }
+.tilde__board .tile { font-size: calc(var(--tile) * 0.5); }
+.keys { max-width: none; width: clamp(320px, calc(var(--tile) * 7), 620px); }
+.key { height: clamp(44px, calc(var(--tile) * 0.72), 60px); }
+/* the ending */
+.tilde__end { width: min(520px, calc(100vw - 2 * var(--margin))); padding: var(--sp-6); border: 2px solid var(--line); border-radius: var(--radius); background: var(--bg); color: var(--text); }
+.tilde__end::backdrop { background: color-mix(in srgb, var(--text) 40%, transparent); }
+@media (max-width: 960px) {
+  .tilde__layout { grid-template-columns: 1fr; gap: var(--sp-4); }
+  .tilde__side { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; padding-top: 0; }
+  .tilde__side:first-child { order: 0; }
+  .tilde__layout > .tilde__play { order: 1; justify-self: center; }
+  .tilde__side:last-child { order: 2; }
+  .tilde__play { --tile: clamp(40px, calc((100svh - 380px) / 6), 64px); }
+}
+html.is-tilde main[data-page="tilde"] .page { padding-top: calc(var(--sp-4) + 44px + var(--sp-4)); }
+@media (min-width: 961px) { html.is-tilde main[data-page="tilde"] .page { padding-top: var(--sp-5); } }
+
+/* The logo: the globe is the o of profe */
+.nav__o { display: inline-block; width: 0.62em; height: 0.62em; margin: 0 0.03em; vertical-align: -0.02em; }
+.nav__logo { display: none; }
+/* The language being studied is marked in blue, not underlined */
+.langbox.is-active .langbox__name { text-decoration: none; color: var(--brand); }
+
+/* The translator keeps the page's section spacing below it; its picture ends a step below the right pane */
+.translator { padding-bottom: var(--section); }
+.translator.has-pic .trio { padding-bottom: var(--sp-6); }
+.translator__pic { height: calc(100% - var(--sp-7) - var(--section)); }
+@media (max-width: 760px) { .translator.has-pic .trio { padding-bottom: 0; } .translator__pic { height: auto; } }
+
+/* Tilde's numbers: plain, the bars in the brand colour */
+.tilde__side .tilde__card { padding: 0; border: 0; }
+.tilde__fill { background: var(--brand); color: #fff; }
+.tilde__bar.is-today .tilde__fill { background: var(--brand); }
+
+/* The globe as the o, at the height of the letters */
+.nav__o { width: 0.74em; height: 0.74em; margin: 0 0.02em; vertical-align: -0.1em; }
+
+/* The opening message's questions wrap in a row */
+.msg__body .suggestions { flex-direction: row; flex-wrap: wrap; align-items: center; }

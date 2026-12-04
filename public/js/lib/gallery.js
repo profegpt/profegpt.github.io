@@ -83,6 +83,11 @@ export function sections(lang, path) {
   });
 }
 
+/** Pictures set into a page's own content (between conjugation tables, beside a dictionary entry). */
+export function inline(lang, path, className, sizes = '(max-width: 760px) 100vw, 50vw') {
+  return (PLAN[lang]?.inline?.[path] || []).map((name) => picture(lang, name, { className, sizes }));
+}
+
 /** The landmark, painted, for the language page. */
 export function landmark(lang, className) {
   return picture(lang, 'landmark', { className, sizes: '(max-width: 760px) 50vw, 25vw' });

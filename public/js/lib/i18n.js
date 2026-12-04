@@ -249,6 +249,7 @@ const SPANISH = {
       'Respuestas del conjugador, el diccionario, el traductor y las fichas de gramática, sin ninguna IA',
       'Answers from the conjugator, the dictionary, the translator and the grammar notes, with no AI'),
     failed: two('No pude responder: {error}', "I couldn't answer: {error}"),
+    welcome: two('Hola. Puedo conjugar cualquier verbo, explicar palabras y aclarar dudas de gramática. Puedes empezar por una de estas preguntas.', 'Hello. I can conjugate any verb, explain words and clear up grammar questions. You can start with one of these.'),
     starters: two(
       'ser y estar|conjuga tener en subjuntivo|qué significa sobremesa|qué es «dijeron»|cómo se dice "I am tired" en español',
       'ser y estar|conjuga tener en subjuntivo|qué significa sobremesa|qué es «dijeron»|cómo se dice "I am tired" en español',
@@ -301,6 +302,7 @@ const SPANISH = {
     lookUp: two('Ver en el diccionario', 'See it in the dictionary'),
     conjugate: two('Conjuga {verb}', 'Conjugate {verb}'),
     share: two('Comparte', 'Share'),
+    result: two('Ver el resultado', 'See the result'),
     copied: two('Copiado', 'Copied'),
     copyFailed: two('No se pudo copiar', 'Could not copy'),
     tomorrow: two('Mañana hay otra.', 'There is another tomorrow.'),
@@ -327,9 +329,6 @@ const SPANISH = {
     howKeys: two(
       'Las vocales con tilde tienen su propia fila en el teclado de la pantalla. En un teclado sin tildes, escribe la vocal y luego un apóstrofo: a y \' dan á, u y " dan ü, n y ~ dan ñ.',
       'The accented vowels have a row of their own on the on-screen keyboard. On a keyboard without them, type the vowel and then an apostrophe: a then \' gives á, u then " gives ü, n then ~ gives ñ.'),
-    howHint: two(
-      'La pista enseña una frase escrita por alguien con la palabra tapada, y su traducción. Quien la usa lleva una bombilla en el resultado.',
-      'The hint shows a sentence someone wrote, with the word blanked out, and its translation. Using it puts a light bulb in your result.'),
     howShare: two(
       'Al compartir el resultado, cada casilla sale del color de su letra, igual que en el tablero.',
       'A shared result shows each square in the colour of its letter, as on the board.'),
@@ -560,6 +559,7 @@ const FRENCH = {
       'Réponses du conjugueur, du dictionnaire, du traducteur et des fiches de grammaire, sans aucune IA',
       'Answers from the conjugator, the dictionary, the translator and the grammar notes, with no AI'),
     failed: deux('Je n’ai pas pu répondre : {error}', "I couldn't answer: {error}"),
+    welcome: deux('Bonjour. Je peux conjuguer n’importe quel verbe, expliquer des mots et répondre aux questions de grammaire. Vous pouvez commencer par l’une de ces questions.', 'Hello. I can conjugate any verb, explain words and clear up grammar questions. You can start with one of these.'),
     starters: deux(
       'être et avoir|conjugue prendre au subjonctif|que veut dire flâner|c’est quoi « vinrent »|comment dit-on "I am tired" en français',
       'être et avoir|conjugue prendre au subjonctif|que veut dire flâner|c’est quoi « vinrent »|comment dit-on "I am tired" en français',
@@ -771,6 +771,7 @@ const ITALIAN = {
       'Risposte dal coniugatore, dal dizionario, dal traduttore e dalle schede di grammatica, senza alcuna IA',
       'Answers from the conjugator, the dictionary, the translator and the grammar notes, with no AI'),
     failed: due('Non sono riuscito a rispondere: {error}', "I couldn't answer: {error}"),
+    welcome: due('Ciao. Posso coniugare qualsiasi verbo, spiegare parole e chiarire dubbi di grammatica. Puoi cominciare da una di queste domande.', 'Hello. I can conjugate any verb, explain words and clear up grammar questions. You can start with one of these.'),
     starters: due(
       'essere e avere|coniuga andare al congiuntivo|cosa vuol dire magari|che forma è «andarono»|come si dice "I\'m tired" in italiano',
       'essere e avere|coniuga andare al congiuntivo|cosa vuol dire magari|che forma è «andarono»|come si dice "I\'m tired" in italiano',
@@ -983,6 +984,7 @@ const PORTUGUESE = {
       'Respostas do conjugador, do dicionário, do tradutor e das notas de gramática, sem qualquer IA',
       'Answers from the conjugator, the dictionary, the translator and the grammar notes, with no AI'),
     failed: dois('Não consegui responder: {error}', "I couldn't answer: {error}"),
+    welcome: dois('Olá. Posso conjugar qualquer verbo, explicar palavras e esclarecer dúvidas de gramática. Pode começar por uma destas perguntas.', 'Hello. I can conjugate any verb, explain words and clear up grammar questions. You can start with one of these.'),
     starters: dois(
       'ser e estar|conjuga fazer no conjuntivo|o que significa saudade|que forma é «fizeram»|como se diz "I\'m tired" em português',
       'ser e estar|conjuga fazer no conjuntivo|o que significa saudade|que forma é «fizeram»|como se diz "I\'m tired" em português',
@@ -1195,6 +1197,7 @@ const GERMAN = {
       'Antworten aus dem Konjugator, dem Wörterbuch, dem Übersetzer und den Grammatiknotizen, ganz ohne KI',
       'Answers from the conjugator, the dictionary, the translator and the grammar notes, with no AI'),
     failed: zwei('Ich konnte nicht antworten: {error}', "I couldn't answer: {error}"),
+    welcome: zwei('Hallo. Ich kann jedes Verb konjugieren, Wörter erklären und Grammatikfragen beantworten. Du kannst mit einer dieser Fragen anfangen.', 'Hello. I can conjugate any verb, explain words and clear up grammar questions. You can start with one of these.'),
     starters: zwei(
       'sein und haben|konjugiere gehen im Konjunktiv|was bedeutet Fernweh|welche Form ist „ging“|wie sagt man "I\'m tired" auf Deutsch',
       'sein und haben|konjugiere gehen im Konjunktiv|was bedeutet Fernweh|welche Form ist „ging“|wie sagt man "I\'m tired" auf Deutsch',
@@ -1407,6 +1410,7 @@ const DUTCH = {
       'Antwoorden uit de vervoeger, het woordenboek, de vertaler en de grammaticanotities, zonder enige AI',
       'Answers from the conjugator, the dictionary, the translator and the grammar notes, with no AI'),
     failed: twee('Ik kon geen antwoord geven: {error}', "I couldn't answer: {error}"),
+    welcome: twee('Hallo. Ik kan elk werkwoord vervoegen, woorden uitleggen en grammaticavragen beantwoorden. Je kunt met een van deze vragen beginnen.', 'Hello. I can conjugate any verb, explain words and clear up grammar questions. You can start with one of these.'),
     starters: twee(
       'de of het|vervoeg gaan in de verleden tijd|wat betekent gezellig|welke vorm is «ging»|hoe zeg je "I\'m tired" in het Nederlands',
       'de of het|vervoeg gaan in de verleden tijd|wat betekent gezellig|welke vorm is «ging»|hoe zeg je "I\'m tired" in het Nederlands',

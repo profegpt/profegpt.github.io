@@ -41,10 +41,11 @@ export function renderTranslatorPage(main) {
   const finder = buildFinder();
 
   // The page opens on the translator; the dictionary search and the word of the day follow.
-  const word = el('section', { class: 'wotd-row shell' },
-    el('div', { class: 'wotd-split' },
+  // The word of the day beside its picture, on a band of that picture's colour.
+  const word = placedTint(el('section', { class: 'wotd-row tinted' },
+    el('div', { class: 'shell wotd-split' },
       wordCard(studyLang()),
-      placed(studyLang(), 'word', { className: 'wotd-split__pic', sizes: '(max-width: 760px) 100vw, 40vw' })));
+      placed(studyLang(), 'word', { className: 'wotd-split__pic', sizes: '(max-width: 760px) 100vw, 40vw' }))), studyLang(), 'word');
 
   // Half the translator stands on a picture of the country.
   const behind = placed(studyLang(), 'translator', { className: 'translator__pic', sizes: '50vw' });
@@ -82,13 +83,14 @@ function buildFinder() {
     openDictionary(input.value);
   });
 
-  return el('section', { class: 'finder', id: 'buscador' },
+  // Find a word, on a band of its panorama's colour.
+  return placedTint(el('section', { class: 'finder tinted', id: 'buscador' },
     el('div', { class: 'shell' },
       el('div', { class: 'finder__grid' },
         el('h2', {}, t('finder.title')),
         el('div', {},
           form)),
-      placed(studyLang(), 'finder', { className: 'finder__pic', sizes: '(max-width: 1200px) 100vw, 1100px' })));
+      placed(studyLang(), 'finder', { className: 'finder__pic', sizes: '(max-width: 1200px) 100vw, 1100px' }))), studyLang(), 'finder');
 }
 
 function buildTranslator(root) {
@@ -349,7 +351,7 @@ function buildTranslator(root) {
     counter.textContent = `${input.value.length} / ${MAX_CHARS}`;
 
     swap.classList.toggle('is-turning');
-    input.focus();
+    input.focus({ preventScroll: true });
 
     if (input.value.trim()) translate();
     else { clearAnswer(); status.textContent = t('translator.ready'); }

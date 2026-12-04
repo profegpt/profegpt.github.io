@@ -16,7 +16,7 @@ export const PLAN = {
  "es": {
   "translator": "sevilla",
   "finder": "alhambra",
-  "word": "paella",
+  "word": "madrid",
   "pages": {
    "/": [
     {
@@ -27,7 +27,7 @@ export const PLAN = {
       "segovia",
       "cuenca",
       "ronda",
-      "madrid"
+      "santiago"
      ]
     }
    ],
@@ -36,6 +36,7 @@ export const PLAN = {
      "title": "a la mesa",
      "layout": "stagger",
      "photos": [
+      "paella",
       "tapas",
       "churros",
       "jamon",
@@ -67,20 +68,16 @@ export const PLAN = {
       "semana"
      ]
     }
+   ]
+  },
+  "inline": {
+   "/conjugacion": [
+    "valencia",
+    "cordoba"
    ],
-   "/tilde": [
-    {
-     "title": "arquitectura",
-     "layout": "grid",
-     "photos": [
-      "landmark",
-      "valencia",
-      "bilbao",
-      "cordoba",
-      "guell",
-      "santiago"
-     ]
-    }
+   "/diccionario": [
+    "guell",
+    "bilbao"
    ]
   }
  },

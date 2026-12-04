@@ -1,3 +1,4 @@
+import { inline } from '../lib/gallery.js';
 import { el, icon, ICONS, clear, getJson } from '../lib/dom.js';
 import { lang, t } from '../lib/i18n.js';
 import { studyLang } from '../lib/study.js';
@@ -258,8 +259,9 @@ export function renderDictionary(main) {
   main.append(el('div', { class: 'page shell' },
     el('div', { class: 'page__head' },
       el('h1', {}, t('nav.dictionary'))),
-    form,
-    el('div', { style: { marginTop: '34px' } }, results),
+    el('div', { class: 'with-aside' },
+      el('div', {}, form, el('div', { class: 'dict__results' }, results)),
+      el('aside', { class: 'aside-pics' }, ...inline(studyLang(), '/diccionario', 'aside-pics__img', '30vw'))),
   ));
 
   async function search(rawWord) {
@@ -290,7 +292,7 @@ export function renderDictionary(main) {
 
   const initial = new URLSearchParams(window.location.search).get('q');
   if (initial) search(initial);
-  else input.focus();
+  else input.focus({ preventScroll: true });
 
   return null;
 }

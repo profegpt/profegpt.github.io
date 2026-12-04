@@ -56,11 +56,14 @@
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
 
+  <!-- On Tilde the header folds away into a sidebar; this opens and closes it -->
+  <button class="drawer-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menú"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
   <header class="nav" id="nav">
     <div class="nav__inner shell">
-      <a class="nav__brand" href="/es" data-link>
-        <img class="nav__logo" src="/assets/art/logo.svg" alt="" width="40" height="40" />
-        <span class="nav__wordmark">profe</span>
+      <a class="nav__brand" href="/es" data-link aria-label="profe">
+        <!-- The globe is the o of profe -->
+        <span class="nav__wordmark" aria-hidden="true">pr<img class="nav__o" src="/assets/art/logo.svg" alt="" width="40" height="40" />fe</span>
+        <span class="nav__suffix">tilde</span>
       </a>
 
       <div class="nav__right">

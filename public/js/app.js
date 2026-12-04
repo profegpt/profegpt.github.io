@@ -12,7 +12,7 @@ import { t } from './lib/i18n.js';
 import {
   DEFAULT_STUDY, page, pageOf, setStudyLang, studyFromPath, studyLang,
 } from './lib/study.js';
-import { BASE, withBase, withoutBase } from './lib/site.js';
+import { withBase, withoutBase } from './lib/site.js';
 
 /**
  * Every language has the same four pages, under its own prefix: /es/chat,
@@ -39,6 +39,10 @@ const HOME = { path: '/', nav: null, render: renderHome, home: true };
 
 const main = document.getElementById('main');
 
+// Every page opens at the very top: the browser does not restore an old scroll position.
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.scrollTo(0, 0);
+
 mountSettings(document.querySelector('.nav__end'));
 
 /**
@@ -46,7 +50,8 @@ mountSettings(document.querySelector('.nav__end'));
  * Apps Script build, a local server — so a reader always has the real URL to
  * bookmark or pass on. The address is its own label in every language.
  */
-const WEBSITE = 'https://profegpt.github.io';
+// The address people are given for the site, shown in the footer as plain text.
+const SITE_NAME = 'profegpt.web.app';
 
 const NAV_KEYS = {
   traductor: 'translator',
@@ -75,28 +80,24 @@ function paintChrome() {
   document.documentElement.classList.toggle('is-home', onHome);
   for (const link of document.querySelectorAll('[data-nav]')) {
     const path = NAV_PATHS[link.dataset.nav];
-    if (path === 'languages') link.href = withBase('/idiomas');
-    else link.href = path.startsWith('/#') ? `${page()}${path.slice(1)}` : page(path);
+    if (path === 'languages') link.dataset.href = withBase('/idiomas');
+    else link.dataset.href = path.startsWith('/#') ? `${page()}${path.slice(1)}` : page(path);
+    link.removeAttribute('href');
     link.textContent = t(`nav.${NAV_KEYS[link.dataset.nav]}`);
   }
   const brand = document.querySelector('.nav__brand');
   // Home is the Spanish front page.
-  brand.href = page('/', DEFAULT_STUDY);
+  brand.dataset.href = page('/', DEFAULT_STUDY);
+  brand.removeAttribute('href');
   brand.title = t('home.back');
   document.querySelector('.skip-link').textContent = t('meta.skip');
+  // The footer: "profe por yc" on one side; the site's address and the credits on the other.
+  const brandLine = document.querySelector('.footer__brand');
+  clear(brandLine);
+  brandLine.append('profe ', Object.assign(document.createElement('span'), { className: 'footer__by', textContent: t('meta.copyright') }));
   const footer = document.querySelector('.footer__text');
   clear(footer);
-  // The dictionary's credit is a footnote on the dictionary page, where the
-  // definitions are, rather than a line on every page of the site.
-  if (`${window.location.origin}${BASE}` !== WEBSITE) {
-    footer.appendChild(Object.assign(document.createElement('a'), {
-      className: 'footer__site', href: WEBSITE, target: '_blank', rel: 'noopener', textContent: WEBSITE.replace(/^https:\/\//, ''),
-    }));
-  }
-  footer.appendChild(Object.assign(document.createElement('span'), {
-    className: 'footer__legal',
-    textContent: t('meta.copyright'),
-  }));
+  footer.appendChild(Object.assign(document.createElement('span'), { className: 'footer__site', textContent: SITE_NAME }));
   footer.appendChild(Object.assign(document.createElement('a'), {
     className: 'footer__credits', href: page('/creditos'), textContent: t('nav.credits'),
   }));
@@ -162,6 +163,9 @@ async function navigate() {
     clear(main);
     // Each page is drawn with its own picture, chosen in CSS off this.
     main.dataset.page = route.home ? 'home' : route.nav;
+    // Tilde takes the whole window: its header becomes a sidebar behind the menu button.
+    document.documentElement.classList.toggle('is-tilde', route.nav === 'tilde');
+    closeDrawer();
     document.title = route.home || route.path === '/'
       ? t('meta.home')
       : `Profe: ${t(`nav.${NAV_KEYS[route.nav]}`)}`;
@@ -177,14 +181,28 @@ async function navigate() {
   if (hash) requestAnimationFrame(() => scrollToHash(hash));
 }
 
-function onClick(event) {
-  const link = event.target.closest('a[data-link]');
-  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+// How many pages this visit has moved through inside the site, so "back" never leaves it.
+let depth = 0;
 
-  const url = new URL(link.href, window.location.origin);
+/** Where an internal link goes. Links keep their address in data-href, not href, so hovering never shows a URL. */
+function target(link) {
+  return new URL(link.dataset.href || link.getAttribute('href') || '/', window.location.origin);
+}
+
+function follow(link) {
+  closeDrawer();
+  const url = target(link);
   if (url.origin !== window.location.origin) return;
 
-  event.preventDefault();
+  // A menu item for the page already open goes back to the page before it (it toggles).
+  const here = url.pathname === window.location.pathname && url.search === window.location.search;
+  if (here && link.dataset.nav && !url.hash) {
+    if (depth > 0) { depth -= 1; history.back(); } else {
+      history.pushState({}, '', page('/', DEFAULT_STUDY));
+      navigate();
+    }
+    return;
+  }
 
   const samePage = url.pathname === window.location.pathname;
   if (samePage && url.hash) {
@@ -197,20 +215,72 @@ function onClick(event) {
     return;
   }
 
+  depth += 1;
   history.pushState({}, '', url.pathname + url.search + url.hash);
   navigate();
+}
+
+function onClick(event) {
+  const link = event.target.closest('a[data-link]');
+  if (!link || event.button !== 0) return;
+  event.preventDefault();
+  follow(link);
+}
+
+/** Enter on a focused internal link follows it, as it would on a normal link. */
+function onLinkKey(event) {
+  if (event.key !== 'Enter') return;
+  const link = event.target.closest?.('a[data-link]');
+  if (!link) return;
+  event.preventDefault();
+  follow(link);
+}
+
+/**
+ * Every internal link moves its address from href to data-href: a link with an
+ * href shows its URL in the corner of the window on hover, and these are the
+ * site's buttons. They stay links to assistive technology and to the keyboard.
+ */
+function hideAddresses(root) {
+  for (const link of root.querySelectorAll('a[data-link][href]')) {
+    link.dataset.href = link.getAttribute('href');
+    link.removeAttribute('href');
+    link.setAttribute('role', 'link');
+    link.tabIndex = 0;
+  }
 }
 
 /** Views call this to move between pages from code. */
 export function go(to) {
   const url = new URL(to, window.location.origin);
+  depth += 1;
   history.pushState({}, '', url.pathname + url.search + url.hash);
   navigate();
 }
 
 
 document.addEventListener('click', onClick);
-window.addEventListener('popstate', () => navigate());
+window.addEventListener('popstate', () => { depth = Math.max(0, depth - 1); navigate(); });
+document.addEventListener('keydown', onLinkKey);
+
+// The sidebar on Tilde: the menu button opens and closes it (a second press closes it), as do Escape and a click outside.
+function closeDrawer() {
+  document.documentElement.classList.remove('menu-open');
+  document.querySelector('.drawer-toggle')?.setAttribute('aria-expanded', 'false');
+}
+const drawerButton = document.querySelector('.drawer-toggle');
+drawerButton?.addEventListener('click', () => {
+  const open = !document.documentElement.classList.contains('menu-open');
+  document.documentElement.classList.toggle('menu-open', open);
+  drawerButton.setAttribute('aria-expanded', String(open));
+});
+document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeDrawer(); });
+document.addEventListener('click', (event) => {
+  if (!document.documentElement.classList.contains('menu-open')) return;
+  if (!event.target.closest('#nav, .drawer-toggle, .settings')) closeDrawer();
+});
+hideAddresses(document);
+new MutationObserver(() => hideAddresses(document)).observe(document.body, { childList: true, subtree: true });
 
 // A language change rebuilds the current view, since every string is baked in
 // at render time rather than bound. The home page is the exception: it repaints

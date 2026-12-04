@@ -63,10 +63,14 @@ export function renderChat(main) {
     }
   }
 
+  /** The opening message: what Profe can do, and a few questions to send with a click. */
   function greeting() {
-    return el('div', { class: 'empty chat__greeting' },
-      el('div', { class: 'starters', style: { justifyContent: 'center' } },
+    const body = bubble('bot');
+    body.append(
+      el('p', {}, t('chat.welcome')),
+      el('div', { class: 'suggestions' },
         ...t('chat.starters').split('|').map((starter) => el('button', {
+          class: 'suggestions__item',
           type: 'button',
           onclick: () => { input.value = starter; resize(); submit(); },
         }, starter))));
@@ -77,7 +81,7 @@ export function renderChat(main) {
     clear(log);
 
     if (!state.messages.length && !state.busy) {
-      log.appendChild(greeting());
+      greeting();
       return;
     }
 
@@ -128,7 +132,7 @@ export function renderChat(main) {
   paint(getState());
   resize();
 
-  input.focus();
+  input.focus({ preventScroll: true });
 
   // Deliberately does not abort the lookup: the answer finishes in the
   // background and is waiting when the visitor comes back.
