@@ -1600,3 +1600,28 @@ button svg, a svg, .key svg { display: block; flex: none; }
 .tilde__numbers dt { white-space: nowrap; }
 @media (max-width: 480px) { .tilde__numbers { grid-template-columns: repeat(2, max-content); column-gap: var(--sp-7); } }
 .snap { position: relative; }
+
+/* the settings button: the same grey as the other items in the header */
+.nav__settings { color: var(--text-faint); }
+.nav__settings:hover, .nav__settings[aria-expanded="true"] { color: var(--text-dim); }
+
+/* captions mode: a name under each picture's bottom left corner, set inside it by one tag's height and the gap */
+.captions { position: absolute; top: 0; left: 0; width: 0; height: 0; z-index: 40; pointer-events: none; }
+.captions__tag {
+  position: absolute; transform: translate(var(--sp-3), calc(-100% - var(--sp-3)));
+  padding: var(--sp-1) var(--sp-2); border-radius: var(--radius-xs); background: var(--bg); color: var(--text);
+  font-size: var(--t-small); font-weight: 700; white-space: nowrap;
+}
+.credits__heading { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+
+/* Hover, everywhere the same: whatever can be clicked turns blue (its text, icon and outline). Buttons already filled
+   with a colour (the primary button, chosen options, Tilde's coloured keys) keep their fill. Disabled things do not
+   react. One rule for the whole site, so no component's own hover can drift from it. */
+:is(a, button, [role="button"], summary, .key):hover:not(:disabled, [aria-disabled="true"], .btn--primary, .composer__send, .tabs > button.is-active, .settings__choice.is-active, .wotd-gallery__chip.is-active, .key--correct, .key--accent, .key--present, .key--absent, .skip-link) {
+  color: var(--brand) !important;
+  border-color: var(--brand) !important;
+}
+/* the swap arrows: half a turn on each swap, animated both ways */
+.swap svg { transform: rotate(calc(90deg + var(--turn, 0deg))); transition: transform 0.25s ease; }
+@media (max-width: 860px) { .swap svg { transform: rotate(var(--turn, 0deg)); } }
+@media (prefers-reduced-motion: reduce) { .swap svg { transition: none; } }

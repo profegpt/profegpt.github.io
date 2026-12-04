@@ -59,7 +59,9 @@ export function renderTranslatorPage(main) {
 function openDictionary(word) {
   const query = String(word || '').trim();
   if (!query) return;
-  history.pushState({}, '', `${page('/diccionario')}?q=${encodeURIComponent(query)}`);
+  // The entry carries its place in the visit's history, like every other the site adds (see app.js).
+  const at = Number.isInteger(history.state?.profe) ? history.state.profe : 0;
+  history.pushState({ profe: at + 1 }, '', `${page('/diccionario')}?q=${encodeURIComponent(query)}`);
   window.dispatchEvent(new PopStateEvent('popstate'));
 }
 
@@ -331,7 +333,11 @@ function buildTranslator(root) {
    */
   const scheduleTranslate = debounce(() => translate(), 900);
 
+  // The arrows turn half a turn on every swap, one way and then back, so flipping back is animated too.
+  let turns = 0;
   swap.addEventListener('click', () => {
+    turns += 1;
+    swap.style.setProperty('--turn', `${(turns % 2) * 180}deg`);
     scheduleTranslate.cancel();
     state.pending?.abort();
 

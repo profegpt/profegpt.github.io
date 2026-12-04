@@ -29,6 +29,56 @@ export function photoUrl(lang, name, small = false) {
   return OWN_FILES.test(window.location.hostname) ? withBase(`/assets/photos/${file}`) : CDN + file;
 }
 
+// A picture's name for captions mode: the caption before its comma, without its article, in lowercase
+// ("La Alhambra, Granada" gives "alhambra", "A Torre de Belém, Lisboa" gives "torre de belém").
+const ARTICLES = /^(?:el|la|los|las|un|una|le|les|l’|l'|il|lo|gli|i|der|die|das|de|het|een|o|a|os|as)\s+/i;
+export function shortName(caption) {
+  return String(caption).split(',')[0].trim().replace(ARTICLES, '').toLocaleLowerCase();
+}
+
+/*
+ * Captions mode, a hidden switch: tapping the Credits page's heading twice turns it on (and twice again, off). Each
+ * picture then wears its name in its bottom left corner. The tags live in one layer over the page, placed from each
+ * picture's position, so no picture's own layout changes.
+ */
+const CAPTIONS = 'profegpt:captions';
+export const captionsOn = () => { try { return localStorage.getItem(CAPTIONS) === '1'; } catch { return false; } };
+export function toggleCaptions() {
+  const on = !captionsOn();
+  try { if (on) localStorage.setItem(CAPTIONS, '1'); else localStorage.removeItem(CAPTIONS); } catch { /* this visit only */ }
+  placeCaptions();
+  return on;
+}
+let layer = null;
+let queued = false;
+function placeCaptions() {
+  queued = false;
+  if (!captionsOn()) { layer?.remove(); layer = null; return; }
+  if (!layer) { layer = el('div', { class: 'captions', 'aria-hidden': 'true' }); document.body.append(layer); }
+  const tags = [];
+  for (const img of document.querySelectorAll('img[data-name]')) {
+    const box = img.getBoundingClientRect();
+    if (!box.width || !box.height || img.closest('[hidden], dialog:not([open])')) continue;
+    if (img.closest('.translator')) continue; // the picture behind the translator is scenery: no name
+    const tag = el('span', { class: 'captions__tag' }, img.dataset.name);
+    tag.style.left = `${Math.round(box.left + window.scrollX)}px`;
+    tag.style.top = `${Math.round(box.bottom + window.scrollY)}px`;
+    tags.push(tag);
+  }
+  layer.replaceChildren(...tags);
+}
+const queueCaptions = () => { if (!queued) { queued = true; requestAnimationFrame(placeCaptions); } };
+if (typeof window !== 'undefined' && typeof MutationObserver !== 'undefined') {
+  new MutationObserver((records) => {
+    if (records.every((record) => layer && (record.target === layer || layer.contains(record.target)))) return;
+    queueCaptions();
+  }).observe(document.documentElement, { childList: true, subtree: true });
+  window.addEventListener('resize', queueCaptions);
+  window.addEventListener('load', queueCaptions, true);
+  document.addEventListener('load', queueCaptions, true);
+  queueCaptions();
+}
+
 const find = (lang, name) => PHOTOS[lang]?.find((photo) => photo.name === name) || null;
 
 /** A photograph as an <img>, both sizes offered, loaded when near. */
@@ -41,6 +91,7 @@ export function picture(lang, name, { className = '', sizes = '(max-width: 760px
     srcset: `${photoUrl(lang, name, true)} 600w, ${photoUrl(lang, name)} 1200w`,
     sizes,
     alt: photo.caption,
+    'data-name': shortName(photo.caption),
     width: photo.width,
     height: photo.height,
     loading: 'lazy',

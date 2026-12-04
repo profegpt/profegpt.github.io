@@ -183,8 +183,12 @@ async function navigate() {
   if (hash) requestAnimationFrame(() => scrollToHash(hash));
 }
 
-// How many pages this visit has moved through inside the site, so "back" never leaves it.
-let depth = 0;
+// Where this visit is in its own history: each entry the site adds carries its position (0 for the page the visit
+// landed on), so going back to the previous page never leaves the site, however fast the menu is clicked.
+const position = () => (Number.isInteger(history.state?.profe) ? history.state.profe : 0);
+if (!Number.isInteger(history.state?.profe)) history.replaceState({ ...(history.state || {}), profe: 0 }, '');
+let goingBack = false; // a back is on its way: the page has not changed yet, so further clicks wait for it
+const push = (address) => history.pushState({ profe: position() + 1 }, '', address);
 
 /** Where an internal link goes. Links keep their address in data-href, not href, so hovering never shows a URL. */
 function target(link) {
@@ -199,8 +203,9 @@ function follow(link) {
   // A menu item for the page already open goes back to the page before it (it toggles).
   const here = url.pathname === window.location.pathname && url.search === window.location.search;
   if (here && link.dataset.nav && !url.hash) {
-    if (depth > 0) { depth -= 1; history.back(); } else {
-      history.pushState({}, '', page('/', DEFAULT_STUDY));
+    if (goingBack) return;
+    if (position() > 0) { goingBack = true; history.back(); } else {
+      push(page('/', DEFAULT_STUDY));
       navigate();
     }
     return;
@@ -217,8 +222,8 @@ function follow(link) {
     return;
   }
 
-  depth += 1;
-  history.pushState({}, '', url.pathname + url.search + url.hash);
+  if (goingBack) return;
+  push(url.pathname + url.search + url.hash);
   navigate();
 }
 
@@ -255,14 +260,13 @@ function hideAddresses(root) {
 /** Views call this to move between pages from code. */
 export function go(to) {
   const url = new URL(to, window.location.origin);
-  depth += 1;
-  history.pushState({}, '', url.pathname + url.search + url.hash);
+  push(url.pathname + url.search + url.hash);
   navigate();
 }
 
 
 document.addEventListener('click', onClick);
-window.addEventListener('popstate', () => { depth = Math.max(0, depth - 1); navigate(); });
+window.addEventListener('popstate', () => { goingBack = false; navigate(); });
 document.addEventListener('keydown', onLinkKey);
 
 // The sidebar on Tilde: the menu button opens and closes it (a second press closes it), as do Escape and a click outside.
