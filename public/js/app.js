@@ -313,15 +313,13 @@ function snapIcons() {
   snapQueued = false;
   for (const button of document.querySelectorAll('button, a')) {
     if (!button.querySelector(':scope > svg') || button.textContent.trim()) continue;
-    if (!button.dataset.snap) {
-      if (getComputedStyle(button).position !== 'static') continue; // placed by the stylesheet on whole pixels already
-      button.dataset.snap = '1';
-      button.style.position = 'relative';
-    }
-    button.style.left = '0px';
-    button.style.top = '0px';
-    // The icon's own box is what the browser rounds, so it is the icon that is put on whole pixels (a button of
-    // fractional width, such as a keyboard key, has a fractional middle).
+    // Start clean every time: a button's placement can change with the page (the menu button is in the flow on
+    // most pages and fixed on Tilde's), so nothing is kept from an earlier page.
+    button.classList.remove('snap');
+    button.style.left = '';
+    button.style.top = '';
+    if (getComputedStyle(button).position !== 'static') continue; // placed by the stylesheet: left alone
+    button.classList.add('snap');
     const box = button.querySelector(':scope > svg').getBoundingClientRect();
     if (!box.width) continue;
     const dx = Math.round(box.left) - box.left;

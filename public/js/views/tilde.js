@@ -328,6 +328,7 @@ function play(root, { answers, lex }) {
 
   function paintStats() {
     const rate = stats.played ? Math.round((stats.won / stats.played) * 100) : 0;
+    const most = Math.max(1, ...stats.dist);
     const today = over() && won() && stats.last === number ? state.guesses.length : 0;
     statsBox.replaceChildren(
       el('h2', { class: 'tilde__card-title' }, t('tilde.stats')),
@@ -338,7 +339,7 @@ function play(root, { answers, lex }) {
       el('div', { class: 'tilde__dist' },
         ...stats.dist.map((count, i) => el('div', { class: `tilde__bar${today === i + 1 ? ' is-today' : ''}` },
           el('span', {}, String(i + 1)),
-          el('span', { class: 'tilde__count' }, String(count))))));
+          el('span', { class: 'tilde__fill', style: { width: `${Math.max(0, (count / most) * 100)}%` } }, String(count))))));
   }
 
   const sample = (letter, kind) => el('span', { class: `tile tile--sample tile--${kind}`, 'aria-hidden': 'true' }, letter);

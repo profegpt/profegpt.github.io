@@ -46,7 +46,7 @@ const SVG_NS = 'http:' + '/' + '/www.w3.org/2000/svg';
  * of its stroked parts (measured with getBBox). icon() centres the ink, not the nominal box, so every icon sits
  * exactly in the middle of its button at any size.
  */
-const BOXES = {"swap":{"fill":null,"stroke":[3.5,4,20.5,20]},"search":{"fill":null,"stroke":[3,3,21,21]},"copy":{"fill":null,"stroke":[3,3,19,21]},"send":{"fill":null,"stroke":[4,4,21,21]},"speaker":{"fill":[4,5.3,12,18.7],"stroke":[15.4,7,20.119,17]},"down":{"fill":null,"stroke":[6,5,18,19]},"bulb":{"fill":[5.53,2.6,18.47,17.1],"stroke":[9.6,20.4,14.4,20.4]},"info":{"fill":[2.5,2.5,21.5,21.5],"stroke":null},"close":{"fill":null,"stroke":[5,5,19,19]},"podium":{"fill":null,"stroke":[3,6,21,18]},"help":{"fill":null,"stroke":[8,4.479,16,19.6]},"backspace":{"fill":null,"stroke":[5,6,21,18]},"lock":{"fill":[4.6,10.2,19.4,20.8],"stroke":[8.4,4,15.6,10.2]},"unlock":{"fill":[4.6,10.2,19.4,20.8],"stroke":[8.4,4.038,15.3,10.2]},"sun":{"fill":[7.598,7.6,16.4,16.4],"stroke":[2.3,2.3,21.7,21.7]},"moon":{"fill":[3.083,3.5,20.5,20.917],"stroke":null},"gear":{"fill":null,"stroke":[2.64,2.64,21.36,21.36]}};
+const BOXES = {"swap":{"fill":null,"stroke":[3.5,4,20.5,20]},"search":{"fill":null,"stroke":[3,3,21,21]},"copy":{"fill":null,"stroke":[3,3,19,21]},"send":{"fill":null,"stroke":[4,4,21,21]},"speaker":{"fill":[4,5.3,12,18.7],"stroke":[15.4,7,20.119,17]},"down":{"fill":null,"stroke":[6,5,18,19]},"bulb":{"fill":[5.53,2.6,18.47,17.1],"stroke":[9.6,20.4,14.4,20.4]},"info":{"fill":[2.5,2.5,21.5,21.5],"stroke":null},"close":{"fill":null,"stroke":[5,5,19,19]},"podium":{"fill":null,"stroke":[3,6,21,18]},"help":{"fill":null,"stroke":[8,4.479,16,19.6]},"backspace":{"fill":null,"stroke":[5,6,21,18]},"lock":{"fill":[4.6,10.2,19.4,20.8],"stroke":[8.4,4,15.6,10.2]},"unlock":{"fill":[4.6,10.2,19.4,20.8],"stroke":[8.4,4.038,15.3,10.2]},"sun":{"fill":[7.598,7.6,16.4,16.4],"stroke":[2.3,2.3,21.7,21.7]},"moon":{"fill":[3.083,3.5,20.5,20.917],"stroke":null},"gear":{"fill":null,"stroke":[2.54,2.18,21.46,21.82]}};
 
 function centred(shape, size) {
   const name = Object.keys(ICONS).find((key) => ICONS[key] === shape);
@@ -147,8 +147,8 @@ export const ICONS = {
   // One filled crescent, cut by a second circle rather than stroked.
   moon: [{ d: 'M20.5 14.6A8.9 8.9 0 0 1 9.4 3.5a8.9 8.9 0 1 0 11.1 11.1z', fill: true }],
 
-  // The settings gear: eight teeth round a ring, computed to be exactly symmetric about the centre (12, 12).
-  gear: 'M10.07 5.27L10.35 2.64L13.65 2.64L13.93 5.27A7 7 0 0 1 15.39 5.88L17.45 4.22L19.78 6.55L18.12 8.61A7 7 0 0 1 18.73 10.07L21.36 10.35L21.36 13.65L18.73 13.93A7 7 0 0 1 18.12 15.39L19.78 17.45L17.45 19.78L15.39 18.12A7 7 0 0 1 13.93 18.73L13.65 21.36L10.35 21.36L10.07 18.73A7 7 0 0 1 8.61 18.12L6.55 19.78L4.22 17.45L5.88 15.39A7 7 0 0 1 5.27 13.93L2.64 13.65L2.64 10.35L5.27 10.07A7 7 0 0 1 5.88 8.61L4.22 6.55L6.55 4.22L8.61 5.88A7 7 0 0 1 10.07 5.27ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+  // The settings gear: six broad teeth round a ring (eight crowd shut at button size with a 2px line), computed to be exactly symmetric about the centre (12, 12).
+  gear: 'M9.89 5.11L10.09 2.18L13.91 2.18L14.11 5.11A7.2 7.2 0 0 1 16.91 6.73L19.55 5.44L21.46 8.74L19.02 10.38A7.2 7.2 0 0 1 19.02 13.62L21.46 15.26L19.55 18.56L16.91 17.27A7.2 7.2 0 0 1 14.11 18.89L13.91 21.82L10.09 21.82L9.89 18.89A7.2 7.2 0 0 1 7.09 17.27L4.45 18.56L2.54 15.26L4.98 13.62A7.2 7.2 0 0 1 4.98 10.38L2.54 8.74L4.45 5.44L7.09 6.73A7.2 7.2 0 0 1 9.89 5.11ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z',
 };
 
 export function debounce(fn, wait) {

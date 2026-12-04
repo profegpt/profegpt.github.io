@@ -23,7 +23,7 @@ export function mountSettings(holder) {
     type: 'button',
     'aria-haspopup': 'true',
     'aria-expanded': 'false',
-  }, icon(ICONS.gear, { size: 18 }));
+  }, icon(ICONS.gear, { size: 20 }));
 
   let panel = null;
 
