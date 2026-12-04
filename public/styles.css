@@ -1273,7 +1273,6 @@ h1, h2, h3, .section__title, .mood__title { text-transform: lowercase; }
 .key--absent, .key--absent:hover { background: var(--grey); border-color: var(--grey); color: #fff; }
 
 /* ---- Pictures (DESIGN.md: spread over the site, coloured by their section) ---------------------- */
-body { overflow-x: hidden; }
 .langbox__art { display: block; width: 100%; height: auto; aspect-ratio: 7 / 6; object-fit: cover; border-radius: var(--radius); background: var(--panel-soft); }
 
 /* The translator: a picture fills the right half, from the middle of the page to its edge */
