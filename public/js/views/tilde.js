@@ -286,18 +286,22 @@ function play(root, { answers, lex }) {
   document.addEventListener('keydown', onKey);
 
 
+  // A popup opens with the popup itself holding focus (the browser would otherwise put it on the ×, a preselected
+  // button). Only the dialog box is focused, never a button inside it.
+  const show = (popup) => { popup.showModal(); popup.focus({ preventScroll: true }); };
+
   // --- the end -------------------------------------------------------------
 
   // The ending opens in a popup over the board; the button on the side opens it again.
   const ending = el('dialog', { class: 'tilde__end', 'aria-label': t('tilde.title') });
   ending.addEventListener('click', (event) => { if (event.target === ending) ending.close(); });
-  const reopen = el('button', { class: 'btn tilde__reopen', type: 'button', hidden: true, onclick: () => ending.showModal() }, t('tilde.result'));
+  const reopen = el('button', { class: 'btn tilde__reopen', type: 'button', hidden: true, onclick: () => show(ending) }, t('tilde.result'));
   function finish({ open = true } = {}) {
-    const close = el('button', { class: 'tilde__info-close', type: 'button', 'aria-label': t('tilde.close'), onclick: () => ending.close() }, '×');
+    const close = el('button', { class: 'tilde__info-close', type: 'button', 'aria-label': t('tilde.close'), onclick: () => ending.close() }, icon(ICONS.close, { size: 24 }));
     ending.replaceChildren(close, result());
     reopen.hidden = false;
     paintStats();
-    if (open && !ending.open) { count('g'); ending.showModal(); }
+    if (open && !ending.open) { count('g'); show(ending); }
   }
 
   function result() {
@@ -339,7 +343,6 @@ function play(root, { answers, lex }) {
 
   function paintStats() {
     const rate = stats.played ? Math.round((stats.won / stats.played) * 100) : 0;
-    const most = Math.max(1, ...stats.dist);
     const today = over() && won() && stats.last === number ? state.guesses.length : 0;
     statsBox.replaceChildren(
       el('h2', { class: 'tilde__card-title' }, t('tilde.stats')),
@@ -350,11 +353,11 @@ function play(root, { answers, lex }) {
       el('div', { class: 'tilde__dist' },
         ...stats.dist.map((count, i) => el('div', { class: `tilde__bar${today === i + 1 ? ' is-today' : ''}` },
           el('span', {}, String(i + 1)),
-          el('span', { class: 'tilde__fill', style: { width: `${Math.max(8, (count / most) * 100)}%` } }, String(count))))));
+          el('span', { class: 'tilde__count' }, String(count))))));
   }
 
   const sample = (letter, kind) => el('span', { class: `tile tile--sample tile--${kind}`, 'aria-hidden': 'true' }, letter);
-  const closeInfo = el('button', { class: 'tilde__info-close', type: 'button', 'aria-label': t('tilde.close') }, '×');
+  const closeInfo = el('button', { class: 'tilde__info-close', type: 'button', 'aria-label': t('tilde.close') }, icon(ICONS.close, { size: 24 }));
   const info = el('dialog', { class: 'tilde__info', 'aria-labelledby': 'tilde-info-title' },
     closeInfo,
     el('h2', { class: 'tilde__card-title', id: 'tilde-info-title' }, t('tilde.colours')),
@@ -375,15 +378,17 @@ function play(root, { answers, lex }) {
   const drawn = (d) => icon(d, { size: 20 });
   const help = el('button', {
     class: 'tilde__tool tilde__help', type: 'button', 'aria-label': t('tilde.colours'), title: t('tilde.colours'),
-    onclick: () => info.showModal(),
+    onclick: () => show(info),
   }, drawn('M8 8.5a4 4 0 1 1 5.7 3.6c-1.1.5-1.7 1.4-1.7 2.6v.8M12 19.5v.1'));
-  const closeStats = el('button', { class: 'tilde__info-close', type: 'button', 'aria-label': t('tilde.close') }, '×');
+  const closeStats = el('button', { class: 'tilde__info-close', type: 'button', 'aria-label': t('tilde.close') }, icon(ICONS.close, { size: 24 }));
   const statsDialog = el('dialog', { class: 'tilde__info tilde__statsdlg', 'aria-label': t('tilde.stats') }, closeStats, statsBox);
   closeStats.addEventListener('click', () => statsDialog.close());
+  // Each popup opens with itself focused, so its × is never preselected.
+  for (const popup of [ending, info, statsDialog]) popup.setAttribute('tabindex', '-1');
   statsDialog.addEventListener('click', (event) => { if (event.target === statsDialog) statsDialog.close(); });
   const statsButton = el('button', {
     class: 'tilde__tool tilde__statsbtn', type: 'button', 'aria-label': t('tilde.stats'), title: t('tilde.stats'),
-    onclick: () => statsDialog.showModal(),
+    onclick: () => show(statsDialog),
   }, drawn('M3 21h18M4 21v-7h5v7M9.5 21V7h5v14M15 21V11h5v10'));
   // The game in the middle, as large as the window allows; what belongs to Tilde on either side.
   const left = el('aside', { class: 'tilde__side' },

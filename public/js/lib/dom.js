@@ -99,6 +99,8 @@ export const ICONS = {
     { d: 'M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19Zm-1.25 4.6h2.5v2.5h-2.5Zm0 4.1h2.5v6.7h-2.5Z', fill: true, evenodd: true },
   ],
   // Tilde's delete key: a tag pointing left, with a cross in it.
+  // A × whose ink runs edge to edge of its 24px box (with round caps), so it lines up with a padding exactly.
+  close: 'M5 5l14 14M19 5L5 19',
   backspace: 'M9 6h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-4-6 4-6Zm3.5 3.5 5 5m0-5-5 5',
 
   // Solid bodies with a stroked shackle: an all-outline padlock turns to mush
