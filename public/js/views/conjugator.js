@@ -341,7 +341,7 @@ export function renderConjugator(main) {
     const button = el('button', {
       type: 'button',
       role: 'tab',
-      onclick: () => { searchInput.value = ''; clear(suggestions); show(value, mode); },
+      onclick: () => { searchInput.value = ''; clear(suggestions); show(value, mode, { typed: false }); },
     }, className(mode, 'tab'));
     tabs.appendChild(button);
     return [mode, button];
@@ -421,7 +421,8 @@ export function renderConjugator(main) {
 
   // --- rendering -----------------------------------------------------------
 
-  async function show(rawVerb, mode = null) {
+  // typed: the verb came from the search box (typed, or a suggestion for what was typed), not from a verb-type option
+  async function show(rawVerb, mode = null, { typed = true } = {}) {
     const result = conjugate(rawVerb);
     if (!result.ok) {
       clear(results);
@@ -442,7 +443,8 @@ export function renderConjugator(main) {
     const url = new URL(window.location.href);
     url.searchParams.set('v', result.verb);
     history.replaceState(history.state, '', url.pathname + url.search);
-    remember('verb', result.verb);
+    // Remembered with how it was chosen: only a typed verb goes back into the search box on the way back.
+    remember('verb', { verb: result.verb, mode: mode ?? null, typed });
 
     // Drawn at once from the site's own conjugator: no waiting on any server.
     state.request += 1;
@@ -457,14 +459,21 @@ export function renderConjugator(main) {
     );
   }
 
-  // The verb asked for in the address, or else the last one looked at in this language this visit.
-  const requested = new URLSearchParams(window.location.search).get('v') || recall('verb');
-  if (requested) {
-    searchInput.value = requested;
-    count('c');
-    show(requested);
+  // The verb asked for in the address, or else the last one looked at in this language this visit. The search box gets
+  // it only when it was typed: a verb opened from the -ar, -er or -ir option comes back with that option chosen and an
+  // empty box.
+  const raw = recall('verb');
+  const kept = typeof raw === 'string' ? { verb: raw, mode: null, typed: true } : raw && typeof raw.verb === 'string' ? raw : null;
+  const fromAddress = new URLSearchParams(window.location.search).get('v');
+  if (fromAddress) {
+    const chosen = kept && !kept.typed && kept.verb === fromAddress;
+    if (!chosen) { searchInput.value = fromAddress; count('c'); }
+    show(fromAddress, chosen ? kept.mode : null, { typed: !chosen });
+  } else if (kept) {
+    if (kept.typed) searchInput.value = kept.verb;
+    show(kept.verb, kept.mode, { typed: kept.typed });
   } else {
-    show(firstValue, firstMode);
+    show(firstValue, firstMode, { typed: false });
   }
 
   return () => {

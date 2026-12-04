@@ -257,7 +257,7 @@ export function renderDictionary(main) {
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    search(input.value);
+    search(input.value, { typed: true });
   });
 
   main.append(el('div', { class: 'page shell' },
@@ -267,16 +267,18 @@ export function renderDictionary(main) {
     el('div', { class: 'dict__results' }, results),
   ));
 
-  async function search(rawWord) {
+  // typed: the word was typed into the box, not opened from a link or a button (a synonym, a suggestion)
+  async function search(rawWord, { typed = false } = {}) {
     const word = String(rawWord || '').trim();
     if (!word) return;
-    input.value = word;
+    // the box shows only what was typed: a word opened from a link or a button empties it, as the conjugator's options do
+    input.value = typed ? word : '';
 
     const url = new URL(window.location.href);
     url.searchParams.set('q', word);
     history.replaceState(history.state, '', url.pathname + url.search);
 
-    remember('word', word);
+    remember('word', { word, typed });
 
     const ticket = (state.request += 1);
     // A word already looked up this visit is shown at once, with no second trip to the server.
@@ -304,9 +306,14 @@ export function renderDictionary(main) {
   }
 
 
-  // The word asked for in the address, or else the last one looked up in this language this visit.
-  const initial = new URLSearchParams(window.location.search).get('q') || recall('word');
-  if (initial) search(initial);
+  // The word asked for in the address, or else the last one looked up in this language this visit; the box gets it only
+  // when it was typed.
+  const raw = recall('word');
+  const kept = typeof raw === 'string' ? { word: raw, typed: true } : raw && typeof raw.word === 'string' ? raw : null;
+  const fromAddress = new URLSearchParams(window.location.search).get('q');
+  const initial = fromAddress || kept?.word;
+  const typedBefore = !!(kept && kept.typed && kept.word === initial);
+  if (initial) search(initial, { typed: typedBefore });
   else input.focus({ preventScroll: true });
 
   return null;

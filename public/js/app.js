@@ -149,7 +149,9 @@ function scrollToHash(hash) {
   return true;
 }
 
-async function navigate() {
+// redraw: the same page drawn again (a change of interface language), not a move to another page, so an open sidebar
+// and its menu stay open
+async function navigate({ redraw = false } = {}) {
   const route = match();
   const { hash } = window.location;
 
@@ -167,7 +169,7 @@ async function navigate() {
     main.dataset.page = route.home ? 'home' : route.nav;
     // Tilde takes the whole window: its header becomes a sidebar behind the menu button.
     document.documentElement.classList.toggle('is-tilde', route.nav === 'tilde');
-    closeDrawer();
+    if (!redraw) closeDrawer();
     document.title = route.home || route.path === '/'
       ? t('meta.home')
       : `Profe: ${t(`nav.${NAV_KEYS[route.nav]}`)}`;
@@ -297,7 +299,7 @@ window.addEventListener('langchange', () => {
   paintChrome();
   if (onHome) return;
   currentKey = null;
-  navigate();
+  navigate({ redraw: true });
 });
 
 // A change of study language comes either from the address — in which case
