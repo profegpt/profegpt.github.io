@@ -55,6 +55,14 @@ export const PLAN = {
       "mallorca",
       "olivos"
      ]
+    },
+    {
+     "title": "arquitectura",
+     "layout": "pair",
+     "photos": [
+      "guell",
+      "bilbao"
+     ]
     }
    ],
    "/chat": [
@@ -74,10 +82,6 @@ export const PLAN = {
    "/conjugacion": [
     "valencia",
     "cordoba"
-   ],
-   "/diccionario": [
-    "guell",
-    "bilbao"
    ]
   }
  },

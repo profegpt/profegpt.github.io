@@ -95,10 +95,11 @@ function paintChrome() {
   // The footer: "profe por yc" on one side; the site's address and the credits on the other.
   const brandLine = document.querySelector('.footer__brand');
   clear(brandLine);
-  brandLine.append('profe ', Object.assign(document.createElement('span'), { className: 'footer__by', textContent: t('meta.copyright') }));
+  const name = Object.assign(document.createElement('span'), { className: 'footer__name' });
+  name.append('profe ', Object.assign(document.createElement('span'), { className: 'footer__by', textContent: t('meta.copyright') }));
+  brandLine.append(name, Object.assign(document.createElement('span'), { className: 'footer__site', textContent: SITE_NAME }));
   const footer = document.querySelector('.footer__text');
   clear(footer);
-  footer.appendChild(Object.assign(document.createElement('span'), { className: 'footer__site', textContent: SITE_NAME }));
   footer.appendChild(Object.assign(document.createElement('a'), {
     className: 'footer__credits', href: page('/creditos'), textContent: t('nav.credits'),
   }));

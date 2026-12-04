@@ -46,7 +46,7 @@ export const PERSONS = ['io', 'tu', 'lui', 'noi', 'voi', 'loro'];
 export const PERSON_LABELS = {
   io: 'io',
   tu: 'tu',
-  lui: 'lui / lei',
+  lui: 'lui/lei',
   noi: 'noi',
   voi: 'voi',
   loro: 'loro',

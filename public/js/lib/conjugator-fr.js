@@ -37,12 +37,12 @@ export const PERSONS = ['je', 'tu', 'il', 'nous', 'vous', 'ils'];
  * both je and il — so the pronoun is part of the label rather than optional.
  */
 export const PERSON_LABELS = {
-  je: "je / j'",
+  je: "je/j'",
   tu: 'tu',
-  il: 'il / elle / on',
+  il: 'il/elle/on',
   nous: 'nous',
   vous: 'vous',
-  ils: 'ils / elles',
+  ils: 'ils/elles',
 };
 
 export const IMPERATIVE_PERSONS = ['tu', 'nous', 'vous'];

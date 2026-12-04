@@ -53,10 +53,10 @@ export const PERSONS = ['ich', 'du', 'er', 'wir', 'ihr', 'sie'];
 export const PERSON_LABELS = {
   ich: 'ich',
   du: 'du',
-  er: 'er / sie / es',
+  er: 'er/sie/es',
   wir: 'wir',
   ihr: 'ihr',
-  sie: 'sie / Sie',
+  sie: 'sie/Sie',
 };
 
 /** du, the hortative wir, ihr, and the polite Sie. */

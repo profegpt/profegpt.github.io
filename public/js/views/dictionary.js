@@ -1,5 +1,4 @@
 import { count } from '../lib/usage.js';
-import { inline } from '../lib/gallery.js';
 import { el, icon, ICONS, clear, getJson } from '../lib/dom.js';
 import { lang, t } from '../lib/i18n.js';
 import { studyLang } from '../lib/study.js';
@@ -246,7 +245,7 @@ export function renderDictionary(main) {
 
   const results = el('div', {});
 
-  const form = el('form', { class: 'search', style: { maxWidth: '560px' } },
+  const form = el('form', { class: 'search' },
     el('div', { class: 'search__field' },
       icon(ICONS.search, { size: 15 }),
       input,
@@ -260,9 +259,8 @@ export function renderDictionary(main) {
   main.append(el('div', { class: 'page shell' },
     el('div', { class: 'page__head' },
       el('h1', {}, t('nav.dictionary'))),
-    el('div', { class: 'with-aside' },
-      el('div', {}, form, el('div', { class: 'dict__results' }, results)),
-      el('aside', { class: 'aside-pics' }, ...inline(studyLang(), '/diccionario', 'aside-pics__img', '30vw'))),
+    form,
+    el('div', { class: 'dict__results' }, results),
   ));
 
   async function search(rawWord) {

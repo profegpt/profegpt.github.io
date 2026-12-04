@@ -22,7 +22,8 @@ export function renderChat(main) {
 
   // --- painting ------------------------------------------------------------
 
-  const scrollDown = () => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+  // Keep the newest message and the box to type in on screen: never the page's end, where its pictures are.
+  const scrollDown = () => composer.scrollIntoView({ block: 'end', behavior: 'smooth' });
 
   function bubble(role) {
     const body = el('div', { class: 'msg__body' });
@@ -107,7 +108,7 @@ export function renderChat(main) {
   function onChange(state) {
     paint(state);
     resize();
-    scrollDown();
+    if (state.messages.length) scrollDown();
   }
 
   // --- wiring --------------------------------------------------------------

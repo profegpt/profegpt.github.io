@@ -436,31 +436,36 @@ export function renderConjugator(main) {
       button.classList.toggle('is-active', tabMode === state.mode && MODEL_VERBS[tabMode].verb === result.verb);
     }
 
-    paint(result);
-
     // Keep the URL on the verb being shown, so the page can be linked to,
     // refreshed and shared — which is what the chat's "full table" link needs.
     const url = new URL(window.location.href);
     url.searchParams.set('v', result.verb);
     history.replaceState({}, '', url.pathname + url.search);
 
-    if (!engine().authoritative) return;
-
-    // RAE's own table is authoritative when it has one; merge it in on arrival.
+    // Drawn once. Where the RAE has its own table (Spanish), wait a moment for it, so the definition and the
+    // voseo form are there from the start instead of appearing a second later; if it is slow, the local table
+    // is drawn and nothing changes after.
     const ticket = (state.request += 1);
+    if (!engine().authoritative) { paint(result); return; }
+    clear(results);
+    results.appendChild(el('div', { class: 'empty' }, el('span', { class: 'spinner' })));
+    let rae = null;
     try {
-      const rae = await getJson(`/api/verbs/conjugations?verb=${encodeURIComponent(result.verb)}`);
-      if (ticket !== state.request) return;
-      paint({
-        ...result,
-        table: merge(result.table, rae.table, PERSONS),
-        source: 'rae',
-        definition: rae.definition,
-        voseo: rae.table.indicativo.presente?.voseo,
-      });
+      rae = await Promise.race([
+        getJson(`/api/verbs/conjugations?verb=${encodeURIComponent(result.verb)}`),
+        new Promise((resolve) => { setTimeout(() => resolve(null), 2500); }),
+      ]);
     } catch {
-      /* offline, rate-limited, or not in the DLE — the local table stands. */
+      /* offline, rate-limited, or not in the DLE: the local table stands. */
     }
+    if (ticket !== state.request) return;
+    paint(rae?.table ? {
+      ...result,
+      table: merge(result.table, rae.table, PERSONS),
+      source: 'rae',
+      definition: rae.definition,
+      voseo: rae.table.indicativo.presente?.voseo,
+    } : result);
   }
 
   function paint(result) {

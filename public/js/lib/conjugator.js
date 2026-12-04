@@ -21,10 +21,10 @@ export const PERSONS = ['yo', 'tu', 'el', 'nosotros', 'vosotros', 'ellos'];
 export const PERSON_LABELS = {
   yo: 'yo',
   tu: 'tú',
-  el: 'él / ella / usted',
-  nosotros: 'nosotros / nosotras',
-  vosotros: 'vosotros / vosotras',
-  ellos: 'ellos / ellas / ustedes',
+  el: 'él/ella/ud.',
+  nosotros: 'nosotros/as',
+  vosotros: 'vosotros/as',
+  ellos: 'ellos/ellas/uds.',
 };
 
 const VOWELS = 'aeiouáéíóú';

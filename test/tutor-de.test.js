@@ -311,7 +311,7 @@ results.push(de('konjugiere haben im Konjunktiv II, du').then((result) => {
   ok('"Konjunktiv II" with du', /\*\*hättest\*\*/.test(text(result.blocks)), text(result.blocks).slice(0, 160));
 }));
 results.push(de('konjugiere geben im Präsens, er').then((result) => {
-  ok('er is the third person', /\*\*gibt\*\*: er \/ sie \/ es/.test(text(result.blocks)), text(result.blocks).slice(0, 160));
+  ok('er is the third person', /\*\*gibt\*\*: er\/sie\/es/.test(text(result.blocks)), text(result.blocks).slice(0, 160));
 }));
 results.push(de('konjugiere aufstehen im Perfekt, ich').then((result) => {
   ok('a separable verb gives its single compound form', /\*\*bin aufgestanden\*\*/.test(text(result.blocks)), text(result.blocks).slice(0, 160));

@@ -170,7 +170,7 @@ results.push(pt('conjuga fazer no conjuntivo').then((result) => {
 results.push(pt('que forma é «fizeram»').then((result) => {
   const body = text(result.blocks);
   ok('starter: "que forma é «fizeram»" is fazer', /fazer/.test(body), body.slice(0, 160));
-  ok('and says eles, pretérito perfeito', /eles \/ elas \/ vocês, pretérito perfeito de \*fazer\*/.test(body), body.slice(0, 200));
+  ok('and says eles, pretérito perfeito', /eles\/elas\/vocês, pretérito perfeito de \*fazer\*/.test(body), body.slice(0, 200));
 }));
 
 // --- the headline names the conjugation --------------------------------------

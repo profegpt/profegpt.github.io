@@ -53,10 +53,10 @@ export const PERSONS = ['eu', 'tu', 'ele', 'nos', 'vos', 'eles'];
 export const PERSON_LABELS = {
   eu: 'eu',
   tu: 'tu',
-  ele: 'ele / ela / você',
+  ele: 'ele/ela/você',
   nos: 'nós',
   vos: 'vós',
-  eles: 'eles / elas / vocês',
+  eles: 'eles/elas/vocês',
 };
 
 /**

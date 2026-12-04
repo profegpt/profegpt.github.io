@@ -1467,3 +1467,59 @@ html.is-tilde main[data-page="tilde"] .page { padding-top: calc(var(--sp-4) + 44
 
 /* The opening message's questions wrap in a row */
 .msg__body .suggestions { flex-direction: row; flex-wrap: wrap; align-items: center; }
+
+/* Conjugation: every label lowercase (German keeps its capitals, which carry meaning: Sie), person headings on one
+   line, no rule between a tense's name and its forms; the search runs to the far side */
+main[data-page="conjugacion"] { text-transform: lowercase; }
+html[data-study="de"] main[data-page="conjugacion"] { text-transform: none; }
+table.conj thead th { white-space: nowrap; }
+table.conj tbody th { border-right: 0; }
+.search { max-width: none; flex: 1 1 280px; }
+
+/* ---- Adjustments (owner, 2026-12-04) ---------------------------------------------------------------- */
+/* The translator's picture starts halfway through the swap button */
+.translator__pic { left: calc(50% - var(--sp-6) / 2); width: calc(50% + var(--sp-6) / 2 - var(--margin)); }
+/* No coloured bands behind the search and the word of the day: their headings take their picture's colour */
+.finder.tinted, .wotd-row.tinted { background: none; }
+.finder.tinted h2, .wotd-row.tinted .wotd__word { color: color-mix(in srgb, var(--tint, var(--brand)) 72%, var(--text)); }
+/* Footer: "profe por yc" over the address on one side, the credits alone on the other, lowercase */
+.footer__brand { display: grid; gap: var(--sp-1); }
+.footer__name { font-family: var(--display); font-weight: 700; color: var(--brand); }
+.footer__site { font-family: var(--sans); font-size: var(--t-small); font-weight: 700; color: var(--muted); }
+.footer__credits { text-transform: lowercase; }
+/* Tilde: the menu and the rules buttons sit as far from the top as from the side */
+html.is-tilde .drawer-toggle { top: var(--margin); left: var(--margin); }
+.tilde__help { display: none; }
+html.is-tilde .tilde__help {
+  display: inline-grid; place-items: center; position: fixed; z-index: 60; top: var(--margin); left: calc(var(--margin) + 44px + var(--sp-2));
+  width: 44px; height: 44px; border: 2px solid var(--line); border-radius: 50%; background: var(--bg); color: var(--text);
+  font-family: var(--display); font-weight: 700; font-size: var(--t-body); cursor: pointer;
+}
+html.is-tilde .tilde__help:hover { border-color: var(--brand); color: var(--brand); }
+main[data-page="tilde"] .page { padding-top: var(--margin); padding-bottom: var(--margin); }
+.tilde__layout { align-items: center; min-height: calc(100svh - 2 * var(--margin)); }
+.tilde__side { padding-top: 0; }
+.tilde__name { margin: 0; font-family: var(--display); font-weight: 700; font-size: var(--t-title); line-height: 1; color: var(--brand); }
+.tilde__play { align-items: center; justify-content: center; }
+/* the × sits inside its square */
+.tilde__info-close {
+  position: absolute; top: var(--sp-4); right: var(--sp-4); display: grid; place-items: center;
+  width: 36px; height: 36px; padding: 0; border: 2px solid var(--line); border-radius: var(--radius-sm); background: var(--bg);
+  color: var(--text); font-size: var(--t-body); line-height: 1; cursor: pointer;
+}
+.tilde__info-close:hover { border-color: var(--brand); color: var(--brand); }
+.tilde__end, .tilde__info { position: fixed; }
+/* sidebar: switch language and settings on one line */
+html.is-tilde .nav__right { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: center; column-gap: var(--sp-3); row-gap: var(--sp-5); }
+html.is-tilde .nav__links { grid-column: 1 / -1; }
+@media (max-width: 960px) {
+  .tilde__layout { min-height: 0; padding-top: calc(44px + var(--sp-4)); }
+  .tilde__side:first-child { flex-direction: column; gap: var(--sp-1); }
+}
+/* the menu button stays above the open sidebar (a second press closes it); the sidebar starts below it */
+html.is-tilde .drawer-toggle { z-index: 80; }
+html.is-tilde .nav__inner { padding-top: calc(var(--margin) + 44px + var(--sp-5)); padding-left: var(--margin); }
+/* tiles fit the width as well as the height of the window */
+.tilde__play { --tile: min(clamp(40px, calc((100svh - 400px) / 6), 88px), calc((100vw - 2 * var(--margin) - (var(--size) - 1) * var(--sp-2)) / var(--size))); }
+.keys { width: min(clamp(320px, calc(var(--tile, 64px) * 7), 620px), calc(100vw - 2 * var(--margin))); }
+@media (max-width: 960px) { .tilde__play { --tile: min(clamp(36px, calc((100svh - 420px) / 6), 64px), calc((100vw - 2 * var(--margin) - (var(--size) - 1) * var(--sp-2)) / var(--size))); } }

@@ -54,8 +54,8 @@ export const PERSONS = ['ik', 'jij', 'hij', 'wij', 'jullie', 'zij'];
  */
 export const PERSON_LABELS = {
   ik: 'ik',
-  jij: 'jij / u',
-  hij: 'hij / zij / het',
+  jij: 'jij/u',
+  hij: 'hij/zij/het',
   wij: 'wij',
   jullie: 'jullie',
   zij: 'zij',

@@ -370,20 +370,21 @@ function play(root, { answers, lex }) {
 
   // --- put together ----------------------------------------------------------
 
+  // The rules: a question mark in a circle, beside the menu button.
   const help = el('button', {
-    class: 'btn btn--sm tilde__help', type: 'button', title: t('tilde.colours'),
+    class: 'tilde__help', type: 'button', 'aria-label': t('tilde.colours'), title: t('tilde.colours'),
     onclick: () => info.showModal(),
-  }, icon(ICONS.info, { size: 16 }), t('tilde.info'));
+  }, '?');
   // The game in the middle, as large as the window allows; what belongs to Tilde on either side.
   const left = el('aside', { class: 'tilde__side' },
+    el('h2', { class: 'tilde__name' }, 'tilde'),
     el('p', { class: 'tilde__meta' }, t('tilde.number', { n: number })),
-    el('p', { class: 'tilde__meta' }, t('tilde.letters', { n: size })),
-    help, reopen);
+    reopen);
   const right = el('aside', { class: 'tilde__side' }, statsBox);
 
   root.append(
     el('div', { class: 'tilde__layout' }, left, el('div', { class: 'tilde__play' }, board, message, keyboard), right),
-    info, ending);
+    info, ending, help);
 
   state.guesses.forEach((guess, r) => paintRow(r, guess));
   paintTyping();
