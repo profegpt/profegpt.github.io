@@ -973,18 +973,6 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
 .tile--accent { background: var(--blue); border-color: var(--blue); }
 .tile--present { background: var(--gold); border-color: var(--gold); }
 .tile--absent { background: var(--grey); border-color: var(--grey); }
-/* The accent state carries a mark of its own as well as its colour, so it
-   never depends on telling blue from anything else. */
-.tile--accent::after {
-  content: '´';
-  position: absolute;
-  top: 1px;
-  right: var(--sp-2);
-  font-family: var(--sans);
-  font-size: 0.62em;
-  font-weight: 900;
-  line-height: 1;
-}
 
 /* A row turns over once, quickly, tile after tile, when it is scored. */
 .tile--flip { animation: tile-flip 0.22s ease-out both; }
