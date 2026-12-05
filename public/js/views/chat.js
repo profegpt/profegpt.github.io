@@ -108,7 +108,7 @@ export function renderChat(main) {
    * the question that got that answer, and takes a note if the student wants to add one.
    */
   function reportButton(message) {
-    const button = el('button', { class: 'btn btn--sm msg__report', type: 'button', disabled: Boolean(message.reported) },
+    const button = el('button', { class: 'btn btn--sm btn--primary msg__report', type: 'button', disabled: Boolean(message.reported) },
       message.reported ? t('report.sent') : t('report.button'));
     button.addEventListener('click', async () => {
       const sent = await confirmReport({

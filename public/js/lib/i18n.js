@@ -1477,7 +1477,7 @@ export const STRINGS = {
  * every side.
  */
 const REPORT_EN = {
-  link: 'report',
+  link: 'Report',
   button: 'Report',
   title: 'Report this translation',
   chatTitle: 'Report a question Profe could not answer',
@@ -1492,12 +1492,12 @@ const REPORT_EN = {
   failed: 'The report could not be sent. Try again in a moment.',
 };
 const REPORT = {
-  es: { link: 'reportar', button: 'Reportar', title: 'Reportar esta traducción', chatTitle: 'Reportar una pregunta que Profe no supo responder', question: 'Tu pregunta', when: 'Fecha', site: 'Sitio', note: 'Nota (opcional)', notePlaceholder: '¿Qué respuesta esperabas?', send: 'Enviar', cancel: 'Cancelar', sent: 'Enviado', failed: 'No se pudo enviar el reporte. Inténtalo de nuevo en un momento.' },
-  fr: { link: 'signaler', button: 'Signaler', title: 'Signaler cette traduction', chatTitle: 'Signaler une question à laquelle Profe n’a pas su répondre', question: 'Ta question', when: 'Date', site: 'Site', note: 'Note (facultative)', notePlaceholder: 'Quelle réponse attendais-tu ?', send: 'Envoyer', cancel: 'Annuler', sent: 'Envoyé', failed: 'Le signalement n’a pas pu être envoyé. Réessaie dans un instant.' },
-  it: { link: 'segnala', button: 'Segnala', title: 'Segnala questa traduzione', chatTitle: 'Segnala una domanda a cui Profe non ha saputo rispondere', question: 'La tua domanda', when: 'Data', site: 'Sito', note: 'Nota (facoltativa)', notePlaceholder: 'Che risposta ti aspettavi?', send: 'Invia', cancel: 'Annulla', sent: 'Inviata', failed: 'Non è stato possibile inviare la segnalazione. Riprova tra un momento.' },
-  de: { link: 'melden', button: 'Melden', title: 'Diese Übersetzung melden', chatTitle: 'Eine Frage melden, die Profe nicht beantworten konnte', question: 'Deine Frage', when: 'Datum', site: 'Seite', note: 'Notiz (freiwillig)', notePlaceholder: 'Welche Antwort hast du erwartet?', send: 'Senden', cancel: 'Abbrechen', sent: 'Gesendet', failed: 'Die Meldung konnte nicht gesendet werden. Versuch es gleich noch einmal.' },
-  nl: { link: 'melden', button: 'Melden', title: 'Deze vertaling melden', chatTitle: 'Een vraag melden die Profe niet kon beantwoorden', question: 'Je vraag', when: 'Datum', site: 'Site', note: 'Notitie (optioneel)', notePlaceholder: 'Welk antwoord verwachtte je?', send: 'Versturen', cancel: 'Annuleren', sent: 'Verstuurd', failed: 'De melding kon niet worden verstuurd. Probeer het zo nog eens.' },
-  pt: { link: 'reportar', button: 'Reportar', title: 'Reportar esta tradução', chatTitle: 'Reportar uma pergunta que o Profe não soube responder', question: 'A tua pergunta', when: 'Data', site: 'Site', note: 'Nota (opcional)', notePlaceholder: 'Que resposta esperavas?', send: 'Enviar', cancel: 'Cancelar', sent: 'Enviado', failed: 'Não foi possível enviar o reporte. Tenta de novo daqui a pouco.' },
+  es: { link: 'Reportar', button: 'Reportar', title: 'Reportar esta traducción', chatTitle: 'Reportar una pregunta que Profe no supo responder', question: 'Tu pregunta', when: 'Fecha', site: 'Sitio', note: 'Nota (opcional)', notePlaceholder: '¿Qué respuesta esperabas?', send: 'Enviar', cancel: 'Cancelar', sent: 'Enviado', failed: 'No se pudo enviar el reporte. Inténtalo de nuevo en un momento.' },
+  fr: { link: 'Signaler', button: 'Signaler', title: 'Signaler cette traduction', chatTitle: 'Signaler une question à laquelle Profe n’a pas su répondre', question: 'Ta question', when: 'Date', site: 'Site', note: 'Note (facultative)', notePlaceholder: 'Quelle réponse attendais-tu ?', send: 'Envoyer', cancel: 'Annuler', sent: 'Envoyé', failed: 'Le signalement n’a pas pu être envoyé. Réessaie dans un instant.' },
+  it: { link: 'Segnala', button: 'Segnala', title: 'Segnala questa traduzione', chatTitle: 'Segnala una domanda a cui Profe non ha saputo rispondere', question: 'La tua domanda', when: 'Data', site: 'Sito', note: 'Nota (facoltativa)', notePlaceholder: 'Che risposta ti aspettavi?', send: 'Invia', cancel: 'Annulla', sent: 'Inviata', failed: 'Non è stato possibile inviare la segnalazione. Riprova tra un momento.' },
+  de: { link: 'Melden', button: 'Melden', title: 'Diese Übersetzung melden', chatTitle: 'Eine Frage melden, die Profe nicht beantworten konnte', question: 'Deine Frage', when: 'Datum', site: 'Seite', note: 'Notiz (freiwillig)', notePlaceholder: 'Welche Antwort hast du erwartet?', send: 'Senden', cancel: 'Abbrechen', sent: 'Gesendet', failed: 'Die Meldung konnte nicht gesendet werden. Versuch es gleich noch einmal.' },
+  nl: { link: 'Melden', button: 'Melden', title: 'Deze vertaling melden', chatTitle: 'Een vraag melden die Profe niet kon beantwoorden', question: 'Je vraag', when: 'Datum', site: 'Site', note: 'Notitie (optioneel)', notePlaceholder: 'Welk antwoord verwachtte je?', send: 'Versturen', cancel: 'Annuleren', sent: 'Verstuurd', failed: 'De melding kon niet worden verstuurd. Probeer het zo nog eens.' },
+  pt: { link: 'Reportar', button: 'Reportar', title: 'Reportar esta tradução', chatTitle: 'Reportar uma pergunta que o Profe não soube responder', question: 'A tua pergunta', when: 'Data', site: 'Site', note: 'Nota (opcional)', notePlaceholder: 'Que resposta esperavas?', send: 'Enviar', cancel: 'Cancelar', sent: 'Enviado', failed: 'Não foi possível enviar o reporte. Tenta de novo daqui a pouco.' },
 };
 for (const [code, table] of Object.entries(STRINGS)) {
   table.report = Object.fromEntries(Object.keys(REPORT_EN).map((key) => [key, { [code]: REPORT[code][key], en: REPORT_EN[key] }]));

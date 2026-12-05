@@ -1,7 +1,8 @@
 # Profe design tokens
 
-The stylesheet (`public/styles.css`) uses only these. The palette is due to be
-replaced (the current one is borrowed); everything else here is settled.
+The stylesheet (`public/styles.css`) uses only these, and all of them are
+settled, the palette included (Profe's own values, in the tokens at the top of
+the stylesheet).
 
 ## Type
 Two families: `--display` (Fredoka) for headings and the wordmark, `--sans`
