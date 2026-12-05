@@ -249,11 +249,12 @@ export function renderDictionary(main) {
 
   const results = el('div', {});
 
-  const form = el('form', { class: 'search' },
+  // the search bar, and its button beside it (not inside it)
+  const form = el('form', { class: 'search search--button' },
     el('div', { class: 'search__field' },
       icon(ICONS.search, { size: 16 }),
-      input,
-      el('button', { class: 'btn btn--primary btn--sm', type: 'submit' }, t('dictionary.button'))));
+      input),
+    el('button', { class: 'btn btn--primary', type: 'submit' }, t('dictionary.button')));
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
