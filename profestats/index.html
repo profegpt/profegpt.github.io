@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="google" content="notranslate" />
+  <title>Profe in numbers</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="favicon.svg" />
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Profe's tokens (DESIGN.md): three sizes, three text colours, one 2px border, the 4px spacing scale */
+    :root {
+      --brand: #4b9af3; --bar: #3c81db; --text: #4b4b4b; --muted: #8c8c8c; --line: #e5e5e5; --bg: #ffffff; --band: #f3f6fa;
+      --t-small: 15px; --t-body: 17px; --t-title: clamp(32px, 5vw, 48px);
+      --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
+      --radius-sm: 12px; --radius: 16px; --margin: clamp(24px, 4vw, 48px);
+      --display: 'Fredoka', 'Nunito', system-ui, sans-serif; --sans: 'Nunito', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: var(--t-body); font-weight: 600; }
+    .shell { max-width: calc(1080px + 2 * var(--margin)); margin: 0 auto; padding: 0 var(--margin); }
+    header.top { border-bottom: 2px solid var(--line); }
+    header.top .shell { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: 72px; }
+    .brand { font-family: var(--display); font-weight: 700; font-size: 30px; color: var(--brand); white-space: nowrap; }
+    .btn { white-space: nowrap; }
+    @media (max-width: 480px) { .brand { font-size: 24px; } .btn { padding: var(--sp-2) var(--sp-3); } }
+    .brand { display: inline-flex; align-items: baseline; gap: var(--sp-2); }
+    .brand__o { display: inline-block; width: 0.74em; height: 0.74em; margin: 0 0.02em; vertical-align: -0.1em; }
+    .brand__stats { padding: 0; border: 0; border-radius: 0; background: none; font-family: var(--display); font-weight: 700; font-size: inherit; color: var(--muted); cursor: pointer; }
+    .brand__stats:hover { color: var(--brand); }
+    h1, h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: var(--t-title); line-height: 1; color: var(--brand); text-transform: lowercase; }
+    section { padding: var(--sp-7) 0; }
+    .since { margin: var(--sp-3) 0 0; font-size: var(--t-small); color: var(--muted); }
+    .range { display: flex; gap: var(--sp-2); }
+    button { font: inherit; font-size: var(--t-small); font-weight: 800; cursor: pointer; border-radius: var(--radius-sm); }
+    .btn { padding: var(--sp-2) var(--sp-4); border: 2px solid var(--line); background: var(--bg); color: var(--text); }
+    .btn:hover { border-color: var(--brand); color: var(--brand); }
+    .btn[aria-pressed="true"] { border-color: var(--brand); background: var(--brand); color: #fff; }
+    /* the numbers: each one picks what the chart shows */
+    /* the numbers in one column; beside them a picture as tall as they are, from the heading to the last box */
+    .numbers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6); align-items: stretch; }
+    .numbers__pic { position: relative; margin: 0; min-height: 240px; }
+    .numbers__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius); }
+    @media (max-width: 760px) { .numbers { grid-template-columns: 1fr; } .numbers__pic { order: -1; } }
+    .tiles { display: grid; grid-template-columns: 1fr; gap: var(--sp-3); margin-top: var(--sp-5); }
+    .tile { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-3) var(--sp-4); border: 2px solid var(--line); background: var(--bg); text-align: left; color: var(--text); }
+    .tile span { order: -1; }
+    .tile:hover { border-color: var(--brand); }
+    .tile[aria-pressed="true"] { border-color: var(--brand); }
+    .tile b { font-family: var(--display); font-weight: 700; font-size: var(--t-title); line-height: 1; color: var(--text); }
+    .tile[aria-pressed="true"] b { color: var(--brand); }
+    .tile span { font-size: var(--t-small); color: var(--muted); }
+    .band { background: var(--band); }
+    .chart-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-4); flex-wrap: wrap; margin-bottom: var(--sp-5); }
+    .chart { position: relative; }
+    #svg { display: block; width: 100%; height: 300px; overflow: visible; }
+    .grid line { stroke: var(--line); stroke-width: 1; }
+    .axis text { fill: var(--muted); font-size: 13px; font-family: var(--sans); font-weight: 700; }
+    .bar { fill: var(--bar); }
+    .hit { fill: transparent; cursor: default; }
+    .hit:hover + .bar, .bar.is-hover { fill: var(--brand); }
+    .tip { position: absolute; pointer-events: none; padding: var(--sp-2) var(--sp-3); border: 2px solid var(--line); border-radius: var(--radius-sm); background: var(--bg); font-size: var(--t-small); color: var(--text); white-space: nowrap; transform: translate(-50%, -100%); }
+    .tip[hidden] { display: none; }
+    .tip span { color: var(--muted); }
+    details { margin-top: var(--sp-5); }
+    summary { cursor: pointer; font-size: var(--t-small); font-weight: 800; color: var(--brand); }
+    table { width: 100%; margin-top: var(--sp-4); border-collapse: collapse; font-size: var(--t-small); }
+    th, td { padding: var(--sp-2) var(--sp-3); border-bottom: 2px solid var(--line); text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    th { color: var(--muted); font-weight: 800; }
+    .empty { color: var(--muted); }
+    /* reports: a list, one report a row, each with what was sent */
+    .reports[hidden], .lock[hidden] { display: none; }
+    .reportlist { display: grid; margin: var(--sp-5) 0 0; padding: 0; list-style: none; border-top: 2px solid var(--line); }
+    .report { display: grid; gap: var(--sp-3); padding: var(--sp-5) 0; border-bottom: 2px solid var(--line); }
+    .report__meta { display: flex; flex-wrap: wrap; gap: var(--sp-4); font-size: var(--t-small); color: var(--muted); }
+    .report__pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-5); }
+    @media (max-width: 760px) { .report__pair { grid-template-columns: 1fr; gap: var(--sp-3); } }
+    .report dt { font-size: var(--t-small); color: var(--muted); }
+    .report dd { margin: var(--sp-1) 0 0; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+    .report dl { margin: 0; }
+    /* the lock: a page of its own, nine squares and nothing else */
+    .lock { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; background: var(--bg); }
+    .lock__close { position: fixed; z-index: 11; top: var(--margin); right: var(--margin); width: 24px; height: 24px; padding: 0; border: 0; background: none; color: var(--muted); }
+    .lock__close svg { display: block; width: 24px; height: 24px; }
+    .lock__close:hover { color: var(--brand); }
+    .lock__grid { display: grid; grid-template-columns: repeat(3, 72px); gap: var(--sp-5); }
+    .lock__grid button { width: 72px; height: 72px; padding: 0; border: 2px solid var(--line); background: var(--bg); }
+    .lock__grid button:hover { border-color: var(--brand); }
+    .lock__grid button.is-on { border-color: var(--brand); background: var(--brand); }
+    .lock__grid.is-wrong button { border-color: var(--muted); }
+    footer { border-top: 2px solid var(--line); }
+    footer .shell { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); justify-content: space-between; padding-top: var(--sp-5); padding-bottom: var(--sp-5); font-size: var(--t-small); color: var(--muted); }
+    footer b { color: var(--brand); font-family: var(--display); }
+  </style>
+</head>
+<body>
+  <header class="top"><div class="shell"><span class="brand"><span class="brand__word" aria-label="profe">pr<img class="brand__o" src="globe.svg" alt="" width="40" height="40" />fe</span> <button class="brand__stats" id="stats" type="button">stats</button></span>
+    <div class="range" role="group" aria-label="Range">
+      <button class="btn" type="button" data-days="7">7d</button>
+      <button class="btn" type="button" data-days="30" aria-pressed="true">30d</button>
+      <button class="btn" type="button" data-days="0">all</button>
+    </div></div></header>
+
+  <main>
+    <section><div class="shell numbers">
+      <div class="numbers__list">
+        <h1>profe in numbers</h1>
+        <p class="since" id="since"></p>
+        <div class="tiles" id="tiles"></div>
+      </div>
+      <figure class="numbers__pic"><img src="sevilla.webp" alt="Plaza de España, Sevilla" width="1200" height="800" /></figure>
+    </div></section>
+
+    <section class="band"><div class="shell">
+      <div class="chart-head"><h2 id="chart-title">visits</h2><p class="since" id="chart-sum"></p></div>
+      <div class="chart" id="chart"><svg id="svg" role="img" aria-labelledby="chart-title"></svg><div class="tip" id="tip" hidden></div></div>
+      <details><summary>table</summary><table id="table"></table></details>
+    </div></section>
+
+    <section class="reports" id="reports" hidden><div class="shell">
+      <div class="chart-head"><h2>reports</h2>
+        <div class="range" role="group" aria-label="Kind of report">
+          <button class="btn" type="button" data-kind="translation" aria-pressed="true">translations</button>
+          <button class="btn" type="button" data-kind="chat">questions</button>
+        </div></div>
+      <p class="since" id="reports-sum"></p>
+      <ol class="reportlist" id="reportlist"></ol>
+    </div></section>
+  </main>
+
+  <div class="lock" id="lock" hidden role="dialog" aria-label="Unlock reports">
+    <button class="lock__close" id="lock-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <div class="lock__grid" id="lock-grid"></div>
+  </div>
+
+  <footer><div class="shell"><span><b>profe</b> por yc</span><span>photo: Plaza de España, Sevilla, by kallerna, CC BY-SA 4.0</span></div></footer>
+
+  <script>
+  /* Reads the counts Profe writes (public/js/lib/usage.js): /visits/profegpt/<UTC day>/<key> in Departed's Realtime
+     Database, public to read. Days before 2026 are tests and are skipped. */
+  (function () {
+    const URL_DATA = 'https://departed-rooms-6e8e1e-default-rtdb.firebaseio.com/visits/profegpt.json';
+    const METRICS = [
+      ['v', 'visits'], ['u', 'browsers a day'], ['t', 'translations'], ['d', 'dictionary lookups'],
+      ['c', 'conjugations'], ['m', 'chat messages'], ['g', 'tilde games'],
+    ];
+    let data = {}, days = 30, metric = 'v';
+    const $ = (id) => document.getElementById(id);
+    const fmt = (n) => n.toLocaleString('en-US');
+    const iso = (d) => d.toISOString().slice(0, 10);
+
+    function series() {
+      const today = new Date();
+      const known = Object.keys(data).filter((d) => d >= '2026-01-01').sort();
+      const first = known[0] || iso(today);
+      const start = days ? new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate() - days + 1)) : new Date(first + 'T00:00:00Z');
+      const out = [];
+      for (let d = start; iso(d) <= iso(today); d = new Date(d.getTime() + 864e5)) out.push(iso(d));
+      return { list: out, first: known[0] };
+    }
+    const sum = (list, key) => list.reduce((n, day) => n + ((data[day] || {})[key] || 0), 0);
+
+    function paint() {
+      const { list, first } = series();
+      $('since').textContent = first ? `Counting since ${new Date(first + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}.` : 'No counts yet.';
+      const tiles = $('tiles'); tiles.replaceChildren();
+      for (const [key, label] of METRICS) {
+        const b = document.createElement('button');
+        b.className = 'tile'; b.type = 'button'; b.setAttribute('aria-pressed', String(key === metric));
+        b.innerHTML = `<b>${fmt(sum(list, key))}</b><span>${label}</span>`;
+        b.addEventListener('click', () => { metric = key; paint(); });
+        tiles.append(b);
+      }
+      const label = METRICS.find(([k]) => k === metric)[1];
+      $('chart-title').textContent = label;
+      $('chart-sum').textContent = `${fmt(sum(list, metric))} in ${days ? `the last ${days} days` : 'all'}`;
+      drawChart(list, label);
+      drawTable(list);
+    }
+
+    function drawChart(list, label) {
+      const svg = $('svg'), W = svg.clientWidth || 1000, H = 300, padL = 36, padB = 28, padT = 8;
+      const values = list.map((d) => (data[d] || {})[metric] || 0);
+      const max = Math.max(4, ...values), step = Math.pow(10, Math.floor(Math.log10(max))) * (max / Math.pow(10, Math.floor(Math.log10(max))) > 5 ? 2 : 1);
+      const top = Math.ceil(max / step) * step;
+      const y = (v) => padT + (H - padT - padB) * (1 - v / top);
+      const bw = (W - padL) / list.length, gap = Math.min(2 + bw * 0.25, 10);
+      let g = '<g class="grid">';
+      for (let v = 0; v <= top; v += step) g += `<line x1="${padL}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/>`;
+      g += '</g><g class="axis">';
+      for (let v = 0; v <= top; v += step) g += `<text x="${padL - 8}" y="${y(v) + 4}" text-anchor="end">${fmt(v)}</text>`;
+      const every = Math.ceil(list.length / (W < 600 ? 4 : 8));
+      list.forEach((d, i) => { if (i % every === 0) g += `<text x="${padL + bw * i + bw / 2}" y="${H - 6}" text-anchor="middle">${d.slice(5).replace('-', '/')}</text>`; });
+      g += '</g><g>';
+      list.forEach((d, i) => {
+        const v = values[i], x = padL + bw * i + gap / 2, w = Math.max(1, bw - gap), yy = y(v), h = H - padB - yy;
+        const r = Math.min(4, w / 2, h);
+        const path = h > 0 ? `M${x},${H - padB} V${yy + r} Q${x},${yy} ${x + r},${yy} H${x + w - r} Q${x + w},${yy} ${x + w},${yy + r} V${H - padB} Z` : '';
+        g += `<rect class="hit" data-i="${i}" x="${padL + bw * i}" y="${padT}" width="${bw}" height="${H - padT - padB}"/>${path ? `<path class="bar" d="${path}"/>` : ''}`;
+      });
+      g += '</g>';
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      svg.innerHTML = g;
+      const tip = $('tip');
+      svg.querySelectorAll('.hit').forEach((hit) => {
+        hit.addEventListener('mouseenter', () => {
+          const i = +hit.dataset.i, d = list[i];
+          tip.innerHTML = `${fmt(values[i])} <span>${label}, ${new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })}</span>`;
+          tip.style.left = `${((padL + bw * i + bw / 2) / W) * 100}%`; tip.style.top = `${(y(values[i]) / H) * 300 - 8}px`; tip.hidden = false;
+        });
+        hit.addEventListener('mouseleave', () => { tip.hidden = true; });
+      });
+    }
+
+    function drawTable(list) {
+      const rows = list.slice().reverse().map((d) => `<tr><td>${d}</td>${METRICS.map(([k]) => `<td>${fmt((data[d] || {})[k] || 0)}</td>`).join('')}</tr>`).join('');
+      $('table').innerHTML = `<thead><tr><th>day</th>${METRICS.map(([, l]) => `<th>${l}</th>`).join('')}</tr></thead><tbody>${rows}</tbody>`;
+    }
+
+    document.querySelectorAll('[data-days]').forEach((b) => b.addEventListener('click', () => {
+      days = +b.dataset.days;
+      document.querySelectorAll('[data-days]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      paint();
+    }));
+    window.addEventListener('resize', () => paint());
+
+    fetch(URL_DATA).then((r) => r.json()).then((d) => { data = d || {}; paint(); }).catch(() => { $('since').textContent = 'The counts could not be loaded.'; paint(); });
+    paint();
+    setInterval(() => fetch(URL_DATA).then((r) => r.json()).then((d) => { data = d || {}; paint(); }).catch(() => {}), 60000);
+  })();
+  </script>
+  <script>
+  /* Reports from Profe (public/js/lib/report.js in the Profe repo): /reports/profegpt in Departed's Realtime Database,
+     each sealed in the student's browser to the owner's key. The private key is kept below, sealed with the owner's
+     pattern on the nine squares; once the pattern is drawn on a device, that device keeps the key and opens the reports
+     with a click on "stats". */
+  (function () {
+    const URL_REPORTS = 'https://departed-rooms-6e8e1e-default-rtdb.firebaseio.com/reports/profegpt.json';
+    const SEALED_KEY = {"s": "jb/zCVS1osyONBYGuDl4fw==", "i": "LoVk1ihtN7NRDp/e", "c": "XdGTogoho/xSmvUmqYbSt+9xHHdqGGrBk0lBy07z4M9qk5C2QrJtAwi7/hsodZErtEjysugvD82LJkThkCNVw9PlHPTqPLdIr1z/90VrHfdUxnoFxoRfySImJjvAOPuWjDJf/cQt2ig3J1MWHo4xHt0ox/omOODORCpOM7/RpGReYtLHqN2IbzeCvBdM6d6vCEkDFAvLG0uy/3L3ZxEYi0jD5w/HAlXrgscRtXBN1KStW1yGuA//q4MDkOr1hcf222CKHrhLUxg/Skqb5xLdjqn6rBdmVQS/XKLPkekXno6q6pI="};
+    const KEEP = 'profestats:key';
+    const $ = (id) => document.getElementById(id);
+    const bytes = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+    const text = (tag, value, attrs) => { const n = document.createElement(tag); n.textContent = value; if (attrs) for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
+    const NAMES = { es: 'Español', fr: 'Français', it: 'Italiano', de: 'Deutsch', nl: 'Nederlands', pt: 'Português', en: 'English' };
+    let key = null, reports = [], kind = 'translation';
+
+    function kept() { try { return JSON.parse(localStorage.getItem(KEEP) || 'null'); } catch { return null; } }
+
+    /* The pattern opens the sealed key: PBKDF2 over the squares' order, then AES-GCM. A wrong pattern fails to open it. */
+    async function unseal(pattern) {
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pattern), 'PBKDF2', false, ['deriveKey']);
+      const wrap = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: bytes(SEALED_KEY.s), iterations: 600000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(SEALED_KEY.i) }, wrap, bytes(SEALED_KEY.c));
+      return JSON.parse(new TextDecoder().decode(plain));
+    }
+
+    async function open(sealed, jwk) {
+      const mine = await crypto.subtle.importKey('jwk', jwk, { name: 'ECDH', namedCurve: 'P-256' }, false, ['deriveKey']);
+      const theirs = await crypto.subtle.importKey('raw', bytes(sealed.k), { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+      const aes = await crypto.subtle.deriveKey({ name: 'ECDH', public: theirs }, mine, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(sealed.i) }, aes, bytes(sealed.c));
+      return JSON.parse(new TextDecoder().decode(plain));
+    }
+
+    async function load() {
+      const data = await fetch(URL_REPORTS).then((r) => r.json()).catch(() => null) || {};
+      const list = [];
+      for (const [id, sealed] of Object.entries(data)) {
+        try { list.push({ id, t: sealed.t, ...(await open(sealed, key)) }); } catch { /* not sealed to this key: skipped */ }
+      }
+      reports = list.sort((a, b) => b.t - a.t);
+      paint();
+    }
+
+    const when = (t) => new Date(t).toLocaleString('en-US', { month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+    function field(label, value, lang) {
+      const d = document.createElement('div');
+      d.append(text('dt', label), text('dd', value, lang ? { lang } : null));
+      return d;
+    }
+
+    function paint() {
+      const shown = reports.filter((r) => r.kind === kind);
+      const counts = { translation: 0, chat: 0 };
+      for (const r of reports) if (r.kind in counts) counts[r.kind] += 1;
+      document.querySelectorAll('[data-kind]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b.dataset.kind === kind));
+        b.textContent = `${b.dataset.kind === 'chat' ? 'questions' : 'translations'} ${counts[b.dataset.kind]}`;
+      });
+      $('reports-sum').textContent = shown.length ? `Newest first. ${shown.length} ${kind === 'chat' ? (shown.length === 1 ? 'unanswered question' : 'unanswered questions') : (shown.length === 1 ? 'translation' : 'translations')} reported.` : 'Nothing reported yet.';
+      const list = $('reportlist'); list.replaceChildren();
+      for (const r of shown) {
+        const li = document.createElement('li'); li.className = 'report';
+        const meta = document.createElement('p'); meta.className = 'report__meta';
+        meta.append(text('span', when(r.t)), text('span', `${NAMES[r.study] || r.study} side`), text('span', r.site || ''));
+        if (r.kind === 'chat' && r.language) meta.append(text('span', `asked in ${NAMES[r.language] || r.language}`));
+        li.append(meta);
+        const dl = document.createElement('dl');
+        if (r.kind === 'translation') {
+          dl.className = 'report__pair';
+          dl.append(field(NAMES[r.from] || r.from, r.text, r.from), field(NAMES[r.to] || r.to, r.translation, r.to));
+        } else {
+          dl.append(field('question', r.question, r.study));
+        }
+        li.append(dl);
+        if (r.note) { const n = document.createElement('dl'); n.append(field('note', r.note)); li.append(n); }
+        list.append(li);
+      }
+    }
+
+    function showReports() {
+      $('reports').hidden = false;
+      load();
+      $('reports').scrollIntoView({ block: 'start' });
+    }
+
+    /* The lock: nine squares, no numbers. Six taps, then the pattern is tried. */
+    let taps = '';
+    const grid = $('lock-grid');
+    for (let i = 1; i <= 9; i += 1) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('aria-label', 'square');
+      b.addEventListener('click', async () => {
+        if (taps.length >= 6) return;
+        taps += String(i);
+        b.classList.add('is-on'); setTimeout(() => b.classList.remove('is-on'), 160);
+        if (taps.length < 6) return;
+        try {
+          key = await unseal(taps);
+          try { localStorage.setItem(KEEP, JSON.stringify(key)); } catch { /* this visit only */ }
+          $('lock').hidden = true;
+          showReports();
+        } catch {
+          grid.classList.add('is-wrong'); setTimeout(() => grid.classList.remove('is-wrong'), 400);
+        }
+        taps = '';
+      });
+      grid.append(b);
+    }
+    $('lock-close').addEventListener('click', () => { $('lock').hidden = true; taps = ''; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('lock').hidden) { $('lock').hidden = true; taps = ''; } });
+
+    document.querySelectorAll('[data-kind]').forEach((b) => b.addEventListener('click', () => { kind = b.dataset.kind; paint(); }));
+    $('stats').addEventListener('click', () => {
+      key = key || kept();
+      if (key) { if ($('reports').hidden) showReports(); else $('reports').hidden = true; return; }
+      taps = ''; $('lock').hidden = false;
+    });
+  })();
+  </script>
+</body>
+</html>

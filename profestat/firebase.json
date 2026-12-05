@@ -1,1 +1,1 @@
-{ "hosting": { "site": "profestat", "public": ".", "ignore": ["firebase.json", "**/.*"], "headers": [ { "source": "**", "headers": [ { "key": "Cache-Control", "value": "no-cache" } ] } ] } }
+{ "hosting": { "site": "profestat", "public": ".", "ignore": ["firebase.json", "**/.*"], "redirects": [ { "source": "**", "destination": "https://profestats.web.app", "type": 301 } ] } }

@@ -1,5 +1,5 @@
 /**
- * Anonymous usage counts for profestat.web.app: +1 counters per UTC day, and
+ * Anonymous usage counts for profestats.web.app: +1 counters per UTC day, and
  * nothing else. No ids, no cookies, no text of what was asked. Stored with the
  * other sites' visit counts (Departed's Realtime Database, block "visits"; see
  * departed/VISITS.md), whose rules accept only +1 steps on these keys:

@@ -1641,3 +1641,38 @@ html.is-tilde .nav::-webkit-scrollbar-thumb:hover { background-color: color-mix(
 
 /* the sidebar slides only while being opened or closed (app.js moveDrawer), never on arriving at Tilde */
 html.is-tilde.drawer-moving .nav { transition: transform 0.2s ease; }
+
+/* ---- Reports ---- */
+/* "reportar": where "listo" sits in the other box, in its size and colour; text, not a box, blue under the pointer */
+.pane__report { padding: 0; border: 0; background: none; font: inherit; text-transform: lowercase; font-size: var(--t-small); color: var(--text-faint); cursor: pointer; }
+.pane__report:hover { color: var(--brand); }
+.pane__report[hidden] { display: none; }
+.msg__report { margin-top: var(--sp-3); }
+.msg__report:disabled { cursor: default; }
+/* the popup a report is checked in: one box, the × drawn at the popup's padding, rows of what will be sent */
+.report {
+  position: fixed; width: min(480px, calc(100vw - 32px)); max-height: calc(100svh - 32px); overflow-y: auto;
+  padding: var(--sp-6); border: 2px solid var(--line); border-radius: var(--radius-sm); background: var(--panel); color: var(--text);
+}
+.report:focus { outline: none; }
+.report::backdrop { background: color-mix(in srgb, var(--text) 40%, transparent); }
+.report__close {
+  position: absolute; top: calc(var(--sp-6) - 4px); right: calc(var(--sp-6) - 4px); width: 24px; height: 24px;
+  margin: 0; padding: 0; border: 0; background: none; color: var(--text-faint); cursor: pointer;
+}
+.report__close svg { display: block; width: 24px; height: 24px; }
+.report__close:hover { color: var(--brand); }
+.report__title { margin: 0 0 var(--sp-5); padding-right: calc(16px + var(--sp-4)); font-family: var(--display); font-weight: 700; font-size: var(--t-body); line-height: 1.3; color: var(--heading); text-transform: lowercase; }
+.report__rows { display: grid; gap: var(--sp-4); margin: 0; }
+.report__row dt { font-size: var(--t-small); color: var(--text-faint); }
+.report__row dd { margin: var(--sp-1) 0 0; font-size: var(--t-body); line-height: 1.5; color: var(--text); white-space: pre-wrap; word-break: break-word; }
+.report__notelabel { display: grid; gap: var(--sp-1); margin-top: var(--sp-5); font-size: var(--t-small); color: var(--text-faint); }
+.report__note {
+  width: 100%; box-sizing: border-box; padding: var(--sp-3); border: 2px solid var(--line); border-radius: var(--radius-sm);
+  background: var(--panel); color: var(--text); font: inherit; font-size: var(--t-body); font-weight: 600; line-height: 1.5; resize: vertical;
+}
+.report__note:focus { border-color: var(--brand); outline: none; }
+.report__note::placeholder { color: var(--text-faint); }
+.report__status { margin: var(--sp-4) 0 0; font-size: var(--t-small); color: var(--text); }
+.report__status:empty { display: none; }
+.report__actions { display: flex; gap: var(--sp-3); margin-top: var(--sp-5); }

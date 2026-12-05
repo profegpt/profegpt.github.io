@@ -8,6 +8,7 @@ import {
 } from '../lib/translator-state.js';
 import { wordCard } from './word-of-day.js';
 import { placed, placedTint } from '../lib/gallery.js';
+import { confirmReport } from '../lib/report.js';
 
 /**
  * The two sides of the translator: the language the site is about, and English.
@@ -193,6 +194,35 @@ function buildTranslator(root) {
     }
   });
 
+  /**
+   * "report", where "listo" sits in the other box: text, not a button to look at, that turns blue under the pointer.
+   * It reports the translation on screen, so it is there only while one is; the popup shows what will be sent.
+   */
+  const report = el('button', { class: 'pane__report', type: 'button', hidden: true }, t('report.link'));
+  report.addEventListener('click', async () => {
+    const shown = state.shown;
+    const translation = output.textContent.trim();
+    if (!shown || !translation) return;
+    const languages = LANGUAGES(study);
+    const sent = await confirmReport({
+      title: t('report.title'),
+      rows: [
+        [languages[shown.from].label, shown.text, shown.from],
+        [languages[shown.to].label, translation, shown.to],
+        [t('report.when'), new Date().toLocaleString(document.documentElement.lang || undefined, { dateStyle: 'long', timeStyle: 'short' })],
+        [t('report.site'), window.location.hostname],
+      ],
+      report: { kind: 'translation', study, from: shown.from, to: shown.to, text: shown.text, translation },
+    });
+    if (sent) {
+      report.textContent = t('report.sent');
+      setTimeout(() => { report.textContent = t('report.link'); }, 2400);
+    }
+  });
+  // The link follows the translation however it changes: translated, cleared, swapped.
+  new MutationObserver(() => { report.hidden = !output.textContent.trim(); })
+    .observe(output, { childList: true, characterData: true, subtree: true });
+
   const swap = el('button', {
     class: 'swap',
     type: 'button',
@@ -215,7 +245,7 @@ function buildTranslator(root) {
       el('span', { class: 'pane__tools' }, listen, copy)),
     el('div', { class: 'pane__body' }, output),
     notes,
-    el('div', { class: 'pane__foot' }, engine, el('span', {})));
+    el('div', { class: 'pane__foot' }, engine, report));
 
   /** Idioms are worth pointing at: the pairing is the thing being taught. */
   function paintNotes(list) {

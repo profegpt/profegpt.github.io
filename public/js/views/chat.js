@@ -5,6 +5,7 @@ import { renderMarkdown } from '../lib/markdown.js';
 import { studyLang } from '../lib/study.js';
 import { lang, t } from '../lib/i18n.js';
 import { ask, getState, isBusy, subscribe } from '../lib/chat-session.js';
+import { confirmReport } from '../lib/report.js';
 
 /**
  * The chat page is a pure view over lib/chat-session.js. It owns no
@@ -96,9 +97,37 @@ export function renderChat(main) {
         continue;
       }
       paintBlocks(body, message.blocks ?? []);
+      if (message.outOfScope) body.appendChild(reportButton(message));
     }
 
     if (state.busy) bubble('bot').append(...working());
+  }
+
+  /**
+   * Under an answer that said the question is outside what Profe covers, and only there: report it. The popup shows
+   * the question that got that answer, and takes a note if the student wants to add one.
+   */
+  function reportButton(message) {
+    const button = el('button', { class: 'btn btn--sm msg__report', type: 'button', disabled: Boolean(message.reported) },
+      message.reported ? t('report.sent') : t('report.button'));
+    button.addEventListener('click', async () => {
+      const sent = await confirmReport({
+        title: t('report.chatTitle'),
+        rows: [
+          [t('report.question'), message.question],
+          [t('report.when'), new Date().toLocaleString(document.documentElement.lang || undefined, { dateStyle: 'long', timeStyle: 'short' })],
+          [t('report.site'), window.location.hostname],
+        ],
+        note: true,
+        report: { kind: 'chat', study: studyLang(), language: lang(), question: message.question },
+      });
+      if (sent) {
+        message.reported = true;
+        button.textContent = t('report.sent');
+        button.disabled = true;
+      }
+    });
+    return button;
   }
 
   function resize() {

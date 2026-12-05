@@ -64,18 +64,21 @@ export async function ask(text) {
   emit();
 
   let blocks;
+  let outOfScope = false;
   try {
     // Answers follow the site's language, since that is the language the
     // reader chose to work in.
     const result = await askTutor(text, { language: lang(), force: true, context: state.context });
     ({ blocks } = result);
+    outOfScope = Boolean(result.outOfScope);
     // A miss keeps the old context, so a follow-up can still be retried.
     if (result.confident) state.context = result.context ?? null;
   } catch (error) {
     blocks = [{ type: 'md', text: String(error.message) }];
   }
 
-  state.messages.push({ role: 'assistant', blocks });
+  // An answer that said the question is outside what Profe covers keeps the question, for its report button.
+  state.messages.push(outOfScope ? { role: 'assistant', blocks, outOfScope: true, question: text } : { role: 'assistant', blocks });
   state.busy = false;
   emit();
 }

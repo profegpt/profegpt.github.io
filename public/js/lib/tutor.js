@@ -818,6 +818,7 @@ export async function answer(question, { language = null, force = false, study =
       { type: 'suggestions', items: suggestRephrasings(pack, text, folded, lang) },
     ],
     confident: false,
+    outOfScope: true,
     language: lang,
   };
 }
