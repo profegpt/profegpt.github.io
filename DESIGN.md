@@ -47,7 +47,7 @@ the Credits page, no captions. They are spread over the site
 (`PLAN` in `public/js/data/photos.js`): behind half of the translator, under
 "find a word", beside the word of the day, and one themed section per page in
 its own layout (mosaic, grid, split, stagger, filmstrip, pair), tinted with the
-mean colour of its own pictures. The
+mean colour of its own pictures (sections on the same page share one tint). The
 old drawn illustrations are kept in `archive/art-drawn` and the git tag
 `drawn-illustrations`.
 

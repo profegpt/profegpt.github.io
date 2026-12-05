@@ -442,7 +442,8 @@ function renderEntry(data, search) {
     for (const sense of entry.senses) {
       senseIndex += 1;
       const example = data.examples?.[sense.number];
-      wrap.appendChild(renderSense(sense, example, data.exampleSource, search));
+      // numbered down the whole entry (the data restarts at 1 for each source entry, which read 1, 1, 1)
+      wrap.appendChild(renderSense(sense, example, data.exampleSource, search, senseIndex));
     }
 
     if (entry.locutions.length) {
@@ -457,7 +458,7 @@ function renderEntry(data, search) {
   return wrap;
 }
 
-function renderSense(sense, example, exampleSource, search) {
+function renderSense(sense, example, exampleSource, search, shown = sense.number) {
   const tags = [];
   if (sense.category) tags.push(el('span', { class: 'chip' }, label('categories', sense.category)));
   if (sense.gender) tags.push(el('span', { class: 'chip' }, label('genders', sense.gender)));
@@ -490,7 +491,7 @@ function renderSense(sense, example, exampleSource, search) {
   }
 
   return el('div', { class: 'sense' },
-    el('div', { class: 'sense__num' }, String(sense.number ?? '')),
+    el('div', { class: 'sense__num' }, String(shown ?? '')),
     body);
 }
 

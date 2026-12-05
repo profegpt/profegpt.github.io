@@ -50,8 +50,8 @@ export const PLAN = {
      "title": "paisajes",
      "layout": "split",
      "photos": [
-      "teide",
       "nerja",
+      "teide",
       "mallorca",
       "olivos"
      ]

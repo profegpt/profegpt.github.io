@@ -12,7 +12,8 @@ import { PHOTOS, PLAN } from '../data/photos.js';
  *   - one themed section per page (PLAN[lang].pages), each with its own
  *     layout: mosaic, split, staggered, a filmstrip or a pair;
  *   - each section takes its colour from its own pictures (their average
- *     colour, mixed into the page background).
+ *     colour, mixed into the page background); sections on one page share a
+ *     single colour, from all their pictures together.
  *
  * No captions: the alt text says what each picture is.
  *
@@ -128,7 +129,9 @@ export function sections(lang, path) {
       el('div', { class: 'shell' },
         el('h2', { class: 'pics__title' }, section.title),
         el('div', { class: 'pics__grid' }, ...items)));
-    return tint(node, lang, section.photos);
+    // Sections on the same page share one tint, from all their pictures together, so two bands side by side are one
+    // colour rather than two near-misses (the dictionary's paisajes and arquitectura).
+    return tint(node, lang, list.length > 1 ? list.flatMap((entry) => entry.photos) : section.photos);
   });
 }
 
