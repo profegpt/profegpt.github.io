@@ -1460,6 +1460,8 @@ html.is-tilde main[data-page="tilde"] .page { padding-top: calc(var(--sp-4) + 44
 main[data-page="conjugacion"] { text-transform: lowercase; }
 html[data-study="de"] main[data-page="conjugacion"] { text-transform: none; }
 table.conj thead th { white-space: nowrap; }
+/* the table's name may wrap (German "Zusammengesetzte Zeiten" is wider than its column); the persons stay on one line */
+table.conj thead th:first-child { white-space: normal; }
 table.conj tbody th { border-right: 0; }
 .search { max-width: none; flex: 1 1 280px; }
 
