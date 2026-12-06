@@ -327,12 +327,12 @@ function renderMiss(word, error, search) {
   return el('div', { class: 'empty' },
     el('h3', {}, t('dictionary.noResults')),
     el('p', {}, error.message || {
-      fr: `Je n'ai pas trouvé « ${word} ».`,
-      it: `Non ho trovato «${word}».`,
-      de: `Ich habe „${word}“ nicht gefunden.`,
-      nl: `Ik heb “${word}” niet gevonden.`,
-      pt: `Não encontrei «${word}».`,
-    }[studyLang()] || `No encontré "${word}".`),
+      fr: 'Ce mot ne figure pas dans le dictionnaire.',
+      it: 'Questa parola non compare nel dizionario.',
+      de: 'Dieses Wort steht nicht im Wörterbuch.',
+      nl: 'Dit woord staat niet in het woordenboek.',
+      pt: 'Esta palavra não consta do dicionário.',
+    }[studyLang()] || 'Esta palabra no aparece en el Diccionario de la lengua española.'),
     suggestions.length
       ? el('div', { class: 'wordlist wordlist--centred' },
         el('span', {}, t('dictionary.didYouMean')),
@@ -411,15 +411,6 @@ function renderEntry(data, search) {
   // Say when the word looked up was not quite the word typed. Only ever the
   // same word with its accents put back — see server/accents.js — but the
   // reader should still be told, since the accent is part of the spelling.
-  // what the typed word was missing: its ñ (nina, niña), its accent (jamon, jamón), or both (compania, compañía)
-  if (data.corrected) {
-    const { from, to } = data.corrected;
-    const ene = to.includes('ñ') && !from.includes('ñ');
-    const accent = to.replace(/ñ/g, 'n').normalize('NFD').replace(/[\u0300-\u036f]/g, '') !== to.replace(/ñ/g, 'n');
-    const key = ene && accent ? 'dictionary.correctedBoth' : ene ? 'dictionary.correctedEne' : 'dictionary.corrected';
-    // one plain line under the word, not a box
-    wrap.appendChild(el('p', { class: 'facts' }, t(key, { from, to })));
-  }
 
 
   // A short English gloss, where the dictionary gives only its own language.

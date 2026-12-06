@@ -222,9 +222,6 @@ const SPANISH = {
     looking: two('Consultando el diccionario…', 'Looking it up…'),
     noResults: two('Sin resultados', 'No results'),
     didYouMean: two('¿Quisiste decir?', 'Did you mean?'),
-    corrected: two('Buscando «{to}». «{from}» no lleva tilde.', 'Showing “{to}”. “{from}” is missing its accent.'),
-    correctedEne: two('Buscando «{to}». Se escribe con ñ.', 'Showing “{to}”. It is spelled with ñ.'),
-    correctedBoth: two('Buscando «{to}». Se escribe con ñ y con tilde.', 'Showing “{to}”. It is spelled with ñ and an accent.'),
     synonyms: two('Sinónimos', 'Synonyms'),
     antonyms: two('Antónimos', 'Antonyms'),
     locutions: two('Locuciones y expresiones', 'Phrases and expressions'),
@@ -253,8 +250,8 @@ const SPANISH = {
     failed: two('No pude responder: {error}', "I couldn't answer: {error}"),
     welcome: two('Hola. Puedo conjugar cualquier verbo, explicar palabras y aclarar dudas de gramática. Puedes empezar por una de estas preguntas.', 'Hello. I can conjugate any verb, explain words and clear up grammar questions. You can start with one of these.'),
     starters: two(
-      'ser y estar|conjuga tener en subjuntivo|qué significa sobremesa|qué es «dijeron»|cómo se dice "I am tired" en español',
-      'ser y estar|conjuga tener en subjuntivo|qué significa sobremesa|qué es «dijeron»|cómo se dice "I am tired" en español',
+      'ser y estar|conjuga tener en subjuntivo|qué significa sobremesa|qué forma es dijeron|traduce al español: I am tired',
+      'ser y estar|conjuga tener en subjuntivo|qué significa sobremesa|qué forma es dijeron|traduce al español: I am tired',
     ),
   },
 
@@ -291,7 +288,7 @@ const SPANISH = {
     enter: two('envía', 'enter'),
     delete: two('Borra', 'Delete'),
     tooShort: two('A la palabra le faltan letras.', 'The word needs more letters.'),
-    unknown: two('«{word}» no está en la lista de palabras.', '“{word}” is not in the word list.'),
+    unknown: two('No está en la lista de palabras.', 'Not in the word list.'),
     didYouMean: two('¿Querías decir', 'Did you mean'),
     or: two('o', 'or'),
     hint: two('Pista', 'Hint'),
@@ -534,7 +531,6 @@ const FRENCH = {
     looking: deux('Consultation du dictionnaire…', 'Looking it up…'),
     noResults: deux('Aucun résultat', 'No results'),
     didYouMean: deux('Vouliez-vous dire ?', 'Did you mean?'),
-    corrected: deux('Résultat pour « {to} ». Il manque l’accent à « {from} ».', 'Showing “{to}”. “{from}” is missing its accent.'),
     synonyms: deux('Synonymes', 'Synonyms'),
     antonyms: deux('Antonymes', 'Antonyms'),
     locutions: deux('Locutions et expressions', 'Phrases and expressions'),
@@ -565,8 +561,8 @@ const FRENCH = {
     failed: deux('Je n’ai pas pu répondre : {error}', "I couldn't answer: {error}"),
     welcome: deux('Bonjour. Je peux conjuguer n’importe quel verbe, expliquer des mots et répondre aux questions de grammaire. Vous pouvez commencer par l’une de ces questions.', 'Hello. I can conjugate any verb, explain words and clear up grammar questions. You can start with one of these.'),
     starters: deux(
-      'être et avoir|conjugue prendre au subjonctif|que veut dire flâner|c’est quoi « vinrent »|comment dit-on "I am tired" en français',
-      'être et avoir|conjugue prendre au subjonctif|que veut dire flâner|c’est quoi « vinrent »|comment dit-on "I am tired" en français',
+      'être et avoir|conjugue prendre au subjonctif|que veut dire flâner|quelle forme est vinrent|traduis en français : I am tired',
+      'être et avoir|conjugue prendre au subjonctif|que veut dire flâner|quelle forme est vinrent|traduis en français : I am tired',
     ),
   },
 
@@ -748,7 +744,6 @@ const ITALIAN = {
     looking: due('Consulto il dizionario…', 'Looking it up…'),
     noResults: due('Nessun risultato', 'No results'),
     didYouMean: due('Forse cercavi?', 'Did you mean?'),
-    corrected: due('Risultati per «{to}». A «{from}» manca l’accento.', 'Showing “{to}”. “{from}” is missing its accent.'),
     synonyms: due('Sinonimi', 'Synonyms'),
     antonyms: due('Contrari', 'Antonyms'),
     locutions: due('Locuzioni ed espressioni', 'Phrases and expressions'),
@@ -779,8 +774,8 @@ const ITALIAN = {
     failed: due('Non sono riuscito a rispondere: {error}', "I couldn't answer: {error}"),
     welcome: due('Ciao. Posso coniugare qualsiasi verbo, spiegare parole e chiarire dubbi di grammatica. Puoi cominciare da una di queste domande.', 'Hello. I can conjugate any verb, explain words and clear up grammar questions. You can start with one of these.'),
     starters: due(
-      'essere e avere|coniuga andare al congiuntivo|cosa vuol dire magari|che forma è «andarono»|come si dice "I\'m tired" in italiano',
-      'essere e avere|coniuga andare al congiuntivo|cosa vuol dire magari|che forma è «andarono»|come si dice "I\'m tired" in italiano',
+      'essere e avere|coniuga andare al congiuntivo|cosa vuol dire magari|che forma è andarono|traduci in italiano: I\'m tired',
+      'essere e avere|coniuga andare al congiuntivo|cosa vuol dire magari|che forma è andarono|traduci in italiano: I\'m tired',
     ),
   },
 
@@ -965,7 +960,6 @@ const PORTUGUESE = {
     looking: dois('A consultar o dicionário…', 'Looking it up…'),
     noResults: dois('Sem resultados', 'No results'),
     didYouMean: dois('Querias dizer?', 'Did you mean?'),
-    corrected: dois('Resultados para «{to}». A «{from}» falta o acento.', 'Showing “{to}”. “{from}” is missing its accent.'),
     synonyms: dois('Sinónimos', 'Synonyms'),
     antonyms: dois('Antónimos', 'Antonyms'),
     locutions: dois('Locuções e expressões', 'Phrases and expressions'),
@@ -994,8 +988,8 @@ const PORTUGUESE = {
     failed: dois('Não consegui responder: {error}', "I couldn't answer: {error}"),
     welcome: dois('Olá. Posso conjugar qualquer verbo, explicar palavras e esclarecer dúvidas de gramática. Pode começar por uma destas perguntas.', 'Hello. I can conjugate any verb, explain words and clear up grammar questions. You can start with one of these.'),
     starters: dois(
-      'ser e estar|conjuga fazer no conjuntivo|o que significa saudade|que forma é «fizeram»|como se diz "I\'m tired" em português',
-      'ser e estar|conjuga fazer no conjuntivo|o que significa saudade|que forma é «fizeram»|como se diz "I\'m tired" em português',
+      'ser e estar|conjuga fazer no conjuntivo|o que significa saudade|que forma é fizeram|traduz para português: I\'m tired',
+      'ser e estar|conjuga fazer no conjuntivo|o que significa saudade|que forma é fizeram|traduz para português: I\'m tired',
     ),
   },
 
@@ -1180,7 +1174,6 @@ const GERMAN = {
     looking: zwei('Ich schlage nach…', 'Looking it up…'),
     noResults: zwei('Keine Treffer', 'No results'),
     didYouMean: zwei('Meintest du?', 'Did you mean?'),
-    corrected: zwei('Ergebnisse für „{to}“. Bei „{from}“ fehlt der Umlaut oder das ß.', 'Showing “{to}”. “{from}” is missing its umlaut or ß.'),
     synonyms: zwei('Synonyme', 'Synonyms'),
     antonyms: zwei('Gegenwörter', 'Antonyms'),
     locutions: zwei('Redewendungen und Ausdrücke', 'Phrases and expressions'),
@@ -1209,8 +1202,8 @@ const GERMAN = {
     failed: zwei('Ich konnte nicht antworten: {error}', "I couldn't answer: {error}"),
     welcome: zwei('Hallo. Ich kann jedes Verb konjugieren, Wörter erklären und Grammatikfragen beantworten. Du kannst mit einer dieser Fragen anfangen.', 'Hello. I can conjugate any verb, explain words and clear up grammar questions. You can start with one of these.'),
     starters: zwei(
-      'sein und haben|konjugiere gehen im Konjunktiv|was bedeutet Fernweh|welche Form ist „ging“|wie sagt man "I\'m tired" auf Deutsch',
-      'sein und haben|konjugiere gehen im Konjunktiv|was bedeutet Fernweh|welche Form ist „ging“|wie sagt man "I\'m tired" auf Deutsch',
+      'sein und haben|konjugiere gehen im Konjunktiv|was bedeutet Fernweh|welche Form ist ging|übersetze ins Deutsche: I\'m tired',
+      'sein und haben|konjugiere gehen im Konjunktiv|was bedeutet Fernweh|welche Form ist ging|übersetze ins Deutsche: I\'m tired',
     ),
   },
 
@@ -1395,7 +1388,6 @@ const DUTCH = {
     looking: twee('Even opzoeken…', 'Looking it up…'),
     noResults: twee('Geen resultaten', 'No results'),
     didYouMean: twee('Bedoelde je?', 'Did you mean?'),
-    corrected: twee('Resultaten voor «{to}». Bij «{from}» ontbreekt het accent.', 'Showing “{to}”. “{from}” is missing its accent.'),
     synonyms: twee('Synoniemen', 'Synonyms'),
     antonyms: twee('Antoniemen', 'Antonyms'),
     locutions: twee('Uitdrukkingen en zegswijzen', 'Phrases and expressions'),
@@ -1424,8 +1416,8 @@ const DUTCH = {
     failed: twee('Ik kon geen antwoord geven: {error}', "I couldn't answer: {error}"),
     welcome: twee('Hallo. Ik kan elk werkwoord vervoegen, woorden uitleggen en grammaticavragen beantwoorden. Je kunt met een van deze vragen beginnen.', 'Hello. I can conjugate any verb, explain words and clear up grammar questions. You can start with one of these.'),
     starters: twee(
-      'de of het|vervoeg gaan in de verleden tijd|wat betekent gezellig|welke vorm is «ging»|hoe zeg je "I\'m tired" in het Nederlands',
-      'de of het|vervoeg gaan in de verleden tijd|wat betekent gezellig|welke vorm is «ging»|hoe zeg je "I\'m tired" in het Nederlands',
+      'de of het|vervoeg gaan in de verleden tijd|wat betekent gezellig|welke vorm is ging|vertaal naar het Nederlands: I\'m tired',
+      'de of het|vervoeg gaan in de verleden tijd|wat betekent gezellig|welke vorm is ging|vertaal naar het Nederlands: I\'m tired',
     ),
   },
 

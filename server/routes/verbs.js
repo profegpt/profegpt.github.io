@@ -159,12 +159,12 @@ router.get('/conjugations', async (req, res) => {
   }
 
   if (!lookup.found) {
-    return res.status(404).json({ error: `"${verb}" no está en el DLE.`, suggestions: lookup.suggestions });
+    return res.status(404).json({ error: 'Este verbo no está en el DLE.', suggestions: lookup.suggestions });
   }
 
   const meaning = (lookup.data.meanings || []).find((entry) => entry.conjugations);
   if (!meaning) {
-    return res.status(404).json({ error: `El diccionario no da tabla de conjugación para "${verb}".` });
+    return res.status(404).json({ error: 'El diccionario no da tabla de conjugación para este verbo.' });
   }
 
   const payload = {

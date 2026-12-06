@@ -442,7 +442,7 @@ export function conjugate(input, options = {}) {
   const infinitive = pronominal ? raw.slice(0, -2) : raw;
 
   if (!classify(infinitive)) {
-    return { ok: false, error: `"${raw}" no parece un infinitivo. Prueba con algo terminado en -ar, -er o -ir.` };
+    return { ok: false, error: 'No parece un infinitivo: un verbo termina en -ar, -er o -ir.' };
   }
 
   const verb = new Verb(infinitive, options);

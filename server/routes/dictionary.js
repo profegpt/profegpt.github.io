@@ -21,37 +21,37 @@ export const router = Router();
 const MESSAGES = {
   es: {
     missing: 'Falta la palabra a buscar.',
-    notFound: (word) => `"${word}" no aparece en el Diccionario de la lengua española.`,
+    notFound: () => 'Esta palabra no aparece en el Diccionario de la lengua española.',
     failed: (detail) => `No se pudo consultar el diccionario: ${detail}`,
     notAWord: 'Busca una palabra: solo letras, sin símbolos.',
   },
   fr: {
     missing: 'Il manque le mot à chercher.',
-    notFound: (word) => `« ${word} » ne figure pas dans le dictionnaire.`,
+    notFound: () => 'Ce mot ne figure pas dans le dictionnaire.',
     failed: (detail) => `Impossible de consulter le dictionnaire : ${detail}`,
     notAWord: 'Cherchez un mot : des lettres seulement, sans symboles.',
   },
   it: {
     missing: 'Manca la parola da cercare.',
-    notFound: (word) => `«${word}» non compare nel dizionario.`,
+    notFound: () => 'Questa parola non compare nel dizionario.',
     failed: (detail) => `Impossibile consultare il dizionario: ${detail}`,
     notAWord: 'Cerca una parola: solo lettere, senza simboli.',
   },
   de: {
     missing: 'Das gesuchte Wort fehlt.',
-    notFound: (word) => `„${word}“ steht nicht im Wörterbuch.`,
+    notFound: () => 'Dieses Wort steht nicht im Wörterbuch.',
     failed: (detail) => `Das Wörterbuch konnte nicht abgefragt werden: ${detail}`,
     notAWord: 'Such nach einem Wort: nur Buchstaben, keine Symbole.',
   },
   nl: {
     missing: 'Het woord om op te zoeken ontbreekt.',
-    notFound: (word) => `“${word}” staat niet in het woordenboek.`,
+    notFound: () => 'Dit woord staat niet in het woordenboek.',
     failed: (detail) => `Het woordenboek kon niet worden geraadpleegd: ${detail}`,
     notAWord: 'Zoek een woord: alleen letters, geen symbolen.',
   },
   pt: {
     missing: 'Falta a palavra a procurar.',
-    notFound: (word) => `«${word}» não consta do dicionário.`,
+    notFound: () => 'Esta palavra não consta do dicionário.',
     failed: (detail) => `Não foi possível consultar o dicionário: ${detail}`,
     notAWord: 'Procura uma palavra: só letras, sem símbolos.',
   },
@@ -187,7 +187,7 @@ function templateExample(word, sense, study) {
       case 'noun':
         return { text: `Beim Abendessen haben wir lange über „${word}“ gesprochen.`, en: '' };
       default:
-        return { text: `Hier ist ein Beispiel mit „${word}“.`, en: '' };
+        return null;
     }
   }
   if (study === 'nl') {
@@ -201,7 +201,7 @@ function templateExample(word, sense, study) {
       case 'noun':
         return { text: `Tijdens het eten hadden we het lang over “${word}”.`, en: '' };
       default:
-        return { text: `Hier is een voorbeeld met “${word}”.`, en: '' };
+        return null;
     }
   }
   if (study === 'pt') {
@@ -215,7 +215,7 @@ function templateExample(word, sense, study) {
       case 'noun':
         return { text: `Ao jantar falámos muito de «${word}».`, en: '' };
       default:
-        return { text: `Aqui tens um exemplo com «${word}».`, en: '' };
+        return null;
     }
   }
   if (study === 'it') {
@@ -232,7 +232,7 @@ function templateExample(word, sense, study) {
         // article altogether rather than risk *del zaino*.
         return { text: `Abbiamo parlato a lungo di «${word}» durante la cena.`, en: '' };
       default:
-        return { text: `Ecco un esempio con «${word}».`, en: '' };
+        return null;
     }
   }
   if (study === 'fr') {
@@ -246,7 +246,7 @@ function templateExample(word, sense, study) {
       case 'noun':
         return { text: `Nous avons parlé ${feminine ? `de la ${word}` : `du ${word}`} pendant le dîner.`, en: '' };
       default:
-        return { text: `Voici un exemple avec « ${word} ».`, en: '' };
+        return null;
     }
   }
   switch (sense.category) {
@@ -260,7 +260,7 @@ function templateExample(word, sense, study) {
       // "de + el" contracts to "del", so the two frames differ by more than the article.
       return { text: `Hablamos ${feminine ? `de la ${word}` : `del ${word}`} durante la cena.`, en: '' };
     default:
-      return { text: `Aquí tienes un ejemplo con «${word}».`, en: '' };
+      return null;
   }
 }
 
