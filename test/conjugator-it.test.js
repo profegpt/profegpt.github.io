@@ -338,6 +338,17 @@ check('rejection carries an error code', conjugate('gatto').error === 'not-an-in
 check('empty input says so', conjugate('').error === 'empty');
 
 // --- report ----------------------------------------------------------------
+// --- checked against Wiktionary (every listed verb, December 2026) ---------------------
+// regular -isc- verbs that only end like dire: spedii, spedito (not spedissi, spedetto)
+expect('spedire', 'indicativo.passatoRemoto', ['spedii', 'spedisti', 'spedì', 'spedimmo', 'spediste', 'spedirono']);
+expect('spedire', 'forme.participioPassato', 'spedito');
+expect('tradire', 'forme.participioPassato', 'tradito');
+// sopravvivere and bisognare take essere
+expect('sopravvivere', 'indicativo.passatoProssimo.lui', 'è sopravvissuto/a');
+// the compounds of venire: conveniente, proveniente
+expect('convenire', 'forme.participioPresente', 'conveniente');
+expect('obbedire', 'forme.participioPresente', 'obbediente');
+
 if (failures.length) {
   console.error(`\n✗ ${failures.length} of ${checked} Italian conjugation checks failed:\n`);
   for (const failure of failures) console.error(`  ${failure}`);

@@ -268,6 +268,15 @@ checked += 1;
 if (conjugate('perro').ok) failures.push('perro: should be rejected, it is not an infinitive');
 
 // --- report ---------------------------------------------------------------
+// --- checked against Wiktionary (every listed verb, December 2026) ---------------------
+// a prefix makes a one-syllable form longer: sonriáis, sonríe (not sonriais, sonríé)
+expect('sonreír', 'subjuntivo.presente', ['sonría', 'sonrías', 'sonría', 'sonriamos', 'sonriáis', 'sonrían']);
+expect('sonreír', 'imperativo.afirmativo.tu', 'sonríe');
+// the 2010 spelling: a form of one syllable takes no accent (huis, hui), one of two does (construís)
+expect('huir', 'indicativo.presente', ['huyo', 'huyes', 'huye', 'huimos', 'huis', 'huyen']);
+expect('huir', 'indicativo.preterito', ['hui', 'huiste', 'huyó', 'huimos', 'huisteis', 'huyeron']);
+expect('construir', 'indicativo.presente.vosotros', 'construís');
+
 if (failures.length) {
   console.error(`\n✗ ${failures.length} of ${checked} checks failed:\n`);
   for (const failure of failures) console.error(`  ${failure}`);

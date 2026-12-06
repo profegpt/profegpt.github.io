@@ -232,7 +232,7 @@ expect('beantwoorden', 'vormen.voltooidDeelwoord', 'beantwoord');
 expect('beïnvloeden', 'vormen.voltooidDeelwoord', 'beïnvloed');
 expect('eisen', 'vormen.voltooidDeelwoord', 'geëist');
 expect('erven', 'vormen.voltooidDeelwoord', 'geërfd');
-expect('uiten', 'vormen.voltooidDeelwoord', 'geuit');
+expect('uiten', 'vormen.voltooidDeelwoord', 'geüit');
 expect('ergeren', 'indicatief.ott', ott('erger', 'ergert', 'ergeren'));
 expect('ergeren', 'vormen.voltooidDeelwoord', 'geërgerd');
 expect('bedelen', 'vormen.voltooidDeelwoord', 'gebedeld');

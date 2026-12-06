@@ -80,14 +80,14 @@ expect('waschen', 'indikativ.praesens', ['wasche', 'wäschst', 'wäscht', 'wasch
 // -eln and -ern.
 expect('sammeln', 'indikativ.praesens', ['sammle', 'sammelst', 'sammelt', 'sammeln', 'sammelt', 'sammeln']);
 expect('sammeln', 'indikativ.praeteritum', ['sammelte', 'sammeltest', 'sammelte', 'sammelten', 'sammeltet', 'sammelten']);
-expect('sammeln', 'konjunktiv.konjunktiv1', ['sammle', 'sammelst', 'sammle', 'sammeln', 'sammelt', 'sammeln']);
+expect('sammeln', 'konjunktiv.konjunktiv1', ['sammle', 'sammlest', 'sammle', 'sammeln', 'sammlet', 'sammeln']);
 expect('sammeln', 'formen.partizip2', 'gesammelt');
 expect('sammeln', 'formen.partizip1', 'sammelnd');
 expect('sammeln', 'imperativ.affirmativ.du', 'sammle');
 expect('sammeln', 'imperativ.affirmativ.ihr', 'sammelt');
 expect('lächeln', 'indikativ.praesens', ['lächle', 'lächelst', 'lächelt', 'lächeln', 'lächelt', 'lächeln']);
 expect('wandern', 'indikativ.praesens', ['wandere', 'wanderst', 'wandert', 'wandern', 'wandert', 'wandern']);
-expect('wandern', 'konjunktiv.konjunktiv1', ['wandere', 'wanderst', 'wandere', 'wandern', 'wandert', 'wandern']);
+expect('wandern', 'konjunktiv.konjunktiv1', ['wandere', 'wanderest', 'wandere', 'wandern', 'wanderet', 'wandern']);
 expect('wandern', 'indikativ.perfekt', ['bin gewandert', 'bist gewandert', 'ist gewandert', 'sind gewandert', 'seid gewandert', 'sind gewandert']);
 expect('wandern', 'imperativ.affirmativ.du', 'wandere');
 expect('ändern', 'formen.partizip2', 'geändert');

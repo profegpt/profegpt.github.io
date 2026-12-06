@@ -377,7 +377,9 @@ class FrenchVerb {
 
   auxiliary(pronominal) {
     if (pronominal) return 'être';
-    if (this.irr.aux) return this.irr.aux;
+    // a record's auxiliary is its own verb's, not its compounds' (venir: être; prévenir, convenir: avoir); those go by
+    // ETRE_VERBS, which names devenir, revenir, parvenir and the rest
+    if (this.irr.aux && !this.prefix) return this.irr.aux;
     return ETRE_VERBS.has(this.infinitive) ? 'être' : 'avoir';
   }
 }

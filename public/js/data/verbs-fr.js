@@ -109,6 +109,31 @@ export const IRREGULARS = {
     subjonctifStem: 'dis',
     participePasse: 'dit',
   },
+  // dire's compounds take vous -disez; only dire and redire have -dites (Bescherelle, Wiktionary)
+  interdire: {
+    present: ['interdis', 'interdis', 'interdit', 'interdisons', 'interdisez', 'interdisent'],
+    passeSimpleStem: 'interd', passeSimpleType: 'i',
+    subjonctifStem: 'interdis',
+    participePasse: 'interdit',
+  },
+  prédire: {
+    present: ['prédis', 'prédis', 'prédit', 'prédisons', 'prédisez', 'prédisent'],
+    passeSimpleStem: 'préd', passeSimpleType: 'i',
+    subjonctifStem: 'prédis',
+    participePasse: 'prédit',
+  },
+  contredire: {
+    present: ['contredis', 'contredis', 'contredit', 'contredisons', 'contredisez', 'contredisent'],
+    passeSimpleStem: 'contred', passeSimpleType: 'i',
+    subjonctifStem: 'contredis',
+    participePasse: 'contredit',
+  },
+  médire: {
+    present: ['médis', 'médis', 'médit', 'médisons', 'médisez', 'médisent'],
+    passeSimpleStem: 'méd', passeSimpleType: 'i',
+    subjonctifStem: 'médis',
+    participePasse: 'médit',
+  },
   pouvoir: {
     present: ['peux', 'peux', 'peut', 'pouvons', 'pouvez', 'peuvent'],
     futurStem: 'pourr',
@@ -227,6 +252,13 @@ export const IRREGULARS = {
     subjonctifStem: 'écriv',
     participePasse: 'écrit',
   },
+  // the base of inscrire, prescrire, souscrire, transcrire, circonscrire, which are not é-crire
+  scrire: {
+    present: ['scris', 'scris', 'scrit', 'scrivons', 'scrivez', 'scrivent'],
+    passeSimpleStem: 'scriv', passeSimpleType: 'i',
+    subjonctifStem: 'scriv',
+    participePasse: 'scrit',
+  },
   lire: {
     present: ['lis', 'lis', 'lit', 'lisons', 'lisez', 'lisent'],
     passeSimpleStem: 'l', passeSimpleType: 'u',
@@ -268,6 +300,18 @@ export const IRREGULARS = {
     passeSimpleStem: 'craign', passeSimpleType: 'i',
     subjonctifStem: 'craign',
     participePasse: 'craint',
+  },
+  plaindre: {
+    present: ['plains', 'plains', 'plaint', 'plaignons', 'plaignez', 'plaignent'],
+    passeSimpleStem: 'plaign', passeSimpleType: 'i',
+    subjonctifStem: 'plaign',
+    participePasse: 'plaint',
+  },
+  contraindre: {
+    present: ['contrains', 'contrains', 'contraint', 'contraignons', 'contraignez', 'contraignent'],
+    passeSimpleStem: 'contraign', passeSimpleType: 'i',
+    subjonctifStem: 'contraign',
+    participePasse: 'contraint',
   },
   peindre: {
     present: ['peins', 'peins', 'peint', 'peignons', 'peignez', 'peignent'],
@@ -493,7 +537,7 @@ export const IRREGULARS = {
  * the prefix stuck onto every form.
  */
 export const PREFIXABLE = [
-  'prendre', 'mettre', 'venir', 'tenir', 'dire', 'faire', 'écrire',
+  'prendre', 'mettre', 'venir', 'tenir', 'dire', 'faire', 'écrire', 'scrire',
   'lire', 'voir', 'courir', 'ouvrir', 'couvrir', 'offrir', 'souffrir', 'battre', 'rompre',
   'connaître', 'paraître', 'naître', 'croître', 'vivre', 'suivre', 'rire', 'plaire', 'taire',
   'craindre', 'peindre', 'atteindre', 'éteindre', 'joindre', 'mourir', 'quérir', 'valoir',

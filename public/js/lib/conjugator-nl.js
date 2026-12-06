@@ -542,7 +542,8 @@ class DutchVerb {
  */
 function withGe(form) {
   const first = form[0];
-  if ('eiu'.includes(first) && !/^(?:ij|ui)/.test(form)) {
+  // ge + e, i, u would read as one sound (eu, ei) without the trema: geërfd, geïnd, geüit; ij is one letter (geijkt)
+  if ('eiu'.includes(first) && !/^ij/.test(form)) {
     return `ge${{ e: 'ë', i: 'ï', u: 'ü' }[first]}${form.slice(1)}`;
   }
   return `ge${form}`;

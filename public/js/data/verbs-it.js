@@ -147,6 +147,8 @@ export const IRREGULARS = {
     futuroStem: 'verr',
     remotoStrong: 'venn',
     participio: 'venuto',
+    // and its compounds after it: conveniente, proveniente, diveniente
+    participioPresente: 'veniente',
   },
   tenere: {
     presente: ['tengo', 'tieni', 'tiene', 'teniamo', 'tenete', 'tengono'],
@@ -398,7 +400,12 @@ export const PREFIXABLE = [
  */
 export const NOT_DERIVED = new Set([
   'ardire', 'ordire', 'blandire', 'brandire', 'condire', 'stridere', 'provvedere',
+  // regular -isc- verbs that only end like dire (spedii, spedito; not spedissi, spedetto): checked against Wiktionary
+  'spedire', 'impedire', 'obbedire', 'ubbidire', 'tradire', 'gradire', 'erudire', 'esaudire', 'seppellire',
 ]);
+
+/** -ire verbs whose present participle is -iente, not -ente (obbediente, puniente): from Wiktionary. */
+export const IENTE_VERBS = new Set(['obbedire', 'ubbidire', 'impedire', 'punire']);
 
 /**
  * Verbs whose compound tenses take *essere*, plus every reflexive verb.
@@ -412,7 +419,7 @@ export const NOT_DERIVED = new Set([
  * usually takes avere, *mantenere* always does.
  */
 export const ESSERE_VERBS = new Set([
-  'essere', 'stare', 'andare', 'venire', 'divenire', 'avvenire', 'svenire',
+  'essere', 'stare', 'andare', 'venire', 'divenire', 'avvenire', 'svenire', 'sopravvivere', 'bisognare',
   'provenire', 'intervenire', 'arrivare', 'partire', 'ripartire', 'uscire',
   'riuscire', 'entrare', 'rientrare', 'tornare', 'ritornare', 'restare', 'rimanere',
   'nascere', 'rinascere', 'morire', 'diventare', 'cadere', 'accadere', 'scadere',

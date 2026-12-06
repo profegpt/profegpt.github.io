@@ -5,3 +5,4 @@ npm-debug.log*
 appscript/dist/
 appscript/.clasp.json
 _site/
+.cache/

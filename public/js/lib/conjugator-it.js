@@ -37,7 +37,7 @@
  */
 
 import {
-  ESSERE_VERBS, IRREGULARS, ISC_VERBS, NOT_DERIVED, PREFIXABLE, STRESSED_IARE,
+  ESSERE_VERBS, IENTE_VERBS, IRREGULARS, ISC_VERBS, NOT_DERIVED, PREFIXABLE, STRESSED_IARE,
 } from '../data/verbs-it.js';
 
 export const PERSONS = ['io', 'tu', 'lui', 'noi', 'voi', 'loro'];
@@ -361,6 +361,7 @@ class ItalianVerb {
     if (this.irr.participioPresente !== undefined) {
       return this.irr.participioPresente === null ? null : this.prefix + this.irr.participioPresente;
     }
+    if (IENTE_VERBS.has(this.infinitive)) return `${this.stem}iente`;
     return this.stem + (this.theme === 'a' ? 'ante' : 'ente');
   }
 

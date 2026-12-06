@@ -221,6 +221,21 @@ checked += 1;
 if (conjugate('').ok) failures.push('empty input: should be rejected');
 
 // --- report ----------------------------------------------------------------
+// --- checked against Wiktionary (every listed verb, December 2026) ---------------------
+// inscrire is not é-crire: inscrivons, inscrit
+expect('inscrire', 'indicatif.present', ['inscris', 'inscris', 'inscrit', 'inscrivons', 'inscrivez', 'inscrivent']);
+expect('inscrire', 'formes.participePasse', 'inscrit');
+// plaindre is conjugated like craindre
+expect('plaindre', 'indicatif.present', ['plains', 'plains', 'plaint', 'plaignons', 'plaignez', 'plaignent']);
+expect('plaindre', 'formes.participePasse', 'plaint');
+// a compound of venir does not take venir's auxiliary: prévenir takes avoir
+expect('prévenir', 'indicatif.passeCompose.je', 'ai prévenu');
+expect('devenir', 'indicatif.passeCompose.je', 'suis devenu(e)');
+// only dire and redire have vous -dites
+expect('interdire', 'indicatif.present.vous', 'interdisez');
+expect('prédire', 'indicatif.present.vous', 'prédisez');
+expect('redire', 'indicatif.present.vous', 'redites');
+
 if (failures.length) {
   console.error(`\n✗ ${failures.length} of ${checked} French conjugation checks failed:\n`);
   for (const failure of failures) console.error(`  ${failure}`);

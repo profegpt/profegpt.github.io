@@ -365,12 +365,13 @@ class GermanVerb {
   konjunktiv1() {
     if (this.irr.konjunktiv1) return this.own(this.irr.konjunktiv1);
     const { stem } = this;
-    // -eln and -ern keep their own shape: sammle, sammelst, sammle; wandere, wanderst, wandere.
+    // -eln and -ern take the Konjunktiv endings on their own shape, -eln dropping its e as in ich sammle:
+    // sammle, sammlest, sammle, sammeln, sammlet; wandere, wanderest, wandere, wandern, wanderet (Wiktionary)
     if (this.kind === 'eln') {
-      const short = `${stem.slice(0, -2)}le`;
-      return [short, `${stem}st`, short, this.core, `${stem}t`, this.core];
+      const short = stem.slice(0, -2);
+      return [`${short}le`, `${short}lest`, `${short}le`, this.core, `${short}let`, this.core];
     }
-    if (this.kind === 'ern') return [`${stem}e`, `${stem}st`, `${stem}e`, this.core, `${stem}t`, this.core];
+    if (this.kind === 'ern') return [`${stem}e`, `${stem}est`, `${stem}e`, this.core, `${stem}et`, this.core];
     return KONJUNKTIV1.map((ending) => join(stem, ending));
   }
 

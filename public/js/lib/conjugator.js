@@ -98,8 +98,30 @@ function accentLastVowel(word) {
   return word;
 }
 
+/**
+ * Syllables, by Spanish spelling: a run of vowels is one syllable unless an accented weak vowel (í, ú) or two strong
+ * vowels (a, e, o) side by side split it: rí-e, le-o, but rio, cuer-da.
+ */
 function syllableCount(word) {
-  return (word.match(/[aeiouáéíóú]+/g) || []).length;
+  let count = 0;
+  for (const run of word.match(/[aeiouáéíóúü]+/g) || []) {
+    count += 1;
+    for (let i = 1; i < run.length; i += 1) {
+      const a = run[i - 1]; const b = run[i];
+      if (/[íú]/.test(a) || /[íú]/.test(b) || (/[aeoáéó]/.test(a) && /[aeoáéó]/.test(b))) count += 1;
+    }
+  }
+  return count;
+}
+
+/** The vowel a monosyllable is stressed on: the strong one of a diphthong (riáis, rió), else the last (huí). */
+function accentNucleus(word) {
+  const runs = [...word.matchAll(/[aeiouü]+/g)];
+  const last = runs[runs.length - 1];
+  if (!last) return word;
+  const strong = [...last[0]].map((ch, i) => (/[aeo]/.test(ch) ? i : -1)).filter((i) => i >= 0).pop();
+  const at = last.index + (strong ?? last[0].length - 1);
+  return word.slice(0, at) + (ACCENTS[word[at]] ?? word[at]) + word.slice(at + 1);
 }
 
 /**
@@ -114,7 +136,14 @@ function shiftStem(stem, from, to) {
   return head + replacement + stem.slice(at + from.length);
 }
 
+/**
+ * The 2010 spelling (RAE): a form of one syllable is written without an accent even where ui sounds as two vowels,
+ * so huir gives huis, hui (but construís, construí, of two syllables).
+ */
+const oneSyllable = (form) => (typeof form === 'string' ? form.replace(/^([^aeiouáéíóú]*u)í(s?)$/, '$1i$2') : form);
+
 function row(forms) {
+  forms = forms.map(oneSyllable);
   return Object.fromEntries(PERSONS.map((person, index) => [person, forms[index] ?? null]));
 }
 
@@ -167,7 +196,7 @@ function findIrregular(verb) {
 function prefixImperative(form, prefix, base) {
   if (!prefix) return form;
   if (base === 'decir') return null; // predecir → predice, not "predí"
-  if (syllableCount(form) === 1 && /[ns]$|[aeiou]$/.test(form)) return prefix + accentLastVowel(form);
+  if (!/[áéíóú]/.test(form) && syllableCount(form) === 1 && /[ns]$|[aeiou]$/.test(form)) return prefix + accentNucleus(form);
   return prefix + form;
 }
 
@@ -178,8 +207,9 @@ function prefixImperative(form, prefix, base) {
 function prefixForm(form, prefix) {
   if (!prefix || form == null) return form;
   const unaccented = !/[áéíóú]/.test(form);
-  if (unaccented && syllableCount(form) === 1 && VOWELS.includes(form.slice(-1))) {
-    return prefix + accentLastVowel(form);
+  // a word stressed on its last syllable that ends in a vowel, n or s is written with the accent (sonrió, sonriáis)
+  if (unaccented && syllableCount(form) === 1 && /[aeiouns]$/.test(form) && /[aeiou][^aeiou]*$/.test(form) && syllableCount(prefix + form) > 1) {
+    return prefix + accentNucleus(form);
   }
   return prefix + form;
 }
