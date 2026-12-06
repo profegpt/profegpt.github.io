@@ -39,3 +39,20 @@ export function accentedForm(typed, candidates) {
       && foldAccents(candidate) === target
       && hasDiacritic(candidate)) ?? null;
 }
+
+/**
+ * The typed word with ñ for n, most likely first. To the RAE ñ is a letter of its own, so its suggestions never offer
+ * niña for nina; these are the same word once accents are folded, so the narrow rule above still holds. A ñ almost
+ * always stands between vowels (niña, mañana, año, montaña) and hardly ever starts a word, so an n between vowels is
+ * tried first, then one after a vowel, the first letter last. Only a few are worth a lookup.
+ */
+export function eneVariants(typed, limit = 2) {
+  const word = String(typed ?? '');
+  const vowel = (ch) => /[aeiouáéíóúü]/.test(ch ?? '');
+  const places = [];
+  for (let i = word.indexOf('n'); i >= 0; i = word.indexOf('n', i + 1)) {
+    places.push({ i, rank: vowel(word[i - 1]) && vowel(word[i + 1]) ? 0 : vowel(word[i - 1]) ? 1 : i === 0 ? 3 : 2 });
+  }
+  return places.sort((a, b) => a.rank - b.rank || a.i - b.i).slice(0, limit)
+    .map(({ i }) => `${word.slice(0, i)}ñ${word.slice(i + 1)}`);
+}

@@ -5,7 +5,7 @@ import { fetchWikizionario, WIKIZIONARIO_CREDIT } from '../dictionary-it.js';
 import { fetchWiktionaryDe, WIKTIONARY_DE_CREDIT } from '../dictionary-de.js';
 import { fetchWikiWoordenboek, WIKIWOORDENBOEK_CREDIT } from '../dictionary-nl.js';
 import { fetchWikcionario, WIKCIONARIO_CREDIT } from '../dictionary-pt.js';
-import { accentedForm } from '../accents.js';
+import { accentedForm, eneVariants } from '../accents.js';
 import { studyOf } from '../study.js';
 
 export const router = Router();
@@ -407,6 +407,24 @@ async function lookupSpanish(word, english) {
         lookup = second;
         corrected = { from: word, to: accented };
       }
+    }
+  }
+
+  // nina for niña: the RAE never suggests ñ for n, so the word with ñ in place of its first n is tried, and its own
+  // accented spelling if the RAE suggests one (compania -> compañia -> compañía). Two lookups at most: the anonymous
+  // RAE allowance is small.
+  if (!lookup.found && /n/.test(word)) {
+    const [candidate] = eneVariants(word, 1);
+    let second = await fetchRae(candidate).catch(() => null);
+    let spelled = candidate;
+    if (second && !second.found) {
+      const accented = accentedForm(candidate, second.suggestions);
+      second = accented ? await fetchRae(accented).catch(() => null) : null;
+      spelled = accented;
+    }
+    if (second?.found) {
+      lookup = second;
+      corrected = { from: word, to: spelled };
     }
   }
 

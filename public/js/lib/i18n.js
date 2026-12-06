@@ -223,6 +223,8 @@ const SPANISH = {
     noResults: two('Sin resultados', 'No results'),
     didYouMean: two('¿Quisiste decir?', 'Did you mean?'),
     corrected: two('Buscando «{to}». «{from}» no lleva tilde.', 'Showing “{to}”. “{from}” is missing its accent.'),
+    correctedEne: two('Buscando «{to}». Se escribe con ñ.', 'Showing “{to}”. It is spelled with ñ.'),
+    correctedBoth: two('Buscando «{to}». Se escribe con ñ y con tilde.', 'Showing “{to}”. It is spelled with ñ and an accent.'),
     synonyms: two('Sinónimos', 'Synonyms'),
     antonyms: two('Antónimos', 'Antonyms'),
     locutions: two('Locuciones y expresiones', 'Phrases and expressions'),

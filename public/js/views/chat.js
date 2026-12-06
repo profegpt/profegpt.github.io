@@ -63,7 +63,7 @@ export function renderChat(main) {
       } else if (block.type === 'links') {
         target.appendChild(el('div', { class: 'wordlist' },
           el('span', {}, block.label),
-          ...block.items.map((item) => el('a', { class: 'chip', href: item.href, 'data-link': '' }, item.label))));
+          ...block.items.map((item) => el('a', { class: 'textlink', href: item.href, 'data-link': '' }, item.label))));
       }
     }
   }

@@ -646,28 +646,15 @@ input[type="checkbox"]:checked {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
-.wordlist { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; margin-top: var(--sp-4); font-size: var(--t-small); color: var(--text-dim); }
+.wordlist { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: baseline; margin-top: var(--sp-4); font-size: var(--t-small); color: var(--text-dim); }
 .wordlist > span:first-child { font-size: var(--t-cap); font-weight: 800; color: var(--text-faint); }
 
-/* chips */
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-2);
-  padding: var(--sp-1) var(--sp-3);
-  border-radius: 999px;
-  background: var(--panel-soft);
-  color: var(--text-dim);
-  font-size: var(--t-cap);
-  font-weight: 800;
-  white-space: nowrap;
-}
-a.chip { color: var(--brand); background: var(--brand-wash); }
-a.chip:hover { color: var(--brand-dark); }
-.chip--es { background: var(--brand-wash); color: var(--brand-dark); }
-.chip--warn { background: var(--gold-wash); color: #a07200; }
-:root[data-theme="dark"] .chip--es { color: var(--brand-light); }
-:root[data-theme="dark"] .chip--warn { color: var(--gold); }
+/* no chips: what kind of word something is reads as one plain line under its name, and a word to look up or a page to
+   open is a plain link, in the brand colour, never a box */
+.facts { margin: var(--sp-2) 0 0; color: var(--text-dim); }
+.textlink { padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--brand); text-transform: none; cursor: pointer; }
+.textlink:hover { color: var(--brand-dark); text-decoration: underline; text-underline-offset: 3px; }
+.wordlist--centred { justify-content: center; margin-top: var(--sp-5); }
 
 /* --- verb card and conjugation tables ------------------------------------------- */
 
@@ -683,7 +670,6 @@ a.chip:hover { color: var(--brand-dark); }
 }
 .verbcard h2 { font-family: var(--display); font-weight: 700; font-size: var(--t-h1); letter-spacing: -0.02em; color: var(--text); }
 .verbcard__gloss { margin-top: var(--sp-1); color: var(--text-dim); font-size: var(--t-body); }
-.verbcard__tags { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-4); }
 .verbcard__forms { display: grid; gap: var(--sp-2); min-width: 260px; }
 .verbcard__forms > div { display: flex; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-2) var(--sp-3); border-radius: var(--radius-sm); background: var(--panel-soft); font-size: var(--t-small); }
 .verbcard__forms > div span:first-child { color: var(--text-faint); font-size: var(--t-cap); font-weight: 800; }
@@ -815,7 +801,6 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
   font-size: var(--t-small);
 }
 :root[data-theme="dark"] .sense__num { color: var(--brand-light); }
-.sense__tags { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-bottom: var(--sp-2); }
 .sense__def { font-size: var(--t-body); font-weight: 700; line-height: 1.55; }
 .sense__original { margin-top: var(--sp-2); color: var(--text-dim); font-size: var(--t-small); font-style: italic; }
 .sense__note { margin-top: var(--sp-2); color: var(--text-dim); font-size: var(--t-small); }
@@ -1350,8 +1335,6 @@ a[data-link] { cursor: pointer; }
 .idioms__item, .translator__down, .notice, .sense__example, .verbcard__forms > div {
   border: 2px solid var(--line); background: var(--bg); color: var(--text);
 }
-.chip, a.chip, .chip--es, .chip--warn { border: 2px solid var(--line); background: var(--bg); color: var(--muted); }
-a.chip { color: var(--brand); }
 .sense__num { background: var(--bg); border: 2px solid var(--line); color: var(--brand); }
 table.conj thead th, table.conj tbody th, table.md-table thead th { background: var(--bg); }
 table.conj tbody tr:hover td { background: var(--bg); }

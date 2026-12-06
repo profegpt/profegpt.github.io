@@ -486,29 +486,25 @@ export function renderConjugator(main) {
 function verbCard(result, glosses) {
   const { moods, nonFinite, stemChangeLabels } = engine();
   const gloss = glosses.get(result.verb);
-  const tags = [];
-
-  tags.push(el('span', { class: 'chip' }, className(result.class, 'chip')));
-  if (result.flags.irregular) tags.push(el('span', { class: 'chip chip--warn' }, t('conjugator.irregular')));
-  if (result.flags.stemChange) {
-    tags.push(el('span', { class: 'chip chip--es' },
-      t('conjugator.stemChange', { change: stemChangeLabels[result.flags.stemChange] ?? result.flags.stemChange })));
-  }
-  if (result.flags.ortho) tags.push(el('span', { class: 'chip' }, t('conjugator.spelling', { change: result.flags.ortho })));
-  if (result.flags.derivedFrom) tags.push(el('span', { class: 'chip' }, t('conjugator.likeVerb', { verb: result.flags.derivedFrom })));
-  // A German or Dutch prefix that comes off and goes to the end of the clause.
-  if (result.flags.separable) tags.push(el('span', { class: 'chip' }, t('conjugator.separable', { prefix: result.flags.separable })));
-  if (result.pronominal) tags.push(el('span', { class: 'chip' }, t('conjugator.pronominal')));
-  // Which auxiliary a French or Italian verb takes is half of learning its compound
-  // tenses, so it earns a chip of its own.
-  if (result.auxiliary) tags.push(el('span', { class: 'chip chip--es' }, t('conjugator.auxiliary', { aux: result.auxiliary })));
+  // what kind of verb it is, as one plain line of facts under its meaning (no chips); the auxiliary a French or Italian
+  // verb takes is half of learning its compound tenses, a German or Dutch prefix that comes off goes to the clause's end
+  const facts = [
+    className(result.class, 'chip'),
+    result.flags.irregular ? t('conjugator.irregular') : null,
+    result.flags.stemChange ? t('conjugator.stemChange', { change: stemChangeLabels[result.flags.stemChange] ?? result.flags.stemChange }) : null,
+    result.flags.ortho ? t('conjugator.spelling', { change: result.flags.ortho }) : null,
+    result.flags.derivedFrom ? t('conjugator.likeVerb', { verb: result.flags.derivedFrom }) : null,
+    result.flags.separable ? t('conjugator.separable', { prefix: result.flags.separable }) : null,
+    result.pronominal ? t('conjugator.pronominal') : null,
+    result.auxiliary ? t('conjugator.auxiliary', { aux: result.auxiliary }) : null,
+  ].filter(Boolean).join(', ');
 
   const forms = result.table[moods.forms];
   return el('div', { class: 'verbcard' },
     el('div', {},
       el('h2', {}, result.input),
       el('p', { class: 'verbcard__gloss' }, result.definition || (gloss ? `“${gloss}”` : t('conjugator.fullTable'))),
-      el('div', { class: 'verbcard__tags' }, tags)),
+      el('p', { class: 'facts' }, facts)),
     el('div', { class: 'verbcard__forms' },
       ...nonFinite.map(([label, key]) => formRow(t(label), forms[key] || '-'))));
 }

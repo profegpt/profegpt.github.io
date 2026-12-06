@@ -101,7 +101,7 @@ ok('while Spanish stays the default', /from=spa/.test(requested), requested);
 // "jamon" is not in any dictionary; "jamón" is. The lookup used to fail and the
 // question went to a language model, spending one of the reader's free five to
 // be told something the dictionary knew.
-const { accentedForm, foldAccents } = await import('../server/accents.js');
+const { accentedForm, eneVariants, foldAccents } = await import('../server/accents.js');
 
 for (const [typed, candidates, expected, why] of [
   ['jamon', ['jamón'], 'jamón', 'the RAE suggests it in its own 404'],
@@ -120,6 +120,12 @@ for (const [typed, candidates, expected, why] of [
 ok('folding strips accents', foldAccents('jamón') === 'jamon');
 ok('and lowercases', foldAccents('École') === 'ecole');
 ok('and leaves a plain word alone', foldAccents('perro') === 'perro');
+
+// typed without ñ: the RAE never suggests ñ for n, so the likeliest ñ spelling is tried first (between vowels, never the
+// first letter): nina -> niña, manana -> mañana, ano -> año
+for (const [typed, expected] of [['nina', 'niña'], ['manana', 'mañana'], ['ano', 'año'], ['montana', 'montaña'], ['ninos', 'niños'], ['compania', 'compañia']]) {
+  ok(`ñ for n: "${typed}" tries ${expected} first`, eneVariants(typed, 1)[0] === expected, String(eneVariants(typed, 1)));
+}
 
 if (failures.length) {
   console.error(`\n✗ ${failures.length} of ${checked} corpus checks failed:\n`);

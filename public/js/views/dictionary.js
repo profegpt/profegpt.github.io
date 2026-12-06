@@ -29,12 +29,12 @@ const LABELS = {
       'proper noun': ['nombre propio', 'proper noun'],
     },
     genders: {
-      masculine: ['m.', 'masc.'],
-      feminine: ['f.', 'fem.'],
-      masculine_and_feminine: ['m. y f.', 'masc. & fem.'],
-      ambiguous: ['amb.', 'ambiguous'],
-      common: ['com.', 'common'],
-      neuter: ['n.', 'neuter'],
+      masculine: ['masculino', 'masculine'],
+      feminine: ['femenino', 'feminine'],
+      masculine_and_feminine: ['masculino y femenino', 'masculine and feminine'],
+      ambiguous: ['ambiguo', 'ambiguous'],
+      common: ['común', 'common'],
+      neuter: ['neutro', 'neuter'],
     },
     verbKinds: {
       transitive: ['transitivo', 'transitive'],
@@ -63,12 +63,12 @@ const LABELS = {
       'proper noun': ['nom propre', 'proper noun'],
     },
     genders: {
-      masculine: ['m.', 'masc.'],
-      feminine: ['f.', 'fem.'],
-      masculine_and_feminine: ['m. et f.', 'masc. & fem.'],
-      ambiguous: ['amb.', 'ambiguous'],
-      common: ['com.', 'common'],
-      neuter: ['n.', 'neuter'],
+      masculine: ['masculin', 'masculine'],
+      feminine: ['féminin', 'feminine'],
+      masculine_and_feminine: ['masculin et féminin', 'masculine and feminine'],
+      ambiguous: ['ambigu', 'ambiguous'],
+      common: ['commun', 'common'],
+      neuter: ['neutre', 'neuter'],
     },
     verbKinds: {
       transitive: ['transitif', 'transitive'],
@@ -98,12 +98,12 @@ const LABELS = {
       'proper noun': ['nome proprio', 'proper noun'],
     },
     genders: {
-      masculine: ['m.', 'masc.'],
-      feminine: ['f.', 'fem.'],
-      masculine_and_feminine: ['m. e f.', 'masc. & fem.'],
-      ambiguous: ['amb.', 'ambiguous'],
-      common: ['com.', 'common'],
-      neuter: ['n.', 'neuter'],
+      masculine: ['maschile', 'masculine'],
+      feminine: ['femminile', 'feminine'],
+      masculine_and_feminine: ['maschile e femminile', 'masculine and feminine'],
+      ambiguous: ['ambiguo', 'ambiguous'],
+      common: ['comune', 'common'],
+      neuter: ['neutro', 'neuter'],
     },
     verbKinds: {
       transitive: ['transitivo', 'transitive'],
@@ -134,14 +134,14 @@ const LABELS = {
       particle: ['Partikel', 'particle'],
     },
     genders: {
-      masculine: ['m.', 'masc.'],
-      feminine: ['f.', 'fem.'],
-      masculine_and_feminine: ['m. und f.', 'masc. & fem.'],
+      masculine: ['maskulin', 'masculine'],
+      feminine: ['feminin', 'feminine'],
+      masculine_and_feminine: ['maskulin und feminin', 'masculine and feminine'],
       masculine_and_neuter: ['m. und n.', 'masc. & neut.'],
       feminine_and_neuter: ['f. und n.', 'fem. & neut.'],
       ambiguous: ['m., f. und n.', 'all genders'],
       common: ['utrum', 'common'],
-      neuter: ['n.', 'neuter'],
+      neuter: ['neutral', 'neuter'],
     },
     verbKinds: {
       transitive: ['transitiv', 'transitive'],
@@ -171,13 +171,13 @@ const LABELS = {
       'proper noun': ['eigennaam', 'proper noun'],
     },
     genders: {
-      masculine: ['m.', 'masc.'],
-      feminine: ['v.', 'fem.'],
-      masculine_and_feminine: ['m. en v.', 'masc. & fem.'],
+      masculine: ['mannelijk', 'masculine'],
+      feminine: ['vrouwelijk', 'feminine'],
+      masculine_and_feminine: ['mannelijk en vrouwelijk', 'masculine and feminine'],
       ambiguous: ['de of het', 'de or het'],
       // A de-word whose gender the dictionary does not split further.
       common: ['de-woord', 'common'],
-      neuter: ['o.', 'neuter'],
+      neuter: ['onzijdig', 'neuter'],
     },
     verbKinds: {
       transitive: ['overgankelijk', 'transitive'],
@@ -207,12 +207,12 @@ const LABELS = {
       'proper noun': ['nome próprio', 'proper noun'],
     },
     genders: {
-      masculine: ['m.', 'masc.'],
-      feminine: ['f.', 'fem.'],
-      masculine_and_feminine: ['m. e f.', 'masc. & fem.'],
-      ambiguous: ['amb.', 'ambiguous'],
-      common: ['com.', 'common'],
-      neuter: ['n.', 'neuter'],
+      masculine: ['masculino', 'masculine'],
+      feminine: ['feminino', 'feminine'],
+      masculine_and_feminine: ['masculino e feminino', 'masculine and feminine'],
+      ambiguous: ['ambíguo', 'ambiguous'],
+      common: ['comum', 'common'],
+      neuter: ['neutro', 'neuter'],
     },
     verbKinds: {
       transitive: ['transitivo', 'transitive'],
@@ -334,10 +334,10 @@ function renderMiss(word, error, search) {
       pt: `Não encontrei «${word}».`,
     }[studyLang()] || `No encontré "${word}".`),
     suggestions.length
-      ? el('div', { class: 'wordlist', style: { justifyContent: 'center', marginTop: '18px' } },
+      ? el('div', { class: 'wordlist wordlist--centred' },
         el('span', {}, t('dictionary.didYouMean')),
         ...suggestions.slice(0, 8).map((suggestion) =>
-          el('button', { type: 'button', onclick: () => search(suggestion) }, suggestion)))
+          el('button', { class: 'textlink', type: 'button', onclick: () => search(suggestion) }, suggestion)))
       : null);
 }
 
@@ -411,9 +411,14 @@ function renderEntry(data, search) {
   // Say when the word looked up was not quite the word typed. Only ever the
   // same word with its accents put back — see server/accents.js — but the
   // reader should still be told, since the accent is part of the spelling.
+  // what the typed word was missing: its ñ (nina, niña), its accent (jamon, jamón), or both (compania, compañía)
   if (data.corrected) {
-    wrap.appendChild(el('p', { class: 'notice' },
-      t('dictionary.corrected', { from: data.corrected.from, to: data.corrected.to })));
+    const { from, to } = data.corrected;
+    const ene = to.includes('ñ') && !from.includes('ñ');
+    const accent = to.replace(/ñ/g, 'n').normalize('NFD').replace(/[\u0300-\u036f]/g, '') !== to.replace(/ñ/g, 'n');
+    const key = ene && accent ? 'dictionary.correctedBoth' : ene ? 'dictionary.correctedEne' : 'dictionary.corrected';
+    // one plain line under the word, not a box
+    wrap.appendChild(el('p', { class: 'facts' }, t(key, { from, to })));
   }
 
 
@@ -460,20 +465,20 @@ function renderEntry(data, search) {
 }
 
 function renderSense(sense, example, exampleSource, search, shown = sense.number) {
-  const tags = [];
-  if (sense.category) tags.push(el('span', { class: 'chip' }, label('categories', sense.category)));
-  if (sense.gender) tags.push(el('span', { class: 'chip' }, label('genders', sense.gender)));
-  for (const kind of String(sense.verbCategory || '').split(',').map((item) => item.trim()).filter(Boolean)) {
-    tags.push(el('span', { class: 'chip' }, label('verbKinds', kind)));
-  }
-  if (sense.usage) tags.push(el('span', { class: 'chip chip--warn' }, sense.usage));
+  // what kind of word it is, as one plain line, spelled out (no chips)
+  const facts = [
+    sense.category ? label('categories', sense.category) : null,
+    sense.gender ? label('genders', sense.gender) : null,
+    ...String(sense.verbCategory || '').split(',').map((item) => item.trim()).filter(Boolean).map((kind) => label('verbKinds', kind)),
+    sense.usage || null,
+  ].filter(Boolean).join(', ');
 
   // Every dictionary defines in its own language. In English the translation
   // leads and the original stays underneath, because the original wording is
   // the authoritative text.
   const englishDef = example?.def;
   const body = el('div', {},
-    tags.length ? el('div', { class: 'sense__tags' }, tags) : null,
+    facts ? el('p', { class: 'facts' }, facts) : null,
     el('p', { class: 'sense__def' }, englishDef || sense.description || '-'),
     englishDef ? el('p', { class: 'sense__original' }, sense.description) : null,
     ...sense.usageNotes.map((note) => el('p', { class: 'sense__note' }, note)),
@@ -499,7 +504,7 @@ function renderSense(sense, example, exampleSource, search, shown = sense.number
 function wordList(label, words, search) {
   return el('div', { class: 'wordlist' },
     el('span', {}, label),
+    // each word a plain link that looks it up; a word keeps its own case (German nouns)
     ...words.slice(0, 12).map((word) =>
-      // the same outlined button as the word of the day's "diccionario"; a word keeps its own case (German nouns)
-      el('button', { class: 'btn btn--sm wordlist__word', type: 'button', onclick: () => search(word) }, word)));
+      el('button', { class: 'textlink', type: 'button', onclick: () => search(word) }, word)));
 }
