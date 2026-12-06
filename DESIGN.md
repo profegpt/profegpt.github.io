@@ -23,8 +23,10 @@ by CSS. The keys of the accent keyboard are letters and stay lowercase. There is
 ## Buttons and boxes
 Two kinds of button: secondary (2px outline, white) and primary (filled with
 the brand colour). Every chip, key, tab and icon button is one of the two.
-A control's label is the body size, the same as what is typed in the box beside it and the text around it, with
-16px either side (about 1em, as Bootstrap, GOV.UK, GitHub's Primer and Apple's guidelines set theirs). Buttons, tabs
+A control's label is the body text, its size and its weight (Nunito 600, not bold), the same as what is typed in the
+box beside it and the text around it, so bold inside a control is emphasis that shows (a chat suggestion's marked
+phrase); a chat suggestion takes the type of the message it sits in. The accent keyboard's keys keep their heavy
+letters. 16px either side (about 1em, as Bootstrap, GOV.UK, GitHub's Primer and Apple's guidelines set theirs). Buttons, tabs
 and search boxes share one height, `--control` (48px); only the compact buttons inside a pane's bar are smaller (36px),
 their text the size of the bar's label beside them (15px). On a phone a row of tabs fills its line.
 One box thickness: every border is 2px. Every drawn icon (menu, rules,
