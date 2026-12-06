@@ -10,8 +10,8 @@ Two families: `--display` (Fredoka) for headings and the wordmark, `--sans`
 
 | Token | Size | Job |
 |---|---|---|
-| `--t-small` | 15px | interface text: buttons, the nav, labels, the footer |
-| `--t-body` | 17px | reading text, and sub-headings (in the display face) |
+| `--t-small` | 15px | the nav, labels, captions, the footer, the accent keyboard's letters |
+| `--t-body` | 17px | reading text, sub-headings (in the display face), and every control's text: buttons, tabs, chips, what is typed in a box |
 | `--t-title` | 32 to 48px | page titles, section titles, headwords |
 
 The wordmark in the header is the logo and keeps its own size. Text is never
@@ -23,6 +23,10 @@ by CSS. The keys of the accent keyboard are letters and stay lowercase. There is
 ## Buttons and boxes
 Two kinds of button: secondary (2px outline, white) and primary (filled with
 the brand colour). Every chip, key, tab and icon button is one of the two.
+A control's label is the body size, the same as what is typed in the box beside it and the text around it, with
+16px either side (about 1em, as Bootstrap, GOV.UK, GitHub's Primer and Apple's guidelines set theirs). Buttons, tabs
+and search boxes share one height, `--control` (48px); only the compact buttons inside a pane's bar are smaller (36px),
+their text the size of the bar's label beside them (15px). On a phone a row of tabs fills its line.
 One box thickness: every border is 2px. Every drawn icon (menu, rules,
 numbers, backspace, send) is a 2px line on a 24px grid, drawn by `icon()` in
 `public/js/lib/dom.js`.

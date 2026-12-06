@@ -269,14 +269,14 @@ Asked another way, I might be able to. Try one of these, or type **help** for th
     de: {
       define: (word) => `was bedeutet ${word}`,
       conjugate: (verb) => `konjugiere ${verb}`,
-      translate: (phrase) => `wie sagt man ${phrase} auf Deutsch`,
-      examples: ['konjugiere gehen', 'was bedeutet Fernweh', 'welche Form ist ging', 'der Konjunktiv II'],
+      translate: (phrase) => `wie sagt man «${phrase}» auf Deutsch`,
+      examples: ['konjugiere gehen', 'was bedeutet Fernweh', 'welche Form ist «ging»', 'der Konjunktiv II'],
     },
     en: {
       define: (word) => `what does ${word} mean`,
       conjugate: (verb) => `conjugate ${verb}`,
-      translate: (phrase) => `how do you say ${phrase} in German`,
-      examples: ['conjugate gehen', 'what does Fernweh mean', 'what form is ging', 'the Konjunktiv II'],
+      translate: (phrase) => `how do you say «${phrase}» in German`,
+      examples: ['conjugate gehen', 'what does Fernweh mean', 'what form is "ging"', 'the Konjunktiv II'],
     },
   },
 

@@ -194,14 +194,14 @@ Asked another way, I might be able to. Try one of these, or type **help** for th
     fr: {
       define: (word) => `que veut dire ${word}`,
       conjugate: (verb) => `conjugue ${verb}`,
-      translate: (phrase) => `comment dit-on ${phrase} en français`,
-      examples: ['conjugue partir', 'que veut dire flâner', 'c\'est quoi vinrent', 'le subjonctif'],
+      translate: (phrase) => `comment dit-on «${phrase}» en français`,
+      examples: ['conjugue partir', 'que veut dire flâner', 'c\'est quoi « vinrent »', 'le subjonctif'],
     },
     en: {
       define: (word) => `what does ${word} mean`,
       conjugate: (verb) => `conjugate ${verb}`,
-      translate: (phrase) => `how do you say ${phrase} in French`,
-      examples: ['conjugate partir', 'what does flâner mean', 'what is vinrent', 'the subjunctive'],
+      translate: (phrase) => `how do you say «${phrase}» in French`,
+      examples: ['conjugate partir', 'what does flâner mean', 'what is "vinrent"', 'the subjunctive'],
     },
   },
 

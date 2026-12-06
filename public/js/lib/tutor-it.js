@@ -262,14 +262,14 @@ Asked another way, I might be able to. Try one of these, or type **help** for th
     it: {
       define: (word) => `cosa vuol dire ${word}`,
       conjugate: (verb) => `coniuga ${verb}`,
-      translate: (phrase) => `come si dice ${phrase} in italiano`,
-      examples: ['coniuga partire', 'cosa vuol dire sciopero', 'che forma è fecero', 'il congiuntivo'],
+      translate: (phrase) => `come si dice «${phrase}» in italiano`,
+      examples: ['coniuga partire', 'cosa vuol dire sciopero', 'che forma è «fecero»', 'il congiuntivo'],
     },
     en: {
       define: (word) => `what does ${word} mean`,
       conjugate: (verb) => `conjugate ${verb}`,
-      translate: (phrase) => `how do you say ${phrase} in Italian`,
-      examples: ['conjugate partire', 'what does sciopero mean', 'what form is fecero', 'the subjunctive'],
+      translate: (phrase) => `how do you say «${phrase}» in Italian`,
+      examples: ['conjugate partire', 'what does sciopero mean', 'what form is "fecero"', 'the subjunctive'],
     },
   },
 

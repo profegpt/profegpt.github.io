@@ -276,14 +276,14 @@ Asked another way, I might be able to. Try one of these, or type **help** for th
     pt: {
       define: (word) => `o que significa ${word}`,
       conjugate: (verb) => `conjuga ${verb}`,
-      translate: (phrase) => `como se diz ${phrase} em português`,
-      examples: ['conjuga partir', 'o que significa saudade', 'que forma é fizeram', 'o conjuntivo'],
+      translate: (phrase) => `como se diz «${phrase}» em português`,
+      examples: ['conjuga partir', 'o que significa saudade', 'que forma é «fizeram»', 'o conjuntivo'],
     },
     en: {
       define: (word) => `what does ${word} mean`,
       conjugate: (verb) => `conjugate ${verb}`,
-      translate: (phrase) => `how do you say ${phrase} in Portuguese`,
-      examples: ['conjugate partir', 'what does saudade mean', 'what form is fizeram', 'the subjunctive'],
+      translate: (phrase) => `how do you say «${phrase}» in Portuguese`,
+      examples: ['conjugate partir', 'what does saudade mean', 'what form is "fizeram"', 'the subjunctive'],
     },
   },
 

@@ -196,14 +196,14 @@ Asked another way, I might be able to. Try one of these, or type **help** for th
     es: {
       define: (word) => `qué significa ${word}`,
       conjugate: (verb) => `conjuga ${verb}`,
-      translate: (phrase) => `cómo se dice ${phrase} en español`,
-      examples: ['conjuga salir', 'qué significa madrugar', 'qué es tuve', 'ser y estar'],
+      translate: (phrase) => `cómo se dice «${phrase}» en español`,
+      examples: ['conjuga salir', 'qué significa madrugar', 'qué es «tuve»', 'ser y estar'],
     },
     en: {
       define: (word) => `what does ${word} mean`,
       conjugate: (verb) => `conjugate ${verb}`,
-      translate: (phrase) => `how do you say ${phrase} in Spanish`,
-      examples: ['conjugate salir', 'what does madrugar mean', 'what is tuve', 'ser vs estar'],
+      translate: (phrase) => `how do you say «${phrase}» in Spanish`,
+      examples: ['conjugate salir', 'what does madrugar mean', 'what is "tuve"', 'ser vs estar'],
     },
   },
 

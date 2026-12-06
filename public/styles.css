@@ -64,6 +64,8 @@
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
   /* Type: three sizes (see DESIGN.md). */
   --t-small: 15px; --t-body: 17px; --t-title: clamp(32px, 5vw, 48px);
+  /* one height for every button, tab and search box (the compact buttons inside a pane's bar excepted) */
+  --control: 48px;
   --t-cap: var(--t-small); --t-h3: var(--t-body); --t-h2: var(--t-title); --t-h1: var(--t-title);
   --radius-xs: 8px;
   --radius-sm: 12px;
@@ -273,15 +275,15 @@ html:not([data-study="es"]) .nav__links a[data-nav="tilde"] { display: none !imp
   align-items: center;
   justify-content: center;
   gap: var(--sp-2);
-  min-height: 48px;
-  padding: 0 var(--sp-5);
+  min-height: var(--control);
+  padding: 0 var(--sp-4);
   border: 2px solid var(--line);
   border-radius: var(--radius-sm);
   background: var(--bg);
   color: var(--brand);
   font-family: var(--sans);
   font-weight: 800;
-  font-size: var(--t-small);
+  font-size: var(--t-body);
   cursor: pointer;
   white-space: nowrap;
 }
@@ -291,8 +293,8 @@ html:not([data-study="es"]) .nav__links a[data-nav="tilde"] { display: none !imp
 .btn--primary { border-color: var(--brand); background: var(--brand); color: #fff; }
 .btn--primary:hover { background: #63a8f6; color: #fff; }
 
-.btn--lg { min-height: 54px; padding: 0 var(--sp-5); font-size: var(--t-small); border-radius: var(--radius); }
-.btn--sm { min-height: 36px; padding: 0 var(--sp-4); font-size: var(--t-cap); border-radius: var(--radius-sm); }
+.btn--lg { min-height: var(--control); padding: 0 var(--sp-4); font-size: var(--t-body); border-radius: var(--radius); }
+.btn--sm { min-height: 36px; padding: 0 var(--sp-3); font-size: var(--t-small); border-radius: var(--radius-sm); }
 
 /* --- the word of the day ---------------------------------------------------- */
 
@@ -518,7 +520,7 @@ html:not([data-study="es"]) .nav__links a[data-nav="tilde"] { display: none !imp
 .finder__form input {
   flex: 1;
   min-width: 0;
-  height: 54px;
+  height: var(--control);
   padding: 0 var(--sp-4);
   border: 2px solid var(--line);
   border-radius: var(--radius-sm);
@@ -529,7 +531,7 @@ html:not([data-study="es"]) .nav__links a[data-nav="tilde"] { display: none !imp
 }
 .finder__form input:focus { border-color: var(--brand); background: var(--bg); }
 .finder__form input::placeholder { color: var(--text-faint); font-weight: 600; }
-.finder__form .btn { min-height: 54px; }
+.finder__form .btn { min-height: var(--control); }
 
 /* Word buttons: small Duolingo tiles. */
 .features__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5); }
@@ -584,7 +586,7 @@ html:not([data-study="es"]) .nav__links a[data-nav="tilde"] { display: none !imp
   color: var(--text-faint);
 }
 .search__field:focus-within { border-color: var(--brand); background: var(--bg); }
-.search__field input { flex: 1; min-width: 0; height: 50px; border: 0; background: none; color: var(--text); font-size: var(--t-body); font-weight: 700; outline: none; }
+.search__field input { flex: 1; min-width: 0; height: calc(var(--control) - 4px); border: 0; background: none; color: var(--text); font-size: var(--t-body); font-weight: 700; outline: none; }
 .search__field input::placeholder { color: var(--text-faint); font-weight: 600; }
 .search__field input::-webkit-search-cancel-button { display: none; }
 
@@ -611,7 +613,7 @@ html:not([data-study="es"]) .nav__links a[data-nav="tilde"] { display: none !imp
 /* Tabs as a row of Duolingo buttons; the chosen one goes blue. */
 .tabs { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
 .tabs > button {
-  min-height: 44px;
+  min-height: var(--control);
   padding: 0 var(--sp-4);
   border: 2px solid var(--line);
   border-radius: var(--radius-sm);
@@ -894,6 +896,7 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
    asked. Each is a Duolingo answer tile; clicking asks it. */
 .suggestions { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-2); margin: var(--sp-1) 0 var(--sp-1); }
 .suggestions__item {
+  min-height: var(--control);
   padding: var(--sp-2) var(--sp-4);
   border: 2px solid var(--line);
   border-radius: var(--radius-sm);
@@ -1135,6 +1138,8 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
 /* On a phone the page links move to a row of their own under the logo; Switch
    language and settings stay on the top line. */
 @media (max-width: 760px) {
+  /* a row of tabs fills its line, as Canere's do: no ragged edge */
+  .tabs > button { flex: 1 1 auto; }
   html:not(.is-tilde) .nav__inner { flex-wrap: wrap; row-gap: 0; padding-top: var(--sp-3); }
   html:not(.is-tilde) .nav__right { display: contents; }
   html:not(.is-tilde) .nav__brand { order: 1; }
@@ -1227,9 +1232,12 @@ h1, h2, h3, .section__title, .mood__title { text-transform: lowercase; }
   border-radius: var(--radius-sm);
   background: var(--bg);
   color: var(--text);
-  font-size: var(--t-small);
+  font-size: var(--t-body);
   font-weight: 800;
 }
+/* a control's text is the body size, the size of what is typed beside it; the keyboard's letters, the icon buttons and
+   the compact buttons in a pane's bar (beside its 15px label) keep the small size */
+.key, .swap, .speak, .nav__settings, .btn--sm { font-size: var(--t-small); }
 .btn:hover, .chip:hover, .swap:hover, .speak:hover, .key:hover, .tabs > button:hover, .starters button:hover,
 .suggestions__item:hover, .nav__settings:hover, .settings__choice:hover, .nav__switch:hover, .wotd-gallery__chip:hover {
   border-color: var(--brand); background: var(--bg); color: var(--brand);
@@ -1668,4 +1676,4 @@ html.is-tilde.drawer-moving .nav { transition: transform 0.2s ease; }
    is the one uppercase label on the site (busca, on the front page and in the dictionary) */
 .search--button { display: flex; align-items: stretch; gap: var(--sp-3); max-width: none; }
 .search--button .search__field { flex: 1; }
-.search--button > .btn { flex: none; min-height: 0; padding: 0 var(--sp-5); }
+.search--button > .btn { flex: none; min-height: 0; padding: 0 var(--sp-4); }

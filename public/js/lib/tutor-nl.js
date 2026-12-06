@@ -259,14 +259,14 @@ Asked another way, I might be able to. Try one of these, or type **help** for th
     nl: {
       define: (word) => `wat betekent ${word}`,
       conjugate: (verb) => `vervoeg ${verb}`,
-      translate: (phrase) => `hoe zeg je ${phrase} in het Nederlands`,
-      examples: ['vervoeg gaan', 'wat betekent gezellig', 'welke vorm is ging', 'de of het'],
+      translate: (phrase) => `hoe zeg je «${phrase}» in het Nederlands`,
+      examples: ['vervoeg gaan', 'wat betekent gezellig', 'welke vorm is «ging»', 'de of het'],
     },
     en: {
       define: (word) => `what does ${word} mean`,
       conjugate: (verb) => `conjugate ${verb}`,
-      translate: (phrase) => `how do you say ${phrase} in Dutch`,
-      examples: ['conjugate gaan', 'what does gezellig mean', 'what form is ging', 'de or het'],
+      translate: (phrase) => `how do you say «${phrase}» in Dutch`,
+      examples: ['conjugate gaan', 'what does gezellig mean', 'what form is "ging"', 'de or het'],
     },
   },
 
