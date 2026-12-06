@@ -4,6 +4,16 @@ import { working, el, icon, ICONS, clear } from '../lib/dom.js';
 import { renderMarkdown } from '../lib/markdown.js';
 import { studyLang } from '../lib/study.js';
 import { lang, t } from '../lib/i18n.js';
+
+/** Words set off by quotation marks or guillemets (a topic's title: la «a» personal). */
+const QUOTED = /(?:«\s*|"|“)([^«»"“”]+?)(?:\s*»|"|”)/g;
+/** What a suggestion sends: its words, without the marks. */
+const unquoted = (text) => String(text).replace(QUOTED, '$1');
+/** A suggestion's label: sentence case, and the words the marks set off in bold instead (La **a** personal). */
+function label(text) {
+  const parts = String(text).replace(/^\p{Ll}/u, (c) => c.toUpperCase()).split(QUOTED);
+  return parts.map((part, i) => (i % 2 ? el('b', {}, part) : part)).filter((part) => part !== '');
+}
 import { ask, getState, isBusy, subscribe } from '../lib/chat-session.js';
 import { confirmReport } from '../lib/report.js';
 
@@ -58,8 +68,8 @@ export function renderChat(main) {
           ...block.items.map((item) => el('button', {
             class: 'suggestions__item',
             type: 'button',
-            onclick: () => { input.value = item; resize(); submit(); },
-          }, item))));
+            onclick: () => { input.value = unquoted(item); resize(); submit(); },
+          }, ...label(item)))));
       } else if (block.type === 'links') {
         target.appendChild(el('div', { class: 'wordlist' },
           el('span', {}, block.label),
@@ -77,8 +87,8 @@ export function renderChat(main) {
         ...freshExamples(studyLang(), lang()).map((starter) => el('button', {
           class: 'suggestions__item',
           type: 'button',
-          onclick: () => { input.value = starter; resize(); submit(); },
-        }, starter))));
+          onclick: () => { input.value = unquoted(starter); resize(); submit(); },
+        }, ...label(starter)))));
   }
 
   /** Rebuild the transcript from state — on mount, and on any structural change. */

@@ -1323,8 +1323,8 @@ a[data-link] { cursor: pointer; }
 :root[data-theme="dark"] { --muted: #8ea2ac; }
 :root, :root[data-theme="dark"] { --text-dim: var(--muted); --text-faint: var(--muted); --heading: var(--brand); }
 
-/* The header bar is lowercase */
-.nav__links a, .nav__switch { text-transform: lowercase; }
+/* The header's page names are lowercase, like the headings; its language switch is a control, in sentence case */
+.nav__links a { text-transform: lowercase; }
 
 /* One space between the sections of a page */
 :root { --section: var(--sp-7); }
@@ -1442,6 +1442,8 @@ html.is-tilde main[data-page="tilde"] .page { padding-top: calc(var(--sp-4) + 44
    line, no rule between a tense's name and its forms; the search runs to the far side */
 main[data-page="conjugacion"] { text-transform: lowercase; }
 html[data-study="de"] main[data-page="conjugacion"] { text-transform: none; }
+/* its controls are in sentence case, like every control on the site */
+main[data-page="conjugacion"] :is(button, .btn, input, select, textarea) { text-transform: none; }
 table.conj thead th { white-space: nowrap; }
 /* the table's name may wrap (German "Zusammengesetzte Zeiten" is wider than its column); the persons stay on one line */
 table.conj thead th:first-child { white-space: normal; }
@@ -1533,8 +1535,8 @@ table.conj thead tr:last-child th { border-bottom: 2px solid var(--line); }
 @keyframes dots { 0%, 80%, 100% { opacity: 0.15; } 40% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .dots span { animation: none; } }
 
-/* Button labels are lowercase, like the header bar and the headings */
-.btn { text-transform: lowercase; }
+/* Buttons, tabs, menus and placeholders are written in sentence case (Historia, Diccionario, Ver el resultado); only
+   the headings and the header's page names are lowercase */
 
 /* ---- Tilde popups: the × is a drawn 2px icon, no box, its ink at the popup's own padding (top and right) ---- */
 .tilde__info-close {
@@ -1667,4 +1669,3 @@ html.is-tilde.drawer-moving .nav { transition: transform 0.2s ease; }
 .search--button { display: flex; align-items: stretch; gap: var(--sp-3); max-width: none; }
 .search--button .search__field { flex: 1; }
 .search--button > .btn { flex: none; min-height: 0; padding: 0 var(--sp-5); }
-.search--button > .btn, .finder__form .btn { text-transform: capitalize; }

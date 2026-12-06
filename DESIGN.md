@@ -15,8 +15,10 @@ Two families: `--display` (Fredoka) for headings and the wordmark, `--sans`
 | `--t-title` | 32 to 48px | page titles, section titles, headwords |
 
 The wordmark in the header is the logo and keeps its own size. Text is never
-shrunk to fit. Headings and button labels are lowercase (words being taught
-keep their own case); there is no letter-spacing on labels.
+shrunk to fit. Headings and the header's page names are lowercase, as part of the look (words being taught
+keep their own case). Every button, tab, menu, placeholder and text-box button is in sentence case, the familiar web
+convention: Historia, Diccionario, Ver el resultado, Busca. One rule, written into the labels themselves, never applied
+by CSS. The keys of the accent keyboard are letters and stay lowercase. There is no letter-spacing on labels.
 
 ## Buttons and boxes
 Two kinds of button: secondary (2px outline, white) and primary (filled with

@@ -178,7 +178,7 @@ const SPANISH = {
       'Empieza por un modelo regular o busca un verbo. Las formas irregulares salen resaltadas.',
       'Start from a regular model or search for a verb. Irregular forms are highlighted.',
     ),
-    tab: two('verbos -{ending}', '-{ending} verbs'),
+    tab: two('Verbos -{ending}', '-{ending} verbs'),
     search: two('Busca un verbo', 'Search a verb'),
     searchLabel: two('Busca un verbo', 'Search for a verb'),
     highlight: two('Resalta las irregulares', 'Highlight irregulars'),
@@ -267,9 +267,9 @@ const SPANISH = {
 
   word: {
     title: two('palabra del día', 'word of the day'),
-    look: two('diccionario', 'dictionary'),
-    story: two('historia', 'story'),
-    hide: two('ocultar', 'hide'),
+    look: two('Diccionario', 'Dictionary'),
+    story: two('Historia', 'Story'),
+    hide: two('Ocultar', 'Hide'),
   },
 
   // The daily word game, on the Spanish side only (views/tilde.js).
@@ -285,7 +285,7 @@ const SPANISH = {
     board: two('Tablero', 'Board'),
     row: two('Intento {n}', 'Guess {n}'),
     keyboard: two('Teclado', 'Keyboard'),
-    enter: two('envía', 'enter'),
+    enter: two('Envía', 'Enter'),
     delete: two('Borra', 'Delete'),
     tooShort: two('A la palabra le faltan letras.', 'The word needs more letters.'),
     unknown: two('No está en la lista de palabras.', 'Not in the word list.'),
@@ -298,7 +298,7 @@ const SPANISH = {
     lost: two('La palabra se te escapó esta vez.', 'The word got away from you this time.'),
     was: two('La palabra era', 'The word was'),
     meaning: two('en inglés', 'in English'),
-    lookUp: two('diccionario', 'dictionary'),
+    lookUp: two('Diccionario', 'Dictionary'),
     conjugate: two('Conjuga {verb}', 'Conjugate {verb}'),
     share: two('Comparte', 'Share'),
     result: two('Ver el resultado', 'See the result'),
@@ -487,7 +487,7 @@ const FRENCH = {
       'Commencez par un modèle régulier ou cherchez un verbe. Les formes irrégulières sont mises en évidence.',
       'Start from a regular model or search for a verb. Irregular forms are highlighted.',
     ),
-    tab: deux('verbes en -{ending}', '-{ending} verbs'),
+    tab: deux('Verbes en -{ending}', '-{ending} verbs'),
     search: deux('Cherchez un verbe', 'Search a verb'),
     searchLabel: deux('Cherchez un verbe', 'Search for a verb'),
     highlight: deux('Surlignez les irrégularités', 'Highlight irregulars'),
@@ -578,9 +578,9 @@ const FRENCH = {
 
   word: {
     title: deux('mot du jour', 'word of the day'),
-    look: deux('dictionnaire', 'dictionary'),
-    story: deux('histoire', 'story'),
-    hide: deux('masquer', 'hide'),
+    look: deux('Dictionnaire', 'Dictionary'),
+    story: deux('Histoire', 'Story'),
+    hide: deux('Masquer', 'Hide'),
   },
 
   credits: {
@@ -700,7 +700,7 @@ const ITALIAN = {
       'Parti da un modello regolare o cerca un verbo. Le forme irregolari sono evidenziate.',
       'Start from a regular model or search for a verb. Irregular forms are highlighted.',
     ),
-    tab: due('verbi in -{ending}', '-{ending} verbs'),
+    tab: due('Verbi in -{ending}', '-{ending} verbs'),
     search: due('Cerca un verbo', 'Search a verb'),
     searchLabel: due('Cerca un verbo', 'Search for a verb'),
     highlight: due('Evidenzia le forme irregolari', 'Highlight irregulars'),
@@ -791,9 +791,9 @@ const ITALIAN = {
 
   word: {
     title: due('parola del giorno', 'word of the day'),
-    look: due('dizionario', 'dictionary'),
-    story: due('storia', 'story'),
-    hide: due('nascondi', 'hide'),
+    look: due('Dizionario', 'Dictionary'),
+    story: due('Storia', 'Story'),
+    hide: due('Nascondi', 'Hide'),
   },
 
   credits: {
@@ -915,7 +915,7 @@ const PORTUGUESE = {
       'Parte de um modelo regular ou procura um verbo. As formas irregulares aparecem destacadas.',
       'Start from a regular model or search for a verb. Irregular forms are highlighted.',
     ),
-    tab: dois('verbos em -{ending}', '-{ending} verbs'),
+    tab: dois('Verbos em -{ending}', '-{ending} verbs'),
     search: dois('Procurar um verbo', 'Search a verb'),
     searchLabel: dois('Procurar um verbo', 'Search for a verb'),
     highlight: dois('Destacar as formas irregulares', 'Highlight irregulars'),
@@ -1005,9 +1005,9 @@ const PORTUGUESE = {
 
   word: {
     title: dois('palavra do dia', 'word of the day'),
-    look: dois('dicionário', 'dictionary'),
-    story: dois('história', 'story'),
-    hide: dois('ocultar', 'hide'),
+    look: dois('Dicionário', 'Dictionary'),
+    story: dois('História', 'Story'),
+    hide: dois('Ocultar', 'Hide'),
   },
 
   credits: {
@@ -1219,9 +1219,9 @@ const GERMAN = {
 
   word: {
     title: zwei('wort des tages', 'word of the day'),
-    look: zwei('wörterbuch', 'dictionary'),
-    story: zwei('geschichte', 'story'),
-    hide: zwei('ausblenden', 'hide'),
+    look: zwei('Wörterbuch', 'Dictionary'),
+    story: zwei('Geschichte', 'Story'),
+    hide: zwei('Ausblenden', 'Hide'),
   },
 
   credits: {
@@ -1433,9 +1433,9 @@ const DUTCH = {
 
   word: {
     title: twee('woord van de dag', 'word of the day'),
-    look: twee('woordenboek', 'dictionary'),
-    story: twee('verhaal', 'story'),
-    hide: twee('verbergen', 'hide'),
+    look: twee('Woordenboek', 'Dictionary'),
+    story: twee('Verhaal', 'Story'),
+    hide: twee('Verbergen', 'Hide'),
   },
 
   credits: {

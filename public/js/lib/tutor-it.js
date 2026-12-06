@@ -91,16 +91,16 @@ function capabilities(language) {
     ? `Ecco cosa so fare, e tutto viene dai dati del sito stesso:
 
 - **Coniugare** qualsiasi verbo: *coniuga prendere al congiuntivo*
-- **Riconoscere una forma**: *che forma è «fecero»*
+- **Riconoscere una forma**: *che forma è* **fecero**
 - **Cercare una parola** nel dizionario: *cosa vuol dire sciopero*
-- **Tradurre** frasi: *come si dice "I'm tired" in italiano*
+- **Tradurre** frasi: *come si dice* **I'm tired** *in italiano*
 - **Spiegare la grammatica**: essere e avere, il passato prossimo, passato prossimo e imperfetto, il congiuntivo, il genere e gli articoli, le preposizioni articolate, il partitivo, i pronomi diretti, indiretti e combinati, ci e ne, la negazione, gli aggettivi (bello, buono, grande), il futuro e il futuro di probabilità, il condizionale e il periodo ipotetico, sapere e conoscere, piacere, tu e Lei, i verbi riflessivi, comparativi e superlativi, da e per, doppie e accenti.`
     : `Here's what I can do, and all of it comes from the site's own data:
 
 - **Conjugate** any verb: *conjugate prendere in the subjunctive*
-- **Identify a form**: *what form is "fecero"*
+- **Identify a form**: *what form is* **fecero**
 - **Look words up** in the dictionary: *what does sciopero mean*
-- **Translate** phrases: *how do you say "I'm tired" in Italian*
+- **Translate** phrases: *how do you say* **I'm tired** *in Italian*
 - **Explain grammar**: essere vs avere, the passato prossimo, passato prossimo vs imperfetto, the subjunctive, gender and articles, prepositions with the article, the partitive, object pronouns (single and combined), ci and ne, negation, adjectives (bello, buono, grande), the future and the future of probability, the conditional and se clauses, sapere vs conoscere, piacere, tu vs Lei, reflexive verbs, comparatives and superlatives, da vs per, double consonants and written accents.`;
 }
 
@@ -262,14 +262,14 @@ Asked another way, I might be able to. Try one of these, or type **help** for th
     it: {
       define: (word) => `cosa vuol dire ${word}`,
       conjugate: (verb) => `coniuga ${verb}`,
-      translate: (phrase) => `come si dice "${phrase}" in italiano`,
-      examples: ['coniuga partire', 'cosa vuol dire sciopero', 'che forma è «fecero»', 'il congiuntivo'],
+      translate: (phrase) => `come si dice ${phrase} in italiano`,
+      examples: ['coniuga partire', 'cosa vuol dire sciopero', 'che forma è fecero', 'il congiuntivo'],
     },
     en: {
       define: (word) => `what does ${word} mean`,
       conjugate: (verb) => `conjugate ${verb}`,
-      translate: (phrase) => `how do you say "${phrase}" in Italian`,
-      examples: ['conjugate partire', 'what does sciopero mean', 'what form is "fecero"', 'the subjunctive'],
+      translate: (phrase) => `how do you say ${phrase} in Italian`,
+      examples: ['conjugate partire', 'what does sciopero mean', 'what form is fecero', 'the subjunctive'],
     },
   },
 

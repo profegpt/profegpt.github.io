@@ -91,16 +91,16 @@ function capabilities(language) {
     ? `Eis o que sei fazer, e tudo vem dos dados do próprio site:
 
 - **Conjugar** qualquer verbo: *conjuga fazer no conjuntivo*
-- **Reconhecer uma forma**: *que forma é «fizeram»*
+- **Reconhecer uma forma**: *que forma é* **fizeram**
 - **Procurar uma palavra** no dicionário: *o que significa saudade*
-- **Traduzir** frases: *como se diz "I'm tired" em português*
+- **Traduzir** frases: *como se diz* **I'm tired** *em português*
 - **Explicar a gramática**: ${topicTitles('pt')}.`
     : `Here's what I can do, and all of it comes from the site's own data:
 
 - **Conjugate** any verb: *conjugate fazer in the subjunctive*
-- **Identify a form**: *what form is "fizeram"*
+- **Identify a form**: *what form is* **fizeram**
 - **Look words up** in the dictionary: *what does saudade mean*
-- **Translate** phrases: *how do you say "I'm tired" in Portuguese*
+- **Translate** phrases: *how do you say* **I'm tired** *in Portuguese*
 - **Explain grammar**: ${topicTitles('en')}.`;
 }
 
@@ -276,14 +276,14 @@ Asked another way, I might be able to. Try one of these, or type **help** for th
     pt: {
       define: (word) => `o que significa ${word}`,
       conjugate: (verb) => `conjuga ${verb}`,
-      translate: (phrase) => `como se diz "${phrase}" em português`,
-      examples: ['conjuga partir', 'o que significa saudade', 'que forma é «fizeram»', 'o conjuntivo'],
+      translate: (phrase) => `como se diz ${phrase} em português`,
+      examples: ['conjuga partir', 'o que significa saudade', 'que forma é fizeram', 'o conjuntivo'],
     },
     en: {
       define: (word) => `what does ${word} mean`,
       conjugate: (verb) => `conjugate ${verb}`,
-      translate: (phrase) => `how do you say "${phrase}" in Portuguese`,
-      examples: ['conjugate partir', 'what does saudade mean', 'what form is "fizeram"', 'the subjunctive'],
+      translate: (phrase) => `how do you say ${phrase} in Portuguese`,
+      examples: ['conjugate partir', 'what does saudade mean', 'what form is fizeram', 'the subjunctive'],
     },
   },
 

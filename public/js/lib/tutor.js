@@ -409,7 +409,7 @@ async function translationAnswer(pack, text, from, language) {
     { type: 'md', text: `**${data.translation}**` },
     {
       type: 'md',
-      text: `_«${text}»_`,
+      text: `_${text}_`,
     },
   ];
   // The array is what every caller wants; the translation rides along for the

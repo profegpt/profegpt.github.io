@@ -164,16 +164,16 @@ export const PACK = {
       ? `Esto es lo que sé hacer, y todo sale de los datos del propio sitio:
 
 - **Conjugar** cualquier verbo: *conjuga tener en subjuntivo*
-- **Identificar formas**: *qué es «dijeron»*
+- **Identificar formas**: *qué es* **dijeron**
 - **Buscar palabras** en el diccionario: *qué significa sobremesa*
-- **Traducir** frases: *cómo se dice "I'm tired" en español*
+- **Traducir** frases: *cómo se dice* **I'm tired** *en español*
 - **Explicar gramática**: ser y estar, por y para, pretérito e imperfecto, el subjuntivo, gustar, saber y conocer, los pronombres de objeto, los usos de «se», las tildes, el futuro, la «a» personal, tú y usted, los adjetivos, haber y tener, muy y mucho, el condicional.`
       : `Here's what I can do, and all of it comes from the site's own data:
 
 - **Conjugate** any verb: *conjugate tener in the subjunctive*
-- **Identify a form**: *what is "dijeron"*
+- **Identify a form**: *what is* **dijeron**
 - **Look words up** in the dictionary: *what does sobremesa mean*
-- **Translate** phrases: *how do you say "I'm tired" in Spanish*
+- **Translate** phrases: *how do you say* **I'm tired** *in Spanish*
 - **Explain grammar**: ser vs estar, por vs para, preterite vs imperfect, the subjunctive, gustar, saber vs conocer, object pronouns, the uses of "se", written accents, the future, the personal "a", tú vs usted, adjectives, haber vs tener, muy vs mucho, the conditional.`;
   },
 
@@ -196,14 +196,14 @@ Asked another way, I might be able to. Try one of these, or type **help** for th
     es: {
       define: (word) => `qué significa ${word}`,
       conjugate: (verb) => `conjuga ${verb}`,
-      translate: (phrase) => `cómo se dice "${phrase}" en español`,
-      examples: ['conjuga salir', 'qué significa madrugar', 'qué es «tuve»', 'ser y estar'],
+      translate: (phrase) => `cómo se dice ${phrase} en español`,
+      examples: ['conjuga salir', 'qué significa madrugar', 'qué es tuve', 'ser y estar'],
     },
     en: {
       define: (word) => `what does ${word} mean`,
       conjugate: (verb) => `conjugate ${verb}`,
-      translate: (phrase) => `how do you say "${phrase}" in Spanish`,
-      examples: ['conjugate salir', 'what does madrugar mean', 'what is "tuve"', 'ser vs estar'],
+      translate: (phrase) => `how do you say ${phrase} in Spanish`,
+      examples: ['conjugate salir', 'what does madrugar mean', 'what is tuve', 'ser vs estar'],
     },
   },
 

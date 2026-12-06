@@ -79,16 +79,16 @@ function capabilities(language) {
     ? `Das kann ich, und alles kommt aus den Daten der Seite selbst:
 
 - **Verben konjugieren**: *konjugiere gehen im Konjunktiv*
-- **Eine Form erkennen**: *welche Form ist «ging»*
+- **Eine Form erkennen**: *welche Form ist* **ging**
 - **Ein Wort nachschlagen** im Wörterbuch: *was bedeutet Fernweh*
-- **Übersetzen**: *wie sagt man "I'm tired" auf Deutsch*
+- **Übersetzen**: *wie sagt man* **I'm tired** *auf Deutsch*
 - **Grammatik erklären**: ${topicTitles('de')}.`
     : `Here's what I can do, and all of it comes from the site's own data:
 
 - **Conjugate** any verb: *conjugate gehen in the Konjunktiv*
-- **Identify a form**: *what form is "ging"*
+- **Identify a form**: *what form is* **ging**
 - **Look words up** in the dictionary: *what does Fernweh mean*
-- **Translate** phrases: *how do you say "I'm tired" in German*
+- **Translate** phrases: *how do you say* **I'm tired** *in German*
 - **Explain grammar**: ${topicTitles('en')}.`;
 }
 
@@ -269,14 +269,14 @@ Asked another way, I might be able to. Try one of these, or type **help** for th
     de: {
       define: (word) => `was bedeutet ${word}`,
       conjugate: (verb) => `konjugiere ${verb}`,
-      translate: (phrase) => `wie sagt man "${phrase}" auf Deutsch`,
-      examples: ['konjugiere gehen', 'was bedeutet Fernweh', 'welche Form ist «ging»', 'der Konjunktiv II'],
+      translate: (phrase) => `wie sagt man ${phrase} auf Deutsch`,
+      examples: ['konjugiere gehen', 'was bedeutet Fernweh', 'welche Form ist ging', 'der Konjunktiv II'],
     },
     en: {
       define: (word) => `what does ${word} mean`,
       conjugate: (verb) => `conjugate ${verb}`,
-      translate: (phrase) => `how do you say "${phrase}" in German`,
-      examples: ['conjugate gehen', 'what does Fernweh mean', 'what form is "ging"', 'the Konjunktiv II'],
+      translate: (phrase) => `how do you say ${phrase} in German`,
+      examples: ['conjugate gehen', 'what does Fernweh mean', 'what form is ging', 'the Konjunktiv II'],
     },
   },
 

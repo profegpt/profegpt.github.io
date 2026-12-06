@@ -75,16 +75,16 @@ function capabilities(language) {
     ? `Dit kan ik, en alles komt uit de gegevens van de site zelf:
 
 - **Vervoegen** van elk werkwoord: *vervoeg gaan in de verleden tijd*
-- **Een vorm herkennen**: *welke vorm is «ging»*
+- **Een vorm herkennen**: *welke vorm is* **ging**
 - **Woorden opzoeken** in het woordenboek: *wat betekent gezellig*
-- **Zinnen vertalen**: *hoe zeg je "I'm tired" in het Nederlands*
+- **Zinnen vertalen**: *hoe zeg je* **I'm tired** *in het Nederlands*
 - **Grammatica uitleggen**: ${topicTitles('nl')}.`
     : `Here's what I can do, and all of it comes from the site's own data:
 
 - **Conjugate** any verb: *conjugate gaan in the past tense*
-- **Identify a form**: *what form is "ging"*
+- **Identify a form**: *what form is* **ging**
 - **Look words up** in the dictionary: *what does gezellig mean*
-- **Translate** phrases: *how do you say "I'm tired" in Dutch*
+- **Translate** phrases: *how do you say* **I'm tired** *in Dutch*
 - **Explain grammar**: ${topicTitles('en')}.`;
 }
 
@@ -259,14 +259,14 @@ Asked another way, I might be able to. Try one of these, or type **help** for th
     nl: {
       define: (word) => `wat betekent ${word}`,
       conjugate: (verb) => `vervoeg ${verb}`,
-      translate: (phrase) => `hoe zeg je "${phrase}" in het Nederlands`,
-      examples: ['vervoeg gaan', 'wat betekent gezellig', 'welke vorm is «ging»', 'de of het'],
+      translate: (phrase) => `hoe zeg je ${phrase} in het Nederlands`,
+      examples: ['vervoeg gaan', 'wat betekent gezellig', 'welke vorm is ging', 'de of het'],
     },
     en: {
       define: (word) => `what does ${word} mean`,
       conjugate: (verb) => `conjugate ${verb}`,
-      translate: (phrase) => `how do you say "${phrase}" in Dutch`,
-      examples: ['conjugate gaan', 'what does gezellig mean', 'what form is "ging"', 'de or het'],
+      translate: (phrase) => `how do you say ${phrase} in Dutch`,
+      examples: ['conjugate gaan', 'what does gezellig mean', 'what form is ging', 'de or het'],
     },
   },
 

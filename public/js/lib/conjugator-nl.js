@@ -79,23 +79,23 @@ export const SHAPE = {
  */
 export const CLASS_LABELS = {
   te: {
-    tab: { nl: 'zwakke werkwoorden op -te', en: 'weak verbs in -te' },
+    tab: { nl: 'Zwakke werkwoorden op -te', en: 'Weak verbs in -te' },
     chip: { nl: 'zwak werkwoord (-te)', en: 'weak verb (-te)' },
   },
   de: {
-    tab: { nl: 'zwakke werkwoorden op -de', en: 'weak verbs in -de' },
+    tab: { nl: 'Zwakke werkwoorden op -de', en: 'Weak verbs in -de' },
     chip: { nl: 'zwak werkwoord (-de)', en: 'weak verb (-de)' },
   },
   sterk: {
-    tab: { nl: 'sterke werkwoorden', en: 'strong verbs' },
+    tab: { nl: 'Sterke werkwoorden', en: 'Strong verbs' },
     chip: { nl: 'sterk werkwoord', en: 'strong verb' },
   },
   gemengd: {
-    tab: { nl: 'gemengde werkwoorden', en: 'mixed verbs' },
+    tab: { nl: 'Gemengde werkwoorden', en: 'Mixed verbs' },
     chip: { nl: 'gemengd werkwoord', en: 'mixed verb' },
   },
   onregelmatig: {
-    tab: { nl: 'onregelmatige werkwoorden', en: 'irregular verbs' },
+    tab: { nl: 'Onregelmatige werkwoorden', en: 'Irregular verbs' },
     chip: { nl: 'onregelmatig werkwoord', en: 'irregular verb' },
   },
 };

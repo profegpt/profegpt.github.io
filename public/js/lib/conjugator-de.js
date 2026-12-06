@@ -73,15 +73,15 @@ export const SHAPE = {
 /** Names for the three classes, for the tabs and the chip on the verb card. */
 export const CLASS_LABELS = {
   schwach: {
-    tab: { de: 'schwache Verben', en: 'weak verbs' },
+    tab: { de: 'Schwache Verben', en: 'Weak verbs' },
     chip: { de: 'schwaches Verb', en: 'weak verb' },
   },
   stark: {
-    tab: { de: 'starke Verben', en: 'strong verbs' },
+    tab: { de: 'Starke Verben', en: 'Strong verbs' },
     chip: { de: 'starkes Verb', en: 'strong verb' },
   },
   gemischt: {
-    tab: { de: 'gemischte Verben', en: 'mixed verbs' },
+    tab: { de: 'Gemischte Verben', en: 'Mixed verbs' },
     chip: { de: 'gemischtes Verb', en: 'mixed verb' },
   },
 };

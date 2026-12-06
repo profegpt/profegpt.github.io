@@ -166,16 +166,16 @@ export const PACK = {
       ? `Voici ce que je sais faire, et tout vient des données du site lui-même :
 
 - **Conjuguer** n'importe quel verbe: *conjugue prendre au subjonctif*
-- **Identifier une forme**: *c'est quoi « vinrent »*
+- **Identifier une forme**: *c'est quoi* **vinrent**
 - **Chercher un mot** dans le dictionnaire: *que veut dire flâner*
-- **Traduire** des phrases: *comment dit-on "I'm tired" en français*
+- **Traduire** des phrases: *comment dit-on* **I'm tired** *en français*
 - **Expliquer la grammaire** : être et avoir, le passé composé, passé composé et imparfait, le subjonctif, le genre et les articles, l'article partitif, les pronoms d'objet, y et en, la négation, les adjectifs, le futur, le conditionnel et les phrases en « si », savoir et connaître, c'est et il est, qui que dont où, les accents, tu et vous, les verbes pronominaux, le comparatif, depuis et pendant.`
       : `Here's what I can do, and all of it comes from the site's own data:
 
 - **Conjugate** any verb: *conjugate prendre in the subjunctive*
-- **Identify a form**: *what is "vinrent"*
+- **Identify a form**: *what is* **vinrent**
 - **Look words up** in the dictionary: *what does flâner mean*
-- **Translate** phrases: *how do you say "I'm tired" in French*
+- **Translate** phrases: *how do you say* **I'm tired** *in French*
 - **Explain grammar**: être vs avoir, the passé composé, passé composé vs imparfait, the subjunctive, gender and articles, the partitive, object pronouns, y and en, negation, adjectives, the future, the conditional and si clauses, savoir vs connaître, c'est vs il est, relative pronouns, written accents, tu vs vous, pronominal verbs, comparatives, depuis vs pendant.`;
   },
 
@@ -194,14 +194,14 @@ Asked another way, I might be able to. Try one of these, or type **help** for th
     fr: {
       define: (word) => `que veut dire ${word}`,
       conjugate: (verb) => `conjugue ${verb}`,
-      translate: (phrase) => `comment dit-on "${phrase}" en français`,
-      examples: ['conjugue partir', 'que veut dire flâner', 'c\'est quoi « vinrent »', 'le subjonctif'],
+      translate: (phrase) => `comment dit-on ${phrase} en français`,
+      examples: ['conjugue partir', 'que veut dire flâner', 'c\'est quoi vinrent', 'le subjonctif'],
     },
     en: {
       define: (word) => `what does ${word} mean`,
       conjugate: (verb) => `conjugate ${verb}`,
-      translate: (phrase) => `how do you say "${phrase}" in French`,
-      examples: ['conjugate partir', 'what does flâner mean', 'what is "vinrent"', 'the subjunctive'],
+      translate: (phrase) => `how do you say ${phrase} in French`,
+      examples: ['conjugate partir', 'what does flâner mean', 'what is vinrent', 'the subjunctive'],
     },
   },
 
