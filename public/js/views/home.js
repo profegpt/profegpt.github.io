@@ -16,6 +16,7 @@ const LANGUAGES = [
   { code: 'de', name: 'Deutsch', english: 'German' },
   { code: 'nl', name: 'Nederlands', english: 'Dutch' },
   { code: 'pt', name: 'Português', english: 'Portuguese' },
+  { code: 'ja', name: '日本語', english: 'Japanese' },
 ];
 
 export function renderHome(main) {

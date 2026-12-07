@@ -3,7 +3,8 @@
  *
  * Two axes meet here and they are not the same thing:
  *
- *   lib/study.js  — the language the site is *about*: Spanish, French or Italian.
+ *   lib/study.js  — the language the site is *about*: Spanish, French, Italian, German,
+ *                   Dutch, Portuguese or Japanese.
  *   this file     — the language of the *chrome*: the study language, or English.
  *
  * So the header switch reads ES | EN on the Spanish side, FR | EN on the French
@@ -78,7 +79,7 @@ export function pick(pair) {
 const two = (es, en) => ({ es, en });
 const deux = (fr, en) => ({ fr, en });
 const due = (it, en) => ({ it, en });
-// German, Dutch and Portuguese each build their table with a helper of their own below.
+// German, Dutch, Portuguese and Japanese each build their table with a helper of their own below.
 
 const SPANISH = {
   nav: {
@@ -1462,8 +1463,225 @@ const DUTCH = {
   },
 };
 
+const nihongo = (ja, en) => ({ ja, en });
+
+/**
+ * Japanese. The side has no conjugation tables (app.js), so the lines that
+ * name the site's tools leave the conjugator out, and the translator's
+ * apology points to the dictionary and the chat instead.
+ */
+const JAPANESE = {
+  nav: {
+    translator: nihongo('翻訳', 'Translator'),
+    conjugation: nihongo('活用', 'Conjugation'),
+    dictionary: nihongo('辞書', 'Dictionary'),
+    chat: nihongo('チャット', 'Chat'),
+    languages: nihongo('言語を変更', 'Switch language'),
+    langLabel: nihongo('サイトの言語', 'Site language'),
+    credits: nihongo('クレジット', 'Credits'),
+  },
+
+  meta: {
+    home: nihongo('Profe', 'Profe'),
+    skip: nihongo('本文へ移動', 'Skip to content'),
+    copyright: nihongo('YC 作', 'By YC'),
+  },
+
+  hero: {
+    sub: nihongo(
+      '日本語から英語へ、英語から日本語へ翻訳できます。辞書で言葉を調べたり、チューターに質問したりもできます。',
+      'Translate from Japanese to English and English to Japanese. Look words up in the dictionary and ask the tutor.',
+    ),
+    ctaTranslate: nihongo('翻訳してみる', 'Try the translator'),
+    ctaChat: nihongo('Profe と話す', 'Talk to Profe'),
+  },
+
+  translator: {
+    unavailableTitle: nihongo('翻訳は利用できません。', 'The translator is unavailable.'),
+    unavailable: nihongo(
+      'この文は今は翻訳できませんでした。少し時間をおいてから、もう一度お試しください。その間も辞書とチャットは使えます。',
+      'This sentence could not be translated just now. Try again in a little while. The dictionary and the chat still work in the meantime.'),
+    eyebrow: nihongo('翻訳', 'Translator'),
+    title: nihongo('翻訳', 'Translator'),
+    lead: nihongo(
+      '入力するとすぐに翻訳します。真ん中のボタンで言語を入れ替えます。',
+      'Type and translate instantly. The middle button swaps the languages.',
+    ),
+    button: nihongo('翻訳する', 'Translate'),
+    clear: nihongo('消去', 'Clear'),
+    listen: nihongo('翻訳を聞く', 'Hear the translation'),
+    copy: nihongo('コピー', 'Copy'),
+    copied: nihongo('コピーしました', 'Copied'),
+    copyFailed: nihongo('コピーできませんでした', 'Could not copy'),
+    ready: nihongo('準備完了', 'Ready'),
+    working: nihongo('翻訳中', 'translating'),
+    done: nihongo('翻訳しました', 'Translated'),
+    sourceLabel: nihongo('原文', 'Source text'),
+    swap: nihongo('日本語と英語を入れ替える', 'Swap Japanese and English'),
+    swapTitle: nihongo('言語を入れ替える', 'Swap languages'),
+    studyName: nihongo('日本語', '日本語'),
+    englishName: nihongo('English', 'English'),
+    placeholderStudy: nihongo('日本語で入力してください…', '日本語で入力してください…'),
+    placeholderEn: nihongo('Type something in English…', 'Type something in English…'),
+    outStudy: nihongo('ここに翻訳が表示されます。', 'ここに翻訳が表示されます。'),
+    outEn: nihongo('The translation will appear here.', 'The translation will appear here.'),
+    engine: nihongo('{engine} で翻訳', 'translated with {engine}'),
+  },
+
+  finder: {
+    eyebrow: nihongo('辞書', 'Dictionary'),
+    title: nihongo('言葉を調べる', 'Look up a word'),
+    lead: nihongo(
+      '意味を、類義語や例文と一緒に調べられます。',
+      'Definitions with synonyms and examples.',
+    ),
+    button: nihongo('検索', 'Search'),
+    label: nihongo('辞書で言葉を検索', 'Search for a word in the dictionary'),
+  },
+
+  features: {
+    conjugation: nihongo('活用', 'Conjugation'),
+    conjugationBody: nihongo(
+      '日本語の活用表はまだありません。',
+      'There are no conjugation tables for Japanese yet.',
+    ),
+    dictionary: nihongo('辞書', 'Dictionary'),
+    dictionaryBody: nihongo(
+      '類義語と例文のある辞書。',
+      'A dictionary with synonyms and examples.',
+    ),
+    chat: nihongo('チャット', 'Chat'),
+    chatBody: nihongo(
+      'サイトのデータから答えるチューター。',
+      'A tutor that answers from the site’s own data.'),
+  },
+
+  conjugator: {
+    eyebrow: nihongo('活用', 'Conjugation'),
+    title: nihongo('活用表', 'Conjugation tables'),
+    lead: nihongo(
+      '日本語の活用表はまだありません。',
+      'There are no conjugation tables for Japanese yet.',
+    ),
+    tab: nihongo('{ending}', '{ending}'),
+    search: nihongo('動詞を検索', 'Search a verb'),
+    searchLabel: nihongo('動詞を検索', 'Search for a verb'),
+    highlight: nihongo('不規則な形を強調', 'Highlight irregulars'),
+    notAVerb: nihongo('その動詞はわかりません', "I don't recognise that verb"),
+    indicative: nihongo('直説法', 'Indicative'),
+    subjunctive: nihongo('接続法', 'Subjunctive'),
+    imperative: nihongo('命令形', 'Imperative'),
+    simple: nihongo('単純時制', 'Simple tenses'),
+    compound: nihongo('複合時制', 'Compound tenses'),
+    affirmative: nihongo('肯定', 'Affirmative'),
+    negative: nihongo('否定', 'Negative'),
+    gerund: nihongo('現在分詞', 'present participle'),
+    participle: nihongo('過去分詞', 'past participle'),
+    compoundInf: nihongo('完了不定詞', 'perfect infinitive'),
+    compoundGer: nihongo('完了分詞', 'perfect participle'),
+    fullTable: nihongo('活用表全体', 'Full conjugation'),
+    verbClass: nihongo('{ending}', '{ending}'),
+    irregular: nihongo('不規則', 'irregular'),
+    stemChange: nihongo('語幹の変化 {change}', 'stem change {change}'),
+    spelling: nihongo('つづり {change}', 'spelling {change}'),
+    likeVerb: nihongo('{verb} と同じ活用', 'conjugated like {verb}'),
+    pronominal: nihongo('再帰', 'reflexive'),
+    voseo: nihongo('{form}', '{form}'),
+    auxiliary: nihongo('助動詞 {aux}', 'auxiliary {aux}'),
+  },
+
+  dictionary: {
+    eyebrow: nihongo('辞書', 'Dictionary'),
+    title: nihongo('辞書の説明', 'What the dictionary says'),
+    lead: nihongo(
+      'すべての意味を、類義語と例文と一緒に。',
+      'Every sense, with synonyms and an example.',
+    ),
+    search: nihongo('言葉を検索', 'Search a word'),
+    button: nihongo('検索', 'Search'),
+    emptyTitle: nihongo('言葉を入力', 'Type a word'),
+    emptyBody: nihongo(
+      '木漏れ日、いただきます、懐かしいなど、気になった言葉を調べてみてください。',
+      'Try 木漏れ日, いただきます, 懐かしい, or any word that has caught your eye.'),
+    looking: nihongo('調べています…', 'Looking it up…'),
+    noResults: nihongo('見つかりませんでした', 'No results'),
+    didYouMean: nihongo('もしかして', 'Did you mean?'),
+    synonyms: nihongo('類義語', 'Synonyms'),
+    antonyms: nihongo('対義語', 'Antonyms'),
+    locutions: nihongo('成句と言い回し', 'Phrases and expressions'),
+    inUse: nihongo('用例', 'In use'),
+    speak: nihongo('発音を聞く', 'Hear the word'),
+    speakFailed: nihongo('発音できませんでした。', 'Could not pronounce that.'),
+    speakSpent: nihongo('今月の発音は上限に達しました。', 'This month’s pronunciations are used up.'),
+    templateNote: nihongo(
+      '定型の例文です。この言葉を使った実際の文はまだありません。',
+      'Template example. There is no published sentence with this word yet.'),
+  },
+
+  chat: {
+    title: nihongo('Profe に聞く', 'Ask Profe'),
+    lead: nihongo(
+      '言葉の意味、翻訳、文法の説明。',
+      'Definitions, translations and grammar explanations.',
+    ),
+    placeholder: nihongo('何でも聞いてください…', 'Ask whatever you like…'),
+    messageLabel: nihongo('メッセージ', 'Message'),
+    send: nihongo('送信', 'Send'),
+    you: nihongo('自分', 'YOU'),
+    groundedOnly: nihongo(
+      '答えは辞書、翻訳、文法ノートから出していて、AI は使っていません',
+      'Answers from the dictionary, the translator and the grammar notes, with no AI'),
+    failed: nihongo('答えられませんでした: {error}', "I couldn't answer: {error}"),
+    welcome: nihongo('こんにちは。言葉の意味を説明したり、文を翻訳したり、文法の質問に答えたりできます。下の質問から始めることもできます。', 'Hello. I can explain words, translate phrases and clear up grammar questions. You can start with one of these.'),
+    starters: nihongo(
+      'はとがの違い|猫ってどういう意味|「I\'m tired」は日本語で何と言う|て形',
+      'wa or ga|what does 猫 mean|how do you say I\'m tired in Japanese|the te form',
+    ),
+  },
+
+  home: {
+    title: nihongo('Profe', 'Profe'),
+    lead: nihongo(
+      '言語ごとに翻訳、辞書、チューターがあります。ひとつ選んで始めましょう。',
+      'A translator, a dictionary and a tutor for each language. Pick one to begin.'),
+    choose: nihongo('言語を選ぶ', 'Choose a language'),
+    enter: nihongo('入る', 'Enter'),
+    back: nihongo('ホーム', 'Home'),
+  },
+
+  word: {
+    title: nihongo('今日の言葉', 'word of the day'),
+    look: nihongo('辞書', 'Dictionary'),
+    story: nihongo('由来', 'Story'),
+    hide: nihongo('閉じる', 'Hide'),
+  },
+
+  credits: {
+    title: nihongo('クレジット', 'Credits'),
+    lead: nihongo('Profe はこれらの辞書、例文集、サービスの成果の上に作られています。皆さんに感謝します。', 'Profe is built on the work of these dictionaries, sentence collections and services. Thank you to all of them.'),
+    dictionaries: nihongo('辞書', 'Dictionaries'),
+    sentences: nihongo('例文', 'Example sentences'),
+    words: nihongo('Tilde の単語リスト', 'Word list for Tilde'),
+    translations: nihongo('翻訳', 'Translations'),
+    pronunciation: nihongo('発音', 'Pronunciation'),
+    photos: nihongo('写真', 'Photographs'),
+    noAi: nihongo('このサイトでは AI チャットボットも言語モデルも使っていません。', 'No AI chatbot or language model runs on this site.'),
+  },
+
+  settings: {
+    label: nihongo('設定', 'Settings'),
+    appearance: nihongo('外観', 'Appearance'),
+    captions: nihongo('写真の名前', 'Photo names'),
+    captionsShow: nihongo('表示', 'Show'),
+    captionsHide: nihongo('非表示', 'Hide'),
+    light: nihongo('ライトモード', 'Light mode'),
+    dark: nihongo('ダークモード', 'Dark mode'),
+    classroom: nihongo('クラス', 'Classroom'),
+  },
+};
+
 export const STRINGS = {
-  es: SPANISH, fr: FRENCH, it: ITALIAN, de: GERMAN, nl: DUTCH, pt: PORTUGUESE,
+  es: SPANISH, fr: FRENCH, it: ITALIAN, de: GERMAN, nl: DUTCH, pt: PORTUGUESE, ja: JAPANESE,
 };
 
 /**
@@ -1492,6 +1710,7 @@ const REPORT = {
   de: { link: 'Melden', button: 'Melden', title: 'Diese Übersetzung melden', chatTitle: 'Eine Frage melden, die Profe nicht beantworten konnte', question: 'Deine Frage', when: 'Datum', site: 'Seite', note: 'Notiz (freiwillig)', notePlaceholder: 'Welche Antwort hast du erwartet?', send: 'Senden', cancel: 'Abbrechen', sent: 'Gesendet', failed: 'Die Meldung konnte nicht gesendet werden. Versuch es gleich noch einmal.' },
   nl: { link: 'Melden', button: 'Melden', title: 'Deze vertaling melden', chatTitle: 'Een vraag melden die Profe niet kon beantwoorden', question: 'Je vraag', when: 'Datum', site: 'Site', note: 'Notitie (optioneel)', notePlaceholder: 'Welk antwoord verwachtte je?', send: 'Versturen', cancel: 'Annuleren', sent: 'Verstuurd', failed: 'De melding kon niet worden verstuurd. Probeer het zo nog eens.' },
   pt: { link: 'Reportar', button: 'Reportar', title: 'Reportar esta tradução', chatTitle: 'Reportar uma pergunta que o Profe não soube responder', question: 'A tua pergunta', when: 'Data', site: 'Site', note: 'Nota (opcional)', notePlaceholder: 'Que resposta esperavas?', send: 'Enviar', cancel: 'Cancelar', sent: 'Enviado', failed: 'Não foi possível enviar o reporte. Tenta de novo daqui a pouco.' },
+  ja: { link: '報告', button: '報告', title: 'この翻訳を報告', chatTitle: 'Profe が答えられなかった質問を報告', question: 'あなたの質問', when: '日時', site: 'サイト', note: 'メモ（任意）', notePlaceholder: 'どんな答えを期待していましたか？', send: '送信', cancel: 'キャンセル', sent: '送信しました', failed: '報告を送信できませんでした。少ししてから、もう一度お試しください。' },
 };
 for (const [code, table] of Object.entries(STRINGS)) {
   table.report = Object.fromEntries(Object.keys(REPORT_EN).map((key) => [key, { [code]: REPORT[code][key], en: REPORT_EN[key] }]));

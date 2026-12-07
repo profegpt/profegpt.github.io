@@ -31,10 +31,11 @@ export function photoUrl(lang, name, small = false) {
 }
 
 // A picture's name for captions mode: the caption before its comma, without its article, in lowercase
-// ("La Alhambra, Granada" gives "alhambra", "A Torre de Belém, Lisboa" gives "torre de belém").
+// ("La Alhambra, Granada" gives "alhambra", "A Torre de Belém, Lisboa" gives "torre de belém"). A Japanese caption
+// has its own comma ("金閣寺、京都" gives "金閣寺").
 const ARTICLES = /^(?:el|la|los|las|un|una|le|les|l’|l'|il|lo|gli|i|der|die|das|de|het|een|o|a|os|as)\s+/i;
 export function shortName(caption) {
-  return String(caption).split(',')[0].trim().replace(ARTICLES, '').toLocaleLowerCase();
+  return String(caption).split(/[,、]/)[0].trim().replace(ARTICLES, '').toLocaleLowerCase();
 }
 
 /*

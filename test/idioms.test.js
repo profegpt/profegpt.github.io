@@ -90,6 +90,17 @@ ok('a signature ignores accents', alreadyIdiomatic('LLUEVE A CANTAROS', 'llueve 
 // --- Italian ---------------------------------------------------------------
 ok('there is an Italian table', IDIOM_COUNTS.it >= 20, `${IDIOM_COUNTS.it} entries`);
 
+// --- Japanese: no word boundaries, and kana and kanji survive folding -------------------------------------------
+ok('there is a Japanese table', IDIOM_COUNTS.ja >= 20, `${IDIOM_COUNTS.ja} entries`);
+found = findIdioms('That test was a piece of cake.', 'en', 'ja');
+ok('an English idiom pairs with the Japanese one', found[0]?.say === '朝飯前', found[0]?.say);
+found = findIdioms('あの試験は朝飯前だった。', 'ja', 'en');
+ok('a Japanese idiom is found inside a sentence with no spaces', found[0]?.say === 'a piece of cake', JSON.stringify(found));
+ok('plain Japanese has no idioms', findIdioms('今日はいい天気ですね。', 'ja', 'en').length === 0);
+ok('a Japanese idiom with voiced kana is found', findIdioms('それは豚に真珠だ', 'ja', 'en')[0]?.say === 'pearls before swine');
+ok('Japanese already idiomatic is left alone', alreadyIdiomatic('あの試験は朝飯前でした。', '朝飯前'));
+ok('Japanese without the idiom is not', !alreadyIdiomatic('あの試験はとても簡単でした。', '朝飯前'));
+
 found = findIdioms('it cost me an arm and a leg', 'en', 'it');
 ok('an English idiom pairs with the Italian idiom',
   found[0]?.say === 'è costato un occhio della testa', found[0]?.say);

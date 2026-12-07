@@ -225,6 +225,28 @@ const LABELS = {
       auxiliary: ['auxiliar', 'auxiliary'],
     },
   },
+  // Japanese nouns have no gender and its verbs no transitivity labels on the wiki, so only the parts of speech; the
+  // particles, prenominals (この, その) and counters are kinds of word the European sides do not have.
+  ja: {
+    categories: {
+      noun: ['名詞', 'noun'],
+      verb: ['動詞', 'verb'],
+      adjective: ['形容詞', 'adjective'],
+      adverb: ['副詞', 'adverb'],
+      pronoun: ['代名詞', 'pronoun'],
+      conjunction: ['接続詞', 'conjunction'],
+      interjection: ['感動詞', 'interjection'],
+      particle: ['助詞', 'particle'],
+      prenominal: ['連体詞', 'prenominal'],
+      numeral: ['数詞', 'numeral'],
+      counter: ['助数詞', 'counter'],
+      auxiliary: ['助動詞', 'auxiliary verb'],
+      expression: ['成句', 'phrase'],
+      'proper noun': ['固有名詞', 'proper noun'],
+    },
+    genders: {},
+    verbKinds: {},
+  },
 };
 
 /** Grammatical labels follow the interface; the headword never does. */
@@ -332,6 +354,7 @@ function renderMiss(word, error, search) {
       de: 'Dieses Wort steht nicht im Wörterbuch.',
       nl: 'Dit woord staat niet in het woordenboek.',
       pt: 'Esta palavra não consta do dicionário.',
+      ja: 'この言葉は辞書に載っていません。',
     }[studyLang()] || 'Esta palabra no aparece en el Diccionario de la lengua española.'),
     suggestions.length
       ? el('div', { class: 'wordlist wordlist--centred' },
@@ -404,8 +427,10 @@ function speakButton(word) {
 function renderEntry(data, search) {
   const wrap = el('article', { class: 'entry' });
 
+  // A Japanese word with the other way it is written beside it: its reading under kanji, its kanji under kana.
   wrap.appendChild(el('div', { class: 'entry__head' },
-    el('h2', {}, data.word),
+    el('h2', { lang: studyLang() }, data.word),
+    data.alt ? el('span', { class: 'entry__alt', lang: studyLang() }, data.alt) : null,
     speakButton(data.word)));
 
   // Say when the word looked up was not quite the word typed. Only ever the
@@ -462,7 +487,7 @@ function renderSense(sense, example, exampleSource, search, shown = sense.number
     sense.gender ? label('genders', sense.gender) : null,
     ...String(sense.verbCategory || '').split(',').map((item) => item.trim()).filter(Boolean).map((kind) => label('verbKinds', kind)),
     sense.usage || null,
-  ].filter(Boolean).join(', ');
+  ].filter(Boolean).join(studyLang() === 'ja' && lang() !== 'en' ? '、' : ', ');
 
   // Every dictionary defines in its own language. In English the translation
   // leads and the original stays underneath, because the original wording is

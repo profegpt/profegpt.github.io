@@ -19,6 +19,7 @@ const LINKS = [
       { language: 'de', name: 'Wiktionary', url: 'https://de.wiktionary.org', licence: 'CC BY-SA 4.0' },
       { language: 'nl', name: 'WikiWoordenboek', url: 'https://nl.wiktionary.org', licence: 'CC BY-SA 4.0' },
       { language: 'pt', name: 'Wikcionário', url: 'https://pt.wiktionary.org', licence: 'CC BY-SA 4.0' },
+      { language: 'ja', name: 'ウィクショナリー日本語版', url: 'https://ja.wiktionary.org', licence: 'CC BY-SA 4.0' },
       { language: 'en', name: 'Wiktionary', url: 'https://en.wiktionary.org', licence: 'CC BY-SA 4.0' },
     ],
   },

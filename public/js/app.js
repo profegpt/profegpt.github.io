@@ -26,10 +26,14 @@ import { withBase, withoutBase } from './lib/site.js';
  * Tilde, the daily word game, is Spanish and nothing else: a route with `only`
  * exists on that side alone, and /fr/tilde is the French front page, as any
  * address the side does not have would be.
+ *
+ * `except` is the same rule turned round: the conjugation tables are built on
+ * persons and tenses, which Japanese verbs do not have, so /ja/conjugacion is
+ * the Japanese front page and the menu leaves the link out (styles.css).
  */
 const ROUTES = [
   { path: '/', nav: 'traductor', render: renderTranslatorPage },
-  { path: '/conjugacion', nav: 'conjugacion', render: renderConjugator },
+  { path: '/conjugacion', nav: 'conjugacion', render: renderConjugator, except: ['ja'] },
   { path: '/diccionario', nav: 'diccionario', render: renderDictionary },
   { path: '/chat', nav: 'chat', render: renderChat },
   { path: '/tilde', nav: 'tilde', render: renderTilde, only: 'es' },
@@ -132,7 +136,8 @@ function match() {
 
   setStudyLang(study);
   const rest = pageOf(pathname).replace(/\/+$/, '') || '/';
-  return ROUTES.find((route) => route.path === rest && (!route.only || route.only === study)) ?? ROUTES[0];
+  return ROUTES.find((route) => route.path === rest && (!route.only || route.only === study)
+    && !route.except?.includes(study)) ?? ROUTES[0];
 }
 
 function markActive(nav) {

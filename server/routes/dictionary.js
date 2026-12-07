@@ -5,6 +5,7 @@ import { fetchWikizionario, WIKIZIONARIO_CREDIT } from '../dictionary-it.js';
 import { fetchWiktionaryDe, WIKTIONARY_DE_CREDIT } from '../dictionary-de.js';
 import { fetchWikiWoordenboek, WIKIWOORDENBOEK_CREDIT } from '../dictionary-nl.js';
 import { fetchWikcionario, WIKCIONARIO_CREDIT } from '../dictionary-pt.js';
+import { fetchJapanese, WIKTIONARY_JA_CREDIT } from '../dictionary-ja.js';
 import { accentedForm, eneVariants } from '../accents.js';
 import { studyOf } from '../study.js';
 
@@ -16,7 +17,7 @@ export const router = Router();
  * Spanish has the RAE, which is the authority and says so. The other languages
  * have no equivalent that can be queried, so each language's own Wiktionary
  * answers instead and is credited where its licence requires it.
- * See server/dictionary-fr.js, -it.js, -de.js, -nl.js and -pt.js.
+ * See server/dictionary-fr.js, -it.js, -de.js, -nl.js, -pt.js and -ja.js.
  */
 const MESSAGES = {
   es: {
@@ -55,6 +56,12 @@ const MESSAGES = {
     failed: (detail) => `Não foi possível consultar o dicionário: ${detail}`,
     notAWord: 'Procura uma palavra: só letras, sem símbolos.',
   },
+  ja: {
+    missing: '調べる言葉がありません。',
+    notFound: () => 'この言葉は辞書に載っていません。',
+    failed: (detail) => `辞書を調べられませんでした: ${detail}`,
+    notAWord: '言葉を入力してください。文字だけで、記号は使えません。',
+  },
 };
 
 const RAE_API = 'https://rae-api.com/api/words';
@@ -64,7 +71,10 @@ const cache = new Map();
 const CACHE_TTL = 1000 * 60 * 60 * 6;
 
 function normalizeQuery(raw) {
+  // Composed: the chat folds questions with NFD, which splits Japanese が into か and a combining mark, and a wiki
+  // title is always composed.
   return String(raw ?? '')
+    .normalize('NFC')
     .trim()
     .toLowerCase()
     .replace(/\s+/g, ' ')
@@ -204,6 +214,18 @@ function templateExample(word, sense, study) {
         return null;
     }
   }
+  // Japanese frames need no article and no agreement. A verb headword is its dictionary form, which つもり takes as
+  // it stands; an adjective is left out, because an i-adjective and a na-adjective take different endings.
+  if (study === 'ja') {
+    switch (sense.category) {
+      case 'verb':
+        return { text: `明日もう一度${word}つもりです。`, en: '' };
+      case 'noun':
+        return { text: `夕食の間、「${word}」について長く話しました。`, en: '' };
+      default:
+        return null;
+    }
+  }
   if (study === 'pt') {
     switch (sense.category) {
       case 'verb':
@@ -318,6 +340,9 @@ const WIKIS = {
   pt: {
     fetch: fetchWikcionario, source: 'wikcionario', name: 'Wikcionário', host: 'pt.wiktionary.org', credit: WIKCIONARIO_CREDIT,
   },
+  ja: {
+    fetch: fetchJapanese, source: 'wiktionary-ja', name: 'ウィクショナリー日本語版', host: 'ja.wiktionary.org', credit: WIKTIONARY_JA_CREDIT,
+  },
 };
 
 async function lookupWiki(study, word, english) {
@@ -340,6 +365,8 @@ async function lookupWiki(study, word, english) {
 
   return {
     word: lookup.word,
+    // Japanese only: the other way the word is written, its reading in kana or its kanji
+    alt: lookup.alt || '',
     definitionSource: wiki.source,
     entries,
     ...await enrich(lookup.word, entries[0].senses, english, study),

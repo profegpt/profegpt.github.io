@@ -119,6 +119,14 @@ for (const [study, o] of Object.entries(OTHER)) {
   add(study, 'en', 'trans', 'I am tired', [`how do you say "I am tired" in ${o.lang}`, `translate "I am tired"`, `what is "I am tired" in ${o.lang}`]);
 }
 
+// --- Japanese: no conjugation tables, and questions with no spaces in them -----------------------------------------
+add('ja', 'ja', 'dict', '猫', ['猫ってどういう意味', '猫はどういう意味ですか', '「猫」の意味は', '猫の意味', '猫とは', '猫って何', '猫は何ですか', '猫']);
+add('ja', 'en', 'dict', '猫', ['what does 猫 mean', 'meaning of 猫', 'define 猫', 'help me understand 猫', 'look up 猫']);
+add('ja', 'ja', 'trans', 'I am tired', ['「I am tired」は日本語で何と言いますか', 'I am tiredは日本語で何と言う', '日本語で「I am tired」は何て言う', '「I am tired」を日本語に訳して']);
+add('ja', 'en', 'trans', 'I am tired', ['how do you say "I am tired" in Japanese', 'translate "I am tired"', 'what is "I am tired" in Japanese', '"I am tired" in Japanese']);
+add('ja', 'ja', 'topic', null, ['はとがの違い', 'て形', 'て形の作り方', '敬語について教えてください', '助数詞', 'こそあど']);
+add('ja', 'en', 'topic', null, ['wa vs ga', 'the te form', 'keigo', 'counters', 'verb groups', 'word order']);
+
 const failures = [];
 for (const c of cases) {
   const k = await kind(c.q, c.study, c.language);

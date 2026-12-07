@@ -10,7 +10,7 @@
  * The routing here is language-neutral. Everything specific to a language —
  * which engine to call, which words signal an intent, what the tutor says in
  * its own voice — comes from a pack: lib/tutor-es.js, lib/tutor-fr.js,
- * lib/tutor-it.js, lib/tutor-de.js, lib/tutor-nl.js or lib/tutor-pt.js. The sides therefore share one set of decisions rather than drifting apart,
+ * lib/tutor-it.js, lib/tutor-de.js, lib/tutor-nl.js, lib/tutor-pt.js or lib/tutor-ja.js. The sides therefore share one set of decisions rather than drifting apart,
  * which matters because the interesting behaviour is all in the routing.
  *
  * Every answer is a list of blocks the chat view knows how to render:
@@ -26,11 +26,12 @@ import { PACK as IT } from './tutor-it.js';
 import { PACK as DE } from './tutor-de.js';
 import { PACK as NL } from './tutor-nl.js';
 import { PACK as PT } from './tutor-pt.js';
+import { PACK as JA } from './tutor-ja.js';
 import { page, studyLang } from './study.js';
 import { fold, getJson, postJson } from './dom.js';
 
 const PACKS = {
-  es: ES, fr: FR, it: IT, de: DE, nl: NL, pt: PT,
+  es: ES, fr: FR, it: IT, de: DE, nl: NL, pt: PT, ja: JA,
 };
 
 /** The pack for the language the site is currently about. */
@@ -292,6 +293,7 @@ const MORE_SENSES_HEAD = {
   de: (word, a, b, n) => `Weitere Bedeutungen von **${word}** (${a}–${b} von ${n}):`,
   nl: (word, a, b, n) => `Andere betekenissen van **${word}** (${a}–${b} van ${n}):`,
   pt: (word, a, b, n) => `Outros sentidos de **${word}** (${a}–${b} de ${n}):`,
+  ja: (word, a, b, n) => `**${word}**のほかの意味（${n}個のうち${a}から${b}）:`,
 };
 
 const NO_MORE_SENSES = {
@@ -302,6 +304,7 @@ const NO_MORE_SENSES = {
   de: (word, n) => `Das sind alle Bedeutungen, die das Wörterbuch für **${word}** nennt: insgesamt ${n}.`,
   nl: (word, n) => `Dat zijn alle betekenissen die het woordenboek voor **${word}** geeft: ${n} in totaal.`,
   pt: (word, n) => `São todos os sentidos que o dicionário dá para **${word}**: ${n} ao todo.`,
+  ja: (word, n) => `辞書にある**${word}**の意味は、これで全部です（全部で${n}個）。`,
 };
 
 const MORE_SENSES_ASK = {
@@ -312,6 +315,7 @@ const MORE_SENSES_ASK = {
   de: 'gib mir weitere Bedeutungen',
   nl: 'geef andere betekenissen',
   pt: 'dá-me outros significados',
+  ja: 'ほかの意味を教えて',
 };
 
 /** "give other definitions" with no word on the table yet. */
@@ -323,6 +327,7 @@ const WHICH_WORD = {
   de: 'Welches Wort? Frag mich zuerst *was bedeutet …* und dann nach den weiteren Bedeutungen.',
   nl: 'Welk woord? Vraag me eerst *wat betekent …* en daarna naar de andere betekenissen.',
   pt: 'Que palavra? Pergunta-me primeiro *o que significa …* e depois pelos outros sentidos.',
+  ja: 'どの言葉ですか。まず**〜ってどういう意味**と聞いてから、ほかの意味を聞いてください。',
 };
 
 /**
@@ -333,6 +338,8 @@ const WHICH_WORD = {
 const MORE_WORD = /\b(other|others|more|another|else|rest|next|otra|otras|otro|otros|mas|autre|autres|plus|suite|altre|altri|altro|ancora|weitere|weiteren|andere|anderen|mehr|noch|meer|nog|overige|outro|outra|outros|outras|mais|resto)\b/;
 const SENSE_WORD = /\b(definitions?|meanings?|senses?|definicion|definiciones|acepcion|acepciones|significados?|sens|definizion[ei]|significat[oi]|bedeutung|bedeutungen|definitionen|betekenis|betekenissen|definities?|sentidos?|definicao|definicoes|acecao|acecoes)\b/;
 const BARE_MORE = /^(?:(?:give|show|tell)(?: me)? )?(?:more|other ones|others|the rest|mas|otra|otras|plus|encore|suite|altro|altri|ancora|mehr|noch mehr|weiter|weitere|meer|nog meer|verder|mais|outros|outras|o resto)$/;
+/** The same in Japanese, which has no word boundaries to put around it: ほかの意味, 別の意味を教えて, もっと. */
+const JA_MORE = /(?:他|ほか|別)の(?:意味|定義)|^もっと(?:教えて)?$/;
 
 // ---------------------------------------------------------------------------
 // a tense named on its own
@@ -392,6 +399,7 @@ const TRANSLATOR_DOWN = {
   de: 'Der Übersetzer ist im Moment nicht verfügbar, deshalb rate ich lieber nicht. Versuch es gleich noch einmal.',
   nl: 'De vertaler is op dit moment niet beschikbaar, dus ik gok liever niet. Probeer het straks nog eens.',
   pt: 'O tradutor não está disponível neste momento, por isso prefiro não adivinhar. Tenta outra vez daqui a pouco.',
+  ja: '翻訳は今は利用できないので、当て推量はやめておきます。少ししてから、もう一度お試しください。',
   en: 'The translator is unavailable right now, so I’d rather not guess. Try again in a little while.',
 };
 
@@ -427,7 +435,7 @@ async function translationAnswer(pack, text, from, language) {
  * rendered into Spanish. The language marker is cut wherever it appears, and so
  * is a tacked-on request for a definition.
  */
-const LANGUAGE_TAIL = /\s+(?:in het|in|into|en|al|au|auf|ins|em|para)\s+(?:spanish|espa[nñ]ol|english|ingl[eéê]s|french|fran[cç]ais|italian|italiano|inglese|german|deutsche?|englische?|dutch|nederlands|engels|portuguese|portugu[eê]s)\b.*$/i;
+const LANGUAGE_TAIL = /\s+(?:in het|in|into|en|al|au|auf|ins|em|para)\s+(?:spanish|espa[nñ]ol|english|ingl[eéê]s|french|fran[cç]ais|italian|italiano|inglese|german|deutsche?|englische?|dutch|nederlands|engels|portuguese|portugu[eê]s|japanese)\b.*$/i;
 const EXTRA_REQUEST = /\s*(?:[,;]|\band\b|\by\b|\bet\b|\be\b|\bund\b|\ben\b)\s*(?:also\s+)?(?:give|show|tell|with|include|add)?\s*(?:me\s+)?(?:the\s+|a\s+|its\s+|it's\s+)?(?:definition|meaning|significado|definici[oó]n|d[eé]finition|sens|definizione|significato|bedeutung|betekenis|definitie|defini[cç][aã]o)\b.*$/i;
 
 function translationPhrase(raw) {
@@ -476,7 +484,7 @@ function topicAnswer(topic, language) {
  *   - saying: becomes "how do you say X" (with the language kept when one was named)
  *   - how a word works: becomes the word alone, so a grammar topic answers it
  */
-const LANGS = '(spanish|french|italian|portuguese|german|dutch|english|espa[nñ]ol|franc[eé]s|italiano|portugu[eé]s|alem[aá]n|holand[eé]s|ingl[eé]s)';
+const LANGS = '(spanish|french|italian|portuguese|german|dutch|japanese|english|espa[nñ]ol|franc[eé]s|italiano|portugu[eé]s|alem[aá]n|holand[eé]s|ingl[eé]s)';
 const REWRITES = [
   // saying
   [new RegExp(`^(?:what is|what's|whats|say) ["«“]?(.+?)["»”]? (?:in|into) ${LANGS}$`, 'i'), (m) => `how do you say "${m[1]}" in ${m[2]}`],
@@ -527,6 +535,15 @@ function findHint(text, table) {
  * enough to be worth matching, so a short word ending in s is left alone.
  */
 function keywordPattern(key) {
+  // Japanese writes no spaces, so a Japanese keyword is found anywhere in the question, with no boundaries and no
+  // plural. Only a specific one, though: one with a kanji in it (敬語, て形), or four kana or more (ひらがな). A short run
+  // of kana (は, です, ない) turns up inside ordinary sentences, so it only matches a question that is nothing else
+  // (scoreTopic's exact match).
+  if (/[\u3040-\u30ff\u3400-\u9fff]/.test(key)) {
+    const composed = key.normalize('NFC');
+    const specific = /[\u3400-\u9fff]/.test(composed) ? composed.length > 1 : composed.length > 3;
+    return specific ? key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') : '(?!)';
+  }
   const stem = key.length > 4 && key.endsWith('s') ? key.slice(0, -1) : key;
   return `\\b${stem.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}s?\\b`;
 }
@@ -538,7 +555,10 @@ function scoreTopic(pack, topic, folded) {
     const key = fold(keyword);
     if (folded === key || bare === key) return 100;
     if (new RegExp(keywordPattern(key)).test(folded)) {
-      score += key.includes(' ') ? 6 : 3;
+      // A phrase counts double, and so does a Japanese term of two characters or more (漢字, 敬語, て形): it has no
+      // spaces to be a phrase by, and is as specific as one.
+      const japanese = /[\u3040-\u30ff\u3400-\u9fff]/.test(key);
+      score += key.includes(' ') || japanese ? 6 : 3;
     }
   }
   return score;
@@ -586,11 +606,12 @@ export async function answer(question, { language = null, force = false, study =
 
   // 2b. "give other definitions" — more of the entry the last answer showed
   const words0 = folded.split(' ').filter(Boolean);
-  if ((MORE_WORD.test(folded) && SENSE_WORD.test(folded) && words0.length <= 6) || BARE_MORE.test(folded)) {
+  const jaMore = pack.code === 'ja' && JA_MORE.test(text);
+  if ((MORE_WORD.test(folded) && SENSE_WORD.test(folded) && words0.length <= 6) || BARE_MORE.test(folded) || jaMore) {
     if (context?.kind === 'dictionary') {
       const blocks = await dictionaryAnswer(pack, context.word, lang, { from: context.shown, count: 5 }).catch(() => null);
       if (blocks) return respond(blocks);
-    } else if (SENSE_WORD.test(folded)) {
+    } else if (SENSE_WORD.test(folded) || jaMore) {
       return respond([{ type: 'md', text: WHICH_WORD[lang] ?? WHICH_WORD.en }], null);
     }
   }
@@ -599,6 +620,11 @@ export async function answer(question, { language = null, force = false, study =
   const conjugateMatch = INTENTS.conjugate.exec(text)
     || INTENTS.conjugateTrailing.exec(text)
     || INTENTS.verbMarker.exec(text);
+  // A side with no conjugation tables (Japanese) says so, and gives the word's dictionary entry instead.
+  if (conjugateMatch && pack.NO_CONJUGATION) {
+    const meaning = await dictionaryAnswer(pack, conjugateMatch[1], lang).catch(() => null);
+    return respond([{ type: 'md', text: pack.NO_CONJUGATION[lang] ?? pack.NO_CONJUGATION.en }, ...(meaning || [])]);
+  }
   if (conjugateMatch) {
     const blocks = conjugationAnswer(pack, conjugateMatch[1], lang, {
       tense: findHint(folded, pack.TENSE_HINTS),
@@ -623,7 +649,8 @@ export async function answer(question, { language = null, force = false, study =
    *
    * Only an explicit "in English" sends it the other way.
    */
-  const translateMatch = INTENTS.translateInto.exec(text);
+  // A language whose questions put the phrase first (Japanese: «…»は日本語で何と言う) has a second pattern for it.
+  const translateMatch = INTENTS.translateInto.exec(text) || INTENTS.translateIntoStudy?.exec(text);
   if (translateMatch) {
     const phrase = translationPhrase(translateMatch[1]);
     if (!phrase) return respond([{ type: 'md', text: pack.capabilities(lang) }]);
@@ -667,7 +694,7 @@ export async function answer(question, { language = null, force = false, study =
     if (asTopic?.score >= 100) return respond(topicAnswer(asTopic.topic, lang));
   }
 
-  const defineMatch = INTENTS.define.exec(text);
+  const defineMatch = INTENTS.define.exec(text) || INTENTS.defineStudy?.exec(text);
   if (defineMatch) {
     askedSomethingSpecific = true;
     const word = defineMatch[1];
@@ -676,6 +703,12 @@ export async function answer(question, { language = null, force = false, study =
 
     const asForm = formLookupAnswer(pack, word, lang);
     if (asForm) return respond(asForm);
+
+    // Not in the dictionary, but the name of a grammar note: "て形とは", "what does keigo mean".
+    const asTopic = pack.TOPICS
+      .map((topic) => ({ topic, score: scoreTopic(pack, topic, fold(word)) }))
+      .sort((a, b) => b.score - a.score)[0];
+    if (asTopic?.score >= 6) return respond(topicAnswer(asTopic.topic, lang));
 
     // The dictionary is unreachable but we do know this verb — its table is a
     // better answer than nothing.
@@ -918,8 +951,10 @@ export function freshExamples(study, language, count = 4) {
     () => shapes.translate(pickOne(PHRASES)),
     () => topics.length && pickOne(topics).toLowerCase(),
   ];
+  // Taken in turn by attempt, not by how many are made, so a language with no verbs (Japanese) moves past that maker
+  // instead of asking it again forty times.
   for (let tries = 0; out.size < count && tries < 40; tries += 1) {
-    const made = makers[out.size % makers.length]();
+    const made = makers[tries % makers.length]();
     if (made) out.add(made);
   }
   return [...out];

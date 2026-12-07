@@ -275,8 +275,14 @@ async function restoreNames(source, translated, from, to, translateSpan) {
   const names = await officialNames(nameCandidates(source), from, to);
   if (!names.size) return translated;
 
+  // An idiom in the site's own table is an idiom, not a title: Wikipedia has a film called Piece of Cake, and its
+  // Japanese title would otherwise replace 朝飯前 in "the exam was a piece of cake".
+  const idioms = findIdioms(source, from, to).map((idiom) => normalise(idiom.phrase));
+  const inIdiom = (phrase) => idioms.some((idiom) => idiom.includes(normalise(phrase)) || normalise(phrase).includes(idiom));
+
   let result = translated;
   for (const phrase of longestFirst(names)) {
+    if (inIdiom(phrase)) continue;
     const official = names.get(phrase);
     const literal = await translateSpan(phrase).catch(() => null);
     if (!literal || normalise(literal) === normalise(official)) continue;
@@ -298,6 +304,9 @@ async function namedEntity(text, from, to) {
   // "I Am", and without this a whole input of ordinary words could be answered
   // with a title instead of a translation.
   if (allEverydayWords(text)) return null;
+
+  // Nor is an idiom from the site's own table a name, whatever film shares its words ("piece of cake").
+  if (findIdioms(text, from, to).length) return null;
 
   const phrase = text.trim().replace(/[¿¡]/g, '');
 

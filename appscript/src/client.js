@@ -193,6 +193,7 @@
     de: 'Hinweis: Diese Version hat noch keine API-Schlüssel, deshalb sind der Übersetzer und die Aussprache vorerst ausgeschaltet. Die vollständige Seite findest du auf ',
     nl: 'Let op: deze versie heeft nog geen API-sleutels, dus de vertaler en de uitspraak staan voorlopig uit. De volledige site staat op ',
     pt: 'Nota: esta versão ainda não tem chaves de API, por isso o tradutor e a pronúncia estão desligados por agora. O site completo está em ',
+    ja: 'お知らせ: この版にはまだ API キーがないため、翻訳と発音は今は使えません。完全なサイトはこちら: ',
     en: 'Note: this version has no API keys yet, so the translator and pronunciation are off for now. The full site is at ',
   };
   const WEBSITE = 'https://profegpt.github.io';
@@ -235,6 +236,7 @@
     de: { title: 'Nimm profegpt.web.app', body: 'Die web.app-Version ist schneller, läuft mit jedem Konto und auf jedem Computer und bekommt Neuerungen zuerst.', go: 'profegpt.web.app öffnen', stay: 'Hier bleiben' },
     nl: { title: 'Gebruik profegpt.web.app', body: 'De web.app-versie is sneller, werkt met elk account en op elke computer en krijgt nieuwe dingen het eerst.', go: 'Open profegpt.web.app', stay: 'Hier blijven' },
     pt: { title: 'Usa profegpt.web.app', body: 'A versão web.app é mais rápida, funciona em todas as contas e computadores e recebe as novidades primeiro.', go: 'Abrir profegpt.web.app', stay: 'Ficar aqui' },
+    ja: { title: 'profegpt.web.app を使う', body: 'web.app 版のほうが速く、どのアカウントやコンピューターでも動き、新しい機能も先に届きます。', go: 'profegpt.web.app を開く', stay: 'ここにいる' },
     en: { title: 'Use profegpt.web.app', body: 'The web.app version is faster, works on every account and computer, and gets updates first.', go: 'Open profegpt.web.app', stay: 'Stay here' },
   };
 

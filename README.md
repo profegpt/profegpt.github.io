@@ -1,14 +1,15 @@
 # Profe
 
-A language learning site for Spanish, French, Italian, German, Dutch and
-Portuguese: for each, a two-way translator, complete conjugation tables, a
-dictionary, and a grounded tutor.
+A language learning site for Spanish, French, Italian, German, Dutch,
+Portuguese and Japanese: for each, a two-way translator, a dictionary and a
+grounded tutor, and for the six European languages complete conjugation tables.
 
 Spanish came first and is still the default — its dictionary is the RAE, an
-actual authority. The other five are the same site pointed at a different
+actual authority. The others are the same site pointed at a different
 language; see *[The French side](#the-french-side)*, *[The Italian
 side](#the-italian-side)*, *[The German side](#the-german-side)*, *[The Dutch
-side](#the-dutch-side)* and *[The Portuguese side](#the-portuguese-side)*.
+side](#the-dutch-side)*, *[The Portuguese side](#the-portuguese-side)* and
+*[The Japanese side](#the-japanese-side)*.
 
 ```bash
 npm install
@@ -992,6 +993,40 @@ DeepL, and nothing beneath it. Portuguese builds its progressive with *estar*
 and, in Portugal, *a* and the infinitive (*está a chover a potes*), so an idiom
 with a progressive form carries it with its *a*, and where DeepL has already
 written the *a* the infinitive alone goes into the slot.
+
+## The Japanese side
+
+`/ja` is Profe as a Japanese site. The interface is *日本語* or *English*.
+
+| | |
+| --- | --- |
+| the translator | Japanese ↔ English through DeepL (`JA`), with 38 Japanese idioms and proverbs (朝飯前, 一石二鳥, 猿も木から落ちる) |
+| the dictionary | the Japanese Wiktionary (ウィクショナリー日本語版, CC BY-SA, `server/dictionary-ja.js`) |
+| the tutor | 15 grammar notes (`data/grammar-ja.js`): は and が, the particles, the three scripts, verb groups, polite and plain forms, the te form, the past and the negative, adjectives, counters, keigo, word order, こそあど, giving and receiving, いる and ある, pronouns |
+| the word of the day | 100 words, each written in kanji carrying its reading in kana |
+| the pictures | Mount Fuji and the Chūreitō pagoda, Kinkaku-ji, Fushimi Inari, sushi, Himeji Castle in cherry blossom |
+
+**What it does not have.** There is **no conjugation page**: the tables are built on persons and tenses, and a
+Japanese verb has neither (食べる is *I eat*, *you eat* and *they will eat*). The route is left out the way Tilde is
+left out of the other sides (`except` in `public/js/app.js`, and the menu link hidden in `styles.css`), so
+`/ja/conjugacion` is the Japanese front page. Asked to conjugate, the tutor says there are no tables yet, gives the
+word's dictionary entry and points to the notes on verb groups, polite forms and the te form. **Tilde** stays Spanish,
+as on every other side.
+
+**Where Japanese definitions come from.** A word in kanji is often only a pointer on the wiki (食べる says *see たべる*,
+木漏れ日 says *こもれび を参照*): one hop is followed, and the entry shows the word as it was typed with its reading
+beside it. A kana page that holds several words (は is 歯, 葉 and the particle) labels each sense with the word it
+belongs to. A word typed in Latin letters is read as Hepburn romaji and looked up in hiragana (*neko* → ねこ), so the
+dictionary works without a Japanese keyboard.
+
+**What Japanese changed in the shared code.** Japanese writes no spaces, so: the corpus finds the word anywhere in a
+Tatoeba sentence and accepts Japanese sentence lengths and full stops; `fold()` in `server/idioms.js` keeps kana and
+kanji (it used to keep a to z only, which would have folded every Japanese idiom to nothing); a Japanese grammar
+keyword is found anywhere in a question when it is specific (a kanji in it, or four kana or more) and only as the
+whole question when it is not (は, です); and the tutor reads two extra patterns, `defineStudy` and
+`translateIntoStudy`, for questions that put the word first (猫ってどういう意味, 「I'm tired」は日本語で何と言う).
+The chat folds questions with NFD, which splits が into か and a combining mark, so the dictionary route composes the
+query again before looking it up.
 
 ## Design
 

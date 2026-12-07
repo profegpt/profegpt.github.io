@@ -43,7 +43,7 @@ const DEFAULT_VOICE = 'Xb7hH8MSUJpSbSDYk0k2';
 const MODEL = 'eleven_turbo_v2_5';
 
 /** What to tell the engine each side of the site is in. */
-const SPEECH_LANGUAGE = { es: 'es', fr: 'fr', it: 'it', de: 'de', nl: 'nl', pt: 'pt', en: 'en' };
+const SPEECH_LANGUAGE = { es: 'es', fr: 'fr', it: 'it', de: 'de', nl: 'nl', pt: 'pt', ja: 'ja', en: 'en' };
 
 /** 64 kbps mono is ample for one spoken word and a quarter the bytes. */
 const FORMAT = 'mp3_44100_64';
@@ -59,8 +59,11 @@ export const MAX_SPOKEN = 40;
  */
 export const MAX_SENTENCE = 200;
 
-/** Letters, digits, spaces and sentence punctuation — nothing that is markup or an address. */
-const LOOKS_LIKE_A_SENTENCE = /^(?=.*\p{L})[\p{L}\p{M}\p{N}\s'’.,;:!?¡¿«»"“”()\-–—]+$/u;
+/**
+ * Letters, digits, spaces and sentence punctuation — nothing that is markup or an address. Japanese punctuation is
+ * its own set of characters (。、「」！？), so it is listed too.
+ */
+const LOOKS_LIKE_A_SENTENCE = /^(?=.*\p{L})[\p{L}\p{M}\p{N}\s'’.,;:!?¡¿«»"“”()\-–—。、・「」『』！？（）〜～…，．：]+$/u;
 
 /**
  * Word-shaped, checked here rather than only at the route.

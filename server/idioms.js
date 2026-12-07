@@ -1380,13 +1380,252 @@ const NL_IDIOMS = [
   },
 ];
 
+/**
+ * Japanese. Many of its best-known sayings are four-character compounds (一石二鳥)
+ * or proverbs with no verb to inflect, so the citation form is what goes into a
+ * sentence, and where an English idiom has no Japanese one (break a leg) there
+ * is no entry. Matching needs no word boundaries: fold() keeps kana and kanji,
+ * and Japanese is found anywhere in the text.
+ */
+const JA_IDIOMS = [
+  {
+    en: ['piece of cake'],
+    ja: '朝飯前',
+    say: { en: 'a piece of cake', ja: '朝飯前' },
+    meaning: { en: 'very easy (literally "before breakfast")', ja: 'とても簡単なこと' },
+  },
+  {
+    en: ['kill two birds with one stone', 'killed two birds with one stone', 'killing two birds with one stone'],
+    ja: '一石二鳥',
+    say: { en: 'kill two birds with one stone', ja: '一石二鳥' },
+    meaning: { en: 'to get two results from one action', ja: '一つのことで二つの得をすること' },
+  },
+  {
+    en: ['speak of the devil', 'speaking of the devil'],
+    ja: '噂をすれば影',
+    say: { en: 'speak of the devil', ja: '噂をすれば影' },
+    meaning: { en: 'said when someone appears just as you mention them', ja: '噂をしていると、その人が現れること' },
+  },
+  {
+    en: ['when in rome do as the romans do', 'when in rome', 'do as the romans do'],
+    ja: '郷に入っては郷に従え',
+    say: { en: 'when in Rome, do as the Romans do', ja: '郷に入っては郷に従え' },
+    meaning: { en: 'follow the customs of the place you are in', ja: 'その土地の習慣に従うべきだということ' },
+  },
+  {
+    en: ["it's all greek to me", 'it is all greek to me', 'all greek to me'],
+    ja: 'ちんぷんかんぷん',
+    say: { en: "it's all Greek to me", ja: 'ちんぷんかんぷんだ' },
+    meaning: { en: 'I cannot understand a word of it', ja: 'まったくわからないこと' },
+  },
+  {
+    en: ['the early bird catches the worm', 'early bird catches the worm'],
+    ja: '早起きは三文の徳',
+    say: { en: 'the early bird catches the worm', ja: '早起きは三文の徳' },
+    meaning: { en: 'getting up early brings rewards', ja: '早起きをすると何かしら得をすること' },
+  },
+  {
+    en: ['like father like son', 'like mother like daughter'],
+    ja: '蛙の子は蛙',
+    say: { en: 'like father, like son', ja: '蛙の子は蛙' },
+    meaning: { en: 'children take after their parents', ja: '子は親に似るということ' },
+  },
+  {
+    en: ["don't count your chickens before they hatch", "don't count your chickens", 'count your chickens before they hatch'],
+    ja: '捕らぬ狸の皮算用',
+    say: { en: "don't count your chickens before they hatch", ja: '捕らぬ狸の皮算用' },
+    meaning: { en: 'do not rely on something before it has happened', ja: 'まだ手に入っていないものを当てにして計画を立てること' },
+  },
+  {
+    en: ['even homer nods', 'even monkeys fall from trees'],
+    ja: '猿も木から落ちる',
+    say: { en: 'even Homer nods', ja: '猿も木から落ちる' },
+    meaning: { en: 'even an expert sometimes gets it wrong', ja: '名人でも失敗することがあるということ' },
+  },
+  {
+    en: ['time is money'],
+    ja: '時は金なり',
+    say: { en: 'time is money', ja: '時は金なり' },
+    meaning: { en: 'time is valuable, so do not waste it', ja: '時間はお金と同じくらい大切だということ' },
+  },
+  {
+    en: ['when it rains it pours', 'it never rains but it pours'],
+    ja: '泣きっ面に蜂',
+    say: { en: 'when it rains, it pours', ja: '泣きっ面に蜂' },
+    meaning: { en: 'one misfortune comes on top of another', ja: '悪いことの上に、さらに悪いことが重なること' },
+  },
+  {
+    en: ['seeing is believing'],
+    ja: '百聞は一見に如かず',
+    say: { en: 'seeing is believing', ja: '百聞は一見に如かず' },
+    meaning: { en: 'seeing something once is worth more than hearing about it many times', ja: '何度も聞くより、一度見るほうがよくわかるということ' },
+  },
+  {
+    en: ['the walls have ears', 'walls have ears'],
+    ja: '壁に耳あり障子に目あり',
+    say: { en: 'the walls have ears', ja: '壁に耳あり障子に目あり' },
+    meaning: { en: 'be careful what you say, someone may be listening', ja: '秘密は漏れやすいので、話には気をつけよということ' },
+  },
+  {
+    en: ['pearls before swine', 'casting pearls before swine', 'cast pearls before swine'],
+    ja: '豚に真珠',
+    say: { en: 'pearls before swine', ja: '豚に真珠' },
+    meaning: { en: 'something valuable given to someone who cannot appreciate it', ja: '価値のわからない人に貴重なものを与えても無駄なこと' },
+  },
+  {
+    en: ['a drop in the bucket', 'a drop in the ocean'],
+    ja: '焼け石に水',
+    say: { en: 'a drop in the ocean', ja: '焼け石に水' },
+    meaning: { en: 'far too little to make any difference', ja: '少しばかりの助けでは何の効果もないこと' },
+  },
+  {
+    en: ['the nail that sticks out gets hammered down', 'the nail that sticks out gets hammered', 'tall poppy syndrome'],
+    ja: '出る杭は打たれる',
+    say: { en: 'the nail that sticks out gets hammered down', ja: '出る杭は打たれる' },
+    meaning: { en: 'whoever stands out from the group gets criticised', ja: '目立つ人は、人から非難されやすいということ' },
+  },
+  {
+    en: ['fall seven times stand up eight', 'fall down seven times stand up eight'],
+    ja: '七転び八起き',
+    say: { en: 'fall seven times, stand up eight', ja: '七転び八起き' },
+    meaning: { en: 'keep getting up however often you fail', ja: '何度失敗しても、あきらめずに立ち上がること' },
+  },
+  {
+    en: ['add fuel to the fire', 'adding fuel to the fire', 'add fuel to the flames', 'pour oil on the fire'],
+    ja: '火に油を注ぐ',
+    say: { en: 'to add fuel to the fire', ja: '火に油を注ぐ' },
+    meaning: { en: 'to make a bad situation worse', ja: '勢いのあるものに、さらに勢いを加えること' },
+  },
+  {
+    en: ['throw in the towel', 'threw in the towel', 'throwing in the towel'],
+    ja: '匙を投げる',
+    say: { en: 'to throw in the towel', ja: '匙を投げる' },
+    meaning: { en: 'to give up', ja: '見込みがないとあきらめること' },
+  },
+  {
+    en: ['head in the clouds'],
+    ja: '上の空',
+    say: { en: 'to have your head in the clouds', ja: '上の空' },
+    meaning: { en: 'to be daydreaming', ja: 'ほかのことに心を奪われて、目の前のことに集中していない様子' },
+  },
+  {
+    en: ['hit the nail on the head', 'hit the nail right on the head'],
+    ja: '図星',
+    say: { en: 'hit the nail on the head', ja: '図星' },
+    meaning: { en: 'to be exactly right', ja: '相手の思っていることや急所を、正確に言い当てること' },
+  },
+  {
+    en: ['raining cats and dogs', 'rain cats and dogs', 'rains cats and dogs'],
+    ja: '土砂降り',
+    say: { en: "it's raining cats and dogs", ja: '土砂降り' },
+    meaning: { en: 'to rain very heavily', ja: '雨が激しく降ること' },
+  },
+  {
+    en: ['make a mountain out of a molehill', 'making a mountain out of a molehill'],
+    ja: '針小棒大',
+    say: { en: 'to make a mountain out of a molehill', ja: '針小棒大' },
+    meaning: { en: 'to make far too much of something small', ja: '小さなことを大げさに言うこと' },
+  },
+  {
+    en: ['a storm in a teacup', 'storm in a teacup', 'tempest in a teapot'],
+    ja: 'コップの中の嵐',
+    say: { en: 'a storm in a teacup', ja: 'コップの中の嵐' },
+    meaning: { en: 'a great fuss about something trivial', ja: '狭い範囲の、取るに足らない争い' },
+  },
+  {
+    en: ['skeleton in the closet', 'skeletons in the closet', 'skeleton in the cupboard'],
+    ja: '脛に傷を持つ',
+    say: { en: 'to have a skeleton in the closet', ja: '脛に傷を持つ' },
+    meaning: { en: 'to have an embarrassing secret from the past', ja: '人に知られたくない過去があること' },
+  },
+  {
+    en: ['turn a blind eye', 'turned a blind eye', 'turning a blind eye'],
+    ja: '見て見ぬふりをする',
+    say: { en: 'to turn a blind eye', ja: '見て見ぬふりをする' },
+    meaning: { en: 'to pretend not to notice', ja: '見ていながら、見なかったふりをすること' },
+  },
+  {
+    en: ['rushed off my feet', 'run off my feet', 'rushed off our feet', 'busy as a bee'],
+    ja: '猫の手も借りたい',
+    say: { en: 'to be rushed off your feet', ja: '猫の手も借りたい' },
+    meaning: { en: 'to be extremely busy (literally "to want to borrow even the cat\'s paws")', ja: 'だれでもいいから手伝ってほしいほど忙しいこと' },
+  },
+  {
+    en: ['spill the beans', 'spilled the beans', 'spilt the beans'],
+    ja: '口を滑らせる',
+    say: { en: 'to spill the beans', ja: '口を滑らせる' },
+    meaning: { en: 'to give away a secret by accident', ja: 'うっかり言ってはいけないことを言ってしまうこと' },
+  },
+  {
+    en: ['out of the frying pan into the fire', 'out of the frying pan and into the fire'],
+    ja: '一難去ってまた一難',
+    say: { en: 'out of the frying pan into the fire', ja: '一難去ってまた一難' },
+    meaning: { en: 'from one trouble straight into another', ja: '一つの災難が去ったと思ったら、また次の災難が来ること' },
+  },
+  {
+    en: ['have a sweet tooth', 'has a sweet tooth', 'sweet tooth'],
+    ja: '甘党',
+    say: { en: 'to have a sweet tooth', ja: '甘党' },
+    meaning: { en: 'to love sweet things', ja: '甘いものが好きなこと' },
+  },
+  {
+    en: ['get a big head', 'got a big head', 'getting a big head'],
+    ja: '天狗になる',
+    say: { en: 'to get a big head', ja: '天狗になる' },
+    meaning: { en: 'to become conceited (literally "to become a tengu", the long-nosed goblin)', ja: 'うぬぼれて得意になること' },
+  },
+  {
+    en: ['practice makes perfect', 'practise makes perfect'],
+    ja: '習うより慣れよ',
+    say: { en: 'practice makes perfect', ja: '習うより慣れよ' },
+    meaning: { en: 'you learn by doing it, not by being told', ja: '人に教わるより、自分で経験を重ねたほうが身につくということ' },
+  },
+  {
+    en: ["rome wasn't built in a day", 'rome was not built in a day'],
+    ja: 'ローマは一日にして成らず',
+    say: { en: "Rome wasn't built in a day", ja: 'ローマは一日にして成らず' },
+    meaning: { en: 'great things take time', ja: '大きなことは、長い時間をかけて成しとげられるということ' },
+  },
+  {
+    en: ['nothing ventured nothing gained'],
+    ja: '虎穴に入らずんば虎子を得ず',
+    say: { en: 'nothing ventured, nothing gained', ja: '虎穴に入らずんば虎子を得ず' },
+    meaning: { en: 'you cannot succeed without taking a risk', ja: '危険を冒さなければ、大きな成功は得られないということ' },
+  },
+  {
+    en: ['out of sight out of mind'],
+    ja: '去る者は日々に疎し',
+    say: { en: 'out of sight, out of mind', ja: '去る者は日々に疎し' },
+    meaning: { en: 'people forget those they no longer see', ja: '親しかった人も、離れてしまうとだんだん忘れられていくこと' },
+  },
+  {
+    en: ['birds of a feather flock together', 'birds of a feather'],
+    ja: '類は友を呼ぶ',
+    say: { en: 'birds of a feather flock together', ja: '類は友を呼ぶ' },
+    meaning: { en: 'people with the same interests come together', ja: '似た者同士は、自然に集まるということ' },
+  },
+  {
+    en: ['easier said than done'],
+    ja: '言うは易く行うは難し',
+    say: { en: 'easier said than done', ja: '言うは易く行うは難し' },
+    meaning: { en: 'saying it is easy, doing it is hard', ja: '口で言うのは簡単だが、実行するのは難しいということ' },
+  },
+  {
+    en: ['let sleeping dogs lie'],
+    ja: '触らぬ神に祟りなし',
+    say: { en: 'let sleeping dogs lie', ja: '触らぬ神に祟りなし' },
+    meaning: { en: 'leave a problem alone rather than stir it up', ja: 'かかわらなければ、災いを受けることもないということ' },
+  },
+];
+
 const TABLES = {
-  es: ES_IDIOMS, fr: FR_IDIOMS, it: IT_IDIOMS, de: DE_IDIOMS, nl: NL_IDIOMS, pt: PT_IDIOMS,
+  es: ES_IDIOMS, fr: FR_IDIOMS, it: IT_IDIOMS, de: DE_IDIOMS, nl: NL_IDIOMS, pt: PT_IDIOMS, ja: JA_IDIOMS,
 };
 
-// ß is not a letter NFD can take apart, and a student types ss for it anyway.
+// ß is not a letter NFD can take apart, and a student types ss for it anyway. Kana and kanji are kept (with 々 and
+// the voicing marks NFD splits off), or a Japanese idiom would fold to nothing and be found in every sentence.
 const fold = (text) => String(text).toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[̀-ͯ]/g, '')
-  .replace(/['’]/g, ' ').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+  .replace(/['’]/g, ' ').replace(/[^a-z0-9 \u3005\u3040-\u30ff\u3400-\u9fff]/g, ' ').replace(/\s+/g, ' ').trim();
 
 /**
  * Longest phrasings first, so "cost me an arm and a leg" beats "cost an arm

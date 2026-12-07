@@ -98,6 +98,7 @@ router.post('/', async (req, res) => {
         de: 'Der Übersetzer ist im Moment nicht verfügbar. Versuch es später noch einmal.',
         nl: 'De vertaler is op dit moment niet beschikbaar. Probeer het later opnieuw.',
         pt: 'O tradutor não está disponível neste momento. Tenta novamente mais tarde.',
+        ja: '翻訳は今は利用できません。しばらくしてから、もう一度お試しください。',
         es: 'El traductor no está disponible en este momento. Inténtalo más tarde.',
       }[study],
       // Why DeepL declined — no key, quota spent, the service down. Not shown

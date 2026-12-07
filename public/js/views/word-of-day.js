@@ -25,6 +25,8 @@ export function wordCard(language, { label = null } = {}) {
   const card = el('article', { class: 'wotd', 'data-language': language },
     el('p', { class: 'wotd__label' }, t('word.title'), label ? el('span', { class: 'wotd__language' }, label) : null),
     el('h2', { class: 'wotd__word', lang: language }, entry.word),
+    // a Japanese word in kanji, read in kana
+    entry.reading ? el('p', { class: 'wotd__reading', lang: language }, entry.reading) : null,
     el('p', { class: 'wotd__gloss' }, gloss),
   );
 

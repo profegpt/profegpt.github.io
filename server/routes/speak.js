@@ -50,6 +50,12 @@ const MESSAGES = {
     spent: 'As pronúncias deste mês esgotaram-se.',
     failed: 'Não foi possível pronunciar neste momento.',
   },
+  ja: {
+    off: '発音は設定されていません。',
+    notAWord: '発音できるのは単語だけです。',
+    spent: '今月の発音は上限に達しました。',
+    failed: '今は発音できませんでした。',
+  },
 };
 
 /** The same guard the dictionary uses, minus the space: one word, in letters. */

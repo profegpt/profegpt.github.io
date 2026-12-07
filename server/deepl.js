@@ -13,13 +13,13 @@ import { throttle, USER_AGENT } from './throttle.js';
 const ENDPOINT = 'https://api-free.deepl.com/v2/translate';
 
 /** DeepL's own codes. */
-const CODES = { en: 'EN', es: 'ES', fr: 'FR', it: 'IT', de: 'DE', nl: 'NL', pt: 'PT' };
+const CODES = { en: 'EN', es: 'ES', fr: 'FR', it: 'IT', de: 'DE', nl: 'NL', pt: 'PT', ja: 'JA' };
 
 /**
  * Target codes are regional where DeepL insists on it. Portuguese is Portugal's,
  * as the site's Spanish is Spain's; 'PT-BR' here is all it takes to change that.
  */
-const TARGETS = { en: 'EN-GB', es: 'ES', fr: 'FR', it: 'IT', de: 'DE', nl: 'NL', pt: 'PT-PT' };
+const TARGETS = { en: 'EN-GB', es: 'ES', fr: 'FR', it: 'IT', de: 'DE', nl: 'NL', pt: 'PT-PT', ja: 'JA' };
 
 /**
  * Only a free key is used. A Pro key is billed per character, and the site

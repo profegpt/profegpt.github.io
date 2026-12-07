@@ -25,6 +25,7 @@ const CORPUS_LANGUAGES = {
   de: { tatoeba: 'deu', wiktionary: 'de' },
   nl: { tatoeba: 'nld', wiktionary: 'nl' },
   pt: { tatoeba: 'por', wiktionary: 'pt' },
+  ja: { tatoeba: 'jpn', wiktionary: 'ja' },
 };
 
 const TATOEBA = 'https://tatoeba.org/en/api_v0/search';
@@ -43,9 +44,15 @@ function cached(key, produce) {
   return value;
 }
 
-/** Sentences a learner can actually read: short, and not all caps or fragments. */
+/**
+ * Sentences a learner can actually read: short, and not all caps or fragments. Japanese packs a sentence into far
+ * fewer characters and ends it with its own full stop (。), so it has its own lengths.
+ */
+const JAPANESE = /[\u3040-\u30ff\u3400-\u9fff]/;
 function usable(text) {
-  return text.length >= 12 && text.length <= 110 && /[.!?…]$/.test(text.trim());
+  const trimmed = text.trim();
+  if (JAPANESE.test(trimmed)) return trimmed.length >= 6 && trimmed.length <= 50 && /[。！？!?]$/.test(trimmed);
+  return text.length >= 12 && text.length <= 110 && /[.!?…]$/.test(trimmed);
 }
 
 /**
@@ -81,7 +88,10 @@ export function tatoebaExamples(word, limit = 2, language = 'es') {
     // returns relatives, so "madrugar" can come back with "madrugador" — then
     // the ones a beginner can hold in their head.
     const needle = fold(word);
-    const contains = (item) => new RegExp(`\\b${needle}`, 'i').test(fold(item.text));
+    // Japanese writes no spaces, so there is no word boundary to look for: the word anywhere in the sentence counts.
+    const contains = language === 'ja'
+      ? (item) => item.text.includes(word)
+      : (item) => new RegExp(`\\b${needle}`, 'i').test(fold(item.text));
 
     const ranked = found.sort((a, b) => {
       const byMatch = Number(contains(b)) - Number(contains(a));
@@ -96,6 +106,9 @@ export function tatoebaExamples(word, limit = 2, language = 'es') {
 
 function stripMarkup(html) {
   return String(html)
+    // A definition can carry its own stylesheet (TemplateStyles), whose text is not part of it:
+    // ".mw-parser-output .defdate{font-size:smaller} a cat".
+    .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, '')
     .replace(/<[^>]+>/g, '')
     .replace(/&[a-z]+;/g, ' ')
     .replace(/\s+/g, ' ')
@@ -123,7 +136,7 @@ export function wiktionaryGloss(word, limit = 3, language = 'es') {
       for (const entry of section.definitions || []) {
         const text = stripMarkup(entry.definition);
         // Wiktionary carries bare form-of pointers; they are not definitions.
-        if (!text || text.length < 3) continue;
+        if (!text || text.length < 3 || glosses.includes(text)) continue;
         glosses.push(section.partOfSpeech ? `${text}` : text);
         if (glosses.length >= limit) return glosses;
       }
